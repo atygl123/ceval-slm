@@ -1,0 +1,137 @@
+{
+  "ts": "2026-11-29T01:52:31",
+  "model": "F:\\Project\\SLM\\cache\\models\\Qwen2.5-1.5B-Instruct",
+  "dtype": "float16",
+  "template": "prompts/zero_shot_direct.txt",
+  "max_new_tokens": 8,
+  "n": 10,
+  "load_seconds": 8.78,
+  "mean_input_tokens": 134.6,
+  "mean_ms_per_q": 345.3,
+  "p50_ms_per_q": 244.3,
+  "max_ms_per_q": 782.1,
+  "mean_new_tokens": 2.9,
+  "peak_vram_gb": 2.9,
+  "vram_total_gb": 6.0,
+  "format_valid_rate": 1.0,
+  "est_full_run_minutes": 1.7,
+  "full_size": 300,
+  "long_probe": {
+    "ok": true,
+    "input_tokens": 124,
+    "peak_vram_gb": 2.89,
+    "ms": 224.5
+  },
+  "details": [
+    {
+      "subject": "college_economics",
+      "sample_id": "0",
+      "input_tokens": 124,
+      "ms": 238.4,
+      "n_new_tokens": 2,
+      "raw_output": "B",
+      "pred": "B",
+      "rule": "short_only",
+      "gold": "B"
+    },
+    {
+      "subject": "accountant",
+      "sample_id": "0",
+      "input_tokens": 157,
+      "ms": 250.2,
+      "n_new_tokens": 2,
+      "raw_output": "D",
+      "pred": "D",
+      "rule": "short_only",
+      "gold": "D"
+    },
+    {
+      "subject": "civil_servant",
+      "sample_id": "0",
+      "input_tokens": 173,
+      "ms": 237.6,
+      "n_new_tokens": 2,
+      "raw_output": "C",
+      "pred": "C",
+      "rule": "short_only",
+      "gold": "D"
+    },
+    {
+      "subject": "college_programming",
+      "sample_id": "0",
+      "input_tokens": 195,
+      "ms": 279.7,
+      "n_new_tokens": 2,
+      "raw_output": "B",
+      "pred": "B",
+      "rule": "short_only",
+      "gold": "B"
+    },
+    {
+      "subject": "electrical_engineer",
+      "sample_id": "0",
+      "input_tokens": 147,
+      "ms": 234.1,
+      "n_new_tokens": 2,
+      "raw_output": "B",
+      "pred": "B",
+      "rule": "short_only",
+      "gold": "D"
+    },
+    {
+      "subject": "art_studies",
+      "sample_id": "0",
+      "input_tokens": 110,
+      "ms": 229.2,
+      "n_new_tokens": 2,
+      "raw_output": "A",
+      "pred": "A",
+      "rule": "short_only",
+      "gold": "A"
+    },
+    {
+      "subject": "business_administration",
+      "sample_id": "0",
+      "input_tokens": 101,
+      "ms": 227.2,
+      "n_new_tokens": 2,
+      "raw_output": "B",
+      "pred": "B",
+      "rule": "short_only",
+      "gold": "B"
+    },
+    {
+      "subject": "education_science",
+      "sample_id": "0",
+      "input_tokens": 104,
+      "ms": 705.3,
+      "n_new_tokens": 6,
+      "raw_output": "B. 教学",
+      "pred": "B",
+      "rule": "unique_letter",
+      "gold": "B"
+    },
+    {
+      "subject": "college_chemistry",
+      "sample_id": "0",
+      "input_tokens": 115,
+      "ms": 782.1,
+      "n_new_tokens": 7,
+      "raw_output": "D. 分子间力",
+      "pred": "D",
+      "rule": "unique_letter",
+      "gold": "C"
+    },
+    {
+      "subject": "chinese_language_and_literature",
+      "sample_id": "0",
+      "input_tokens": 120,
+      "ms": 269.2,
+      "n_new_tokens": 2,
+      "raw_output": "B",
+      "pred": "B",
+      "rule": "short_only",
+      "gold": "D"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+# B0 基线：零样本 + 直接作答，贪心解码
+# 这是所有改进的对照基准。冻结后不得修改。
+exp_id: E01_b0_zeroshot
+owner: 甲
+note: 基线 B0，官方风格零样本模板 + 最小格式约束
+
+model:
+  path: cache/models/Qwen2.5-1.5B-Instruct
+  dtype: float16
+  device: cuda
+
+gen:
+  max_new_tokens: 8      # 只输出选项字母，8 足够；给足余量以减少截断
+  do_sample: false       # 贪心，保证可复现
+  temperature: 0.0
+  top_p: 1.0
+  batch_size: 4
+  num_samples: 1
+  seed: 42
+
+data:
+  raw_dir: data/raw/ceval-exam
+  split: val
+  subset_file: subsets/subset_v1.json   # 必须指向冻结子集，不要用 on-the-fly
+
+prompt:
+  template: prompts/zero_shot_direct.txt
+  shots: 0
+  system: 你是一个中文考试助手，回答简洁准确。

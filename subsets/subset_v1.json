@@ -1,0 +1,3928 @@
+{
+  "meta": {
+    "name": "C-Eval 本组自选子集",
+    "split": "val",
+    "seed": 42,
+    "per_subject": 25,
+    "subjects": [
+      "electrical_engineer",
+      "college_programming",
+      "college_economics",
+      "teacher_qualification",
+      "business_administration",
+      "art_studies",
+      "professional_tour_guide",
+      "tax_accountant",
+      "physician",
+      "accountant",
+      "civil_servant",
+      "urban_and_rural_planner"
+    ],
+    "n_total": 300,
+    "rule": "每学科内按 sample_id 升序后，用 Random(f'{seed}:{subject}') 无放回抽样",
+    "created_at": "2026-11-29T10:57:07",
+    "note": "冻结后不得更换。若确需修改，所有配置必须全量重评并记录原因。"
+  },
+  "records": [
+    {
+      "subject": "electrical_engineer",
+      "sample_id": "24",
+      "question": "当采用____类灯具时，灯具的外露可导电部分应可靠接地。",
+      "options": {
+        "A": "Ⅰ",
+        "B": "Ⅱ",
+        "C": "Ⅲ",
+        "D": "Ⅳ"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "electrical_engineer",
+      "sample_id": "22",
+      "question": "三级负荷对供电的要求是____。",
+      "options": {
+        "A": "无特殊要求",
+        "B": "由两路低压电源供电",
+        "C": "由两路高压电源供电",
+        "D": "由一回6kV及以上专用架空线供电"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "electrical_engineer",
+      "sample_id": "10",
+      "question": "根据电力系统承受大扰动能力的安全稳定标准，发生____故障时允许采取切机和切负荷等稳定控制措施。",
+      "options": {
+        "A": "任一发电机跳闸或失磁",
+        "B": "直流输电线路单极",
+        "C": "受端系统任一变压器故障退出运行",
+        "D": "任一段母线"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "electrical_engineer",
+      "sample_id": "18",
+      "question": "通过10～35kV电压等级并网的光伏发电站功率因数应能在____范围内连续可调，有特殊要求时，可做适当调整以稳定电压水平。",
+      "options": {
+        "A": "超前0.95～滞后0.95",
+        "B": "超前0.98～滞后0.98",
+        "C": "超前0.95～滞后0.9",
+        "D": "超前0.9～滞后0.9"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "electrical_engineer",
+      "sample_id": "34",
+      "question": "某750kV架空输电线路采用钢芯铝包钢绞线，档距为1100m，跨越通航河流，验算导线允许载流量时，允许温度宜取____。",
+      "options": {
+        "A": "70℃",
+        "B": "80℃",
+        "C": "90℃",
+        "D": "100℃"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "electrical_engineer",
+      "sample_id": "27",
+      "question": "光伏发电站功率预测系统所有数据至少保存____。",
+      "options": {
+        "A": "5年",
+        "B": "8年",
+        "C": "10年",
+        "D": "12年"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "electrical_engineer",
+      "sample_id": "25",
+      "question": "计算输电线路对邻近电信线路感应产生的磁危险影响，应考虑____年电力系统发展的规划容量。",
+      "options": {
+        "A": "3～5",
+        "B": "6～8",
+        "C": "4～7",
+        "D": "5～10"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "electrical_engineer",
+      "sample_id": "36",
+      "question": "对于易燃物质比空气重的爆炸性气体环境，布置在1区、2区附近的变配电所和控制室的室内地面，应高出室外地面____。",
+      "options": {
+        "A": "0.5m",
+        "B": "0.6m",
+        "C": "0.7m",
+        "D": "0.8m"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "electrical_engineer",
+      "sample_id": "33",
+      "question": "空调机房、冷冻机房、变电站等监控点集中的机房，宜设楼宇自控系统线槽，为抗干扰，此线槽应采用双格金属线槽，信号线和____控制线分开敷设。",
+      "options": {
+        "A": "110V",
+        "B": "220V",
+        "C": "380V",
+        "D": "460V"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "electrical_engineer",
+      "sample_id": "1",
+      "question": "将三相感应电动机的转子电阻增大一倍，则电机的启动转矩____",
+      "options": {
+        "A": "增大",
+        "B": "减小",
+        "C": "不变",
+        "D": "无法判断"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "electrical_engineer",
+      "sample_id": "8",
+      "question": "火灾自动报警系统主电源的保护开关不应采用____。",
+      "options": {
+        "A": "塑壳断路器",
+        "B": "熔断器",
+        "C": "剩余电流保护开关",
+        "D": "微型断路器"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "electrical_engineer",
+      "sample_id": "7",
+      "question": "某电网110kV公共连接点处的最小短路容量为500MVA，该连接点的全部用户向该点注入的3次谐波电流分量(方均根值)不应超过____。",
+      "options": {
+        "A": "6.4A",
+        "B": "10A",
+        "C": "15A",
+        "D": "20A"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "electrical_engineer",
+      "sample_id": "11",
+      "question": "中性点不直接接地系统的输电线路的干扰计算应符合以下____项规定。",
+      "options": {
+        "A": "考虑多条输电线路的合成干扰影响",
+        "B": "对音频双线电话的干扰影响应按输电线路正常运行状态计算，同时应考虑输电线路基波和谐波电压的感应影响",
+        "C": "对音频双线电话的干扰影响应按输电线路单相接地短路故障状态计算，同时应考虑输电线路基波和谐波电压的感应影响",
+        "D": "对线-地电报回路的干扰影响应按输电线路单相接地短路故障状态计算，同时应考虑输电线路基波电流、电压的感应影响"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "electrical_engineer",
+      "sample_id": "17",
+      "question": "为节省投资、减少工程量，除用户有特殊要求外，一般工程宜采用____巡查方式。",
+      "options": {
+        "A": "在线式",
+        "B": "离线式",
+        "C": "在线与离线结合",
+        "D": "以上均可"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "electrical_engineer",
+      "sample_id": "15",
+      "question": "送电线路在跨越标准轨距铁路、高速公路及一级公路时，对被跨越物距离计算，下列说法____是正确的。",
+      "options": {
+        "A": "无论档距大小，最大弧垂应按导线温度70℃计算",
+        "B": "无论档距大小，最大弧垂应按导线温度40℃计算",
+        "C": "跨越档距小于300m，最大弧垂应按导线温度40℃计算",
+        "D": "跨越档距超过300m，最大弧垂应按导线温度70℃计算"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "electrical_engineer",
+      "sample_id": "3",
+      "question": "卫星接收天线应正面朝____，在接收方向上不应有建筑物等遮挡物。",
+      "options": {
+        "A": "东",
+        "B": "西",
+        "C": "南",
+        "D": "北"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "electrical_engineer",
+      "sample_id": "4",
+      "question": "100kW光伏电站正常运行情况下，有功功率变化速率应不超过____。",
+      "options": {
+        "A": "5MW/min",
+        "B": "10MW/min",
+        "C": "15MW/min",
+        "D": "20MW/min"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "electrical_engineer",
+      "sample_id": "19",
+      "question": "光伏发电站调度管辖设备供电电源应采用不间断电源装置(UPS)或站内直流电源系统供电，在交流供电电源消失后，不间断电源装置带负荷运行时间应大于____。",
+      "options": {
+        "A": "30min",
+        "B": "40min",
+        "C": "60min",
+        "D": "120min"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "electrical_engineer",
+      "sample_id": "14",
+      "question": "无功功率不足的电力系统中，首先应采用的措施是____",
+      "options": {
+        "A": "改变变压器的变比",
+        "B": "采用无功补偿装置补偿无功的缺额",
+        "C": "增加发电机的有功出力",
+        "D": "调节发电机的励磁电流"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "electrical_engineer",
+      "sample_id": "13",
+      "question": "电压互感器低压侧两相电压降为零、一相正常、一个线电压为零，则说明____",
+      "options": {
+        "A": "低压侧两相熔断器熔断",
+        "B": "低压侧一相熔丝断",
+        "C": "高压侧一相熔丝断",
+        "D": "高压侧两相熔丝断"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "electrical_engineer",
+      "sample_id": "16",
+      "question": "在三相对称中性点不直接接地的电力线一相短路接地故障，以及交流电气铁道接触网和其他不对称电力线正常运行状态下，人体碰触邻近通信导线时，由容性耦合引起的流经人体的电流允许值为____。",
+      "options": {
+        "A": "10mA",
+        "B": "12mA",
+        "C": "18mA",
+        "D": "15mA"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "electrical_engineer",
+      "sample_id": "26",
+      "question": "下列选项中，属于工业企业负荷计算常用方法的是____。",
+      "options": {
+        "A": "利用系数法",
+        "B": "逐点计算法",
+        "C": "需用系数法",
+        "D": "单位面积瓦特法"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "electrical_engineer",
+      "sample_id": "31",
+      "question": "装机容量____及以上的光伏发电站应配置光伏发电功率预测系统。",
+      "options": {
+        "A": "10MW",
+        "B": "20MW",
+        "C": "50MW",
+        "D": "100MW"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "electrical_engineer",
+      "sample_id": "20",
+      "question": "光伏电站无功电压控制系统响应时间应为____。",
+      "options": {
+        "A": "≤5s",
+        "B": "≤10s",
+        "C": "≤20s",
+        "D": "≤30s"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "electrical_engineer",
+      "sample_id": "12",
+      "question": "当输电线路对电信线路感应产生的噪声计电动势或干扰电流超过允许值时，应根据具体情况进行全面技术经济比较，合理选用防护措施，以满足允许值的要求，下列____项不是电信线路方面可选用的措施。",
+      "options": {
+        "A": "加装放电器",
+        "B": "明线改电缆",
+        "C": "改迁电信线路路径",
+        "D": "有线通信改无线通信"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "college_programming",
+      "sample_id": "23",
+      "question": "关于构造函数，下列说法错误的是____",
+      "options": {
+        "A": "构造函数必须指定类型说明；",
+        "B": "构造函数的函数名与类名相同；",
+        "C": "构造函数可以设置缺省参数；",
+        "D": "构造函数可以重载。"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "college_programming",
+      "sample_id": "0",
+      "question": "当采用分块查找时，数据的组织方式为____",
+      "options": {
+        "A": "数据分成若干块， 每块内数据有序",
+        "B": "数据分成若干块， 每块内数据不必有序， 但块间必须有序， 每块内最大（ 或最小） 的数据组成索引块",
+        "C": "数据分成若干块， 每块内数据有序， 但块间必须有序， 每块内最大（ 或最小） 的数据组成索引块",
+        "D": "数据分成若干块， 每块（ 除最后一块外） 中数据个数需相同"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "college_programming",
+      "sample_id": "8",
+      "question": "一个n个顶点的连通无向图，其边的个数至少为____",
+      "options": {
+        "A": "n-1",
+        "B": "n",
+        "C": "n+1",
+        "D": "nlogn"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "college_programming",
+      "sample_id": "29",
+      "question": "假定AB为一个类，r2是AB类的对象，执行“AB r1=3;”时将自动调用该类的____",
+      "options": {
+        "A": "带一个整型参数的构造函数",
+        "B": "无参构造函数",
+        "C": "赋值运算符重载函数",
+        "D": "拷贝构造函数"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "college_programming",
+      "sample_id": "16",
+      "question": "在顺序表（长度为127）中插入一个元素平均要移动____个元素。",
+      "options": {
+        "A": "8",
+        "B": "63.5",
+        "C": "63",
+        "D": "7"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "college_programming",
+      "sample_id": "6",
+      "question": "读下面C++程序：\n#include<iostream.h>\nclass vehicle{\nprotected:\nint wheels;\npublic:\nvehicle(int in_wheels=4){wheels=in_wheels;}\nint get_wheels(){return wheels;}\n};\nvoid main()\n{\nvehicle unicyclel;\nvehicle unicycle2(3);\ncout<<\"Theunickele1has\"<<unicyclel.get_wheels()<<\"wheel.\\n\";\ncout<<\"Theunickele2has\"<<unicycle2.get_wheels()<<\"wheel.\\n\";\n}\n编译后输出结果为____。",
+      "options": {
+        "A": "The unicycle1 has 0 wheel.\nThe unicycle2 has 3 wheel.",
+        "B": "The unicycle1 has 4 wheel.\nThe unicycle2 has 4 wheel.",
+        "C": "The unicycle1 has 4 wheel.\nThe unicycle2 has 3 wheel.",
+        "D": "The unicycle1 has 0 wheel.\nThe unicycle2 has 4 wheel."
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "college_programming",
+      "sample_id": "9",
+      "question": "在C++程序中出现____情况时，将引发一个异常。",
+      "options": {
+        "A": "在 main 函数的结尾少了一个大括号",
+        "B": "for 循环语法错误",
+        "C": "被零除或数组溢出",
+        "D": "数组没有被赋满值"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "college_programming",
+      "sample_id": "21",
+      "question": "下面哪种数据结构最适合用于创建一个优先级队列？____",
+      "options": {
+        "A": "栈",
+        "B": "双向链表",
+        "C": "单向链表",
+        "D": "堆"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "college_programming",
+      "sample_id": "22",
+      "question": "关于多态性，下列说法错误的是____",
+      "options": {
+        "A": "C++语言的多态性分为编译时的多态性和运行时的多态性；",
+        "B": "运行时的多态性可通过虚函数和函数重载实现；",
+        "C": "编译时的多态性可通过模板实现；",
+        "D": "实现运行时多态性的机制称为动态多态性。"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "college_programming",
+      "sample_id": "19",
+      "question": "下述哪一条是顺序存储结构的优点？____",
+      "options": {
+        "A": "存储密度大",
+        "B": "插入运算方便",
+        "C": "删除运算方便",
+        "D": "可方便地用于各种逻辑结构的存储表示"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "college_programming",
+      "sample_id": "15",
+      "question": "在C++中，数据封装要解决的问题是____。",
+      "options": {
+        "A": "数据规范化排列",
+        "B": "数据高速转换",
+        "C": "避免数据丢失",
+        "D": "保证数据完整性"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "college_programming",
+      "sample_id": "35",
+      "question": "—组关键字序列A(12,14,3,16,8,7,10,17,5,11,9,6,13,15,4),为排成递增序利用堆排序的方法建立的初始的堆为____",
+      "options": {
+        "A": "（ 3， 4， 5, 8， 9， 7, 6, 17， 16， 14， 11， 12， 13， 15， 10 )",
+        "B": "( 3， 5, 4, 8, 9， 7, 6， 17， 16， 14, 11， 12, 13， 15， 10 )",
+        "C": "( 17, 16, 15, 14, 11, 13, 10, 12, 5, 8, 9, 6, 7， 3， 4 )",
+        "D": "( 17, 16, 14, 15, 11, 13, 10, 12, 5, 8, 9, 6, 7, 3, 4 )"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "college_programming",
+      "sample_id": "24",
+      "question": "对于栈操作数据的原则是____。",
+      "options": {
+        "A": "先进先出",
+        "B": "后进先出",
+        "C": "后进后出",
+        "D": "不分顺序"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "college_programming",
+      "sample_id": "36",
+      "question": "若一个线性表中最常用的操作是取第1个元素和我第1个元素的前趋元素，则采用____存储方式最节省时间。",
+      "options": {
+        "A": "顺序表",
+        "B": "单链表",
+        "C": "双链表",
+        "D": "单循环链表"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "college_programming",
+      "sample_id": "4",
+      "question": "有以下程序代码\n#include<iostream>\nusing namespace std;\nclass integer{\npublic:\ninteger(int value=0):value(value){}\ninteger operator+(integer itg){\nreturn value+=itg.value;\n}\nfriend ostream&operator<<(ostream&os,integer&it){\nreturn os<<it.value;\n}\nprivate:\nint value;\n};\nint main()\n{\ninteger i;\ninteger ii;\nii=2+i;\ncout<<\"i=\"<<i<<\",\";\ncout<<\"ii=\"<<ii<<endl;\nreturn 0;\n}\n编译情况或运行时输出是____",
+      "options": {
+        "A": "i=0 ,ii=2",
+        "B": "i=2 ,ii=2",
+        "C": "i=0 ,ii=0",
+        "D": "编译错误"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "college_programming",
+      "sample_id": "25",
+      "question": "设栈S和队Q的初始状态均为空，元素abcdef依次通过栈S，一个元素出栈后即进队Q，若6个元素出栈的序列是cefdba，则栈S的容量至少应该是____",
+      "options": {
+        "A": "6",
+        "B": "4",
+        "C": "3",
+        "D": "2"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "college_programming",
+      "sample_id": "3",
+      "question": "假定A是一个类的名字，下面四个语句总共会引发类A构造函数的调用多少次____\n①A *p=newA;\n②A p2[10];\n③A p3;\n④A *p4[10];",
+      "options": {
+        "A": "11",
+        "B": "12",
+        "C": "21",
+        "D": "22"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "college_programming",
+      "sample_id": "2",
+      "question": "#include<iostream.h>\nclass date\n{\nprivate:\nint day,month,year;\npublic:\ndate(){}\ndate(int x,int y,int z){day=x;month=y,year=z;}\nvoid set(){day=1;month=10;year=2002;}\nvoid display(){cout<<day<<\"/\"<<month<<\"/\"<<year<<\"\";}\n};\nvoid main()\n{\ndate day1;\ndate day2(10,10,2002);\nday1.set();\nday1.display();\nday2.display();\n}\n上面C++程序运行的结果是____。",
+      "options": {
+        "A": "10/10/2002 1/10/2002",
+        "B": "1/10/2002 10/10/2002",
+        "C": "10/10/2002 10/10/2002",
+        "D": "1/10/2002 1/10/2002"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "college_programming",
+      "sample_id": "5",
+      "question": "在以下各种查找方法中，平均查找时间与结点个数无关的查找方法是____",
+      "options": {
+        "A": "顺序查找",
+        "B": "折半查找",
+        "C": "哈希查找",
+        "D": "分块查找"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "college_programming",
+      "sample_id": "34",
+      "question": "已知一个有向图的邻接矩阵表示，要删除所有从第i个结点发出的边，应____。",
+      "options": {
+        "A": "将邻接矩阵的第i行删除",
+        "B": "将邻接矩阵的第i行元素全部置为0",
+        "C": "将邻接矩阵的第i列删除",
+        "D": "将邻接矩阵的第i列元素全部置为0"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "college_programming",
+      "sample_id": "13",
+      "question": "下列概念____体现了面向对象的多态性。",
+      "options": {
+        "A": "虚基类",
+        "B": "虚函数",
+        "C": "对象容器",
+        "D": "封装"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "college_programming",
+      "sample_id": "32",
+      "question": "设有一个递归算法如下：\nint fact(int n){\nif(n<=0)return 1;\nelse return n*fact(n-1);\n}\n下面正确的叙述是____",
+      "options": {
+        "A": "计算fact(n)需要执行n次递归",
+        "B": "fact(7)=5040",
+        "C": "此递归算法最多只能计算到fact(8)",
+        "D": "以上结论都不对"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "college_programming",
+      "sample_id": "17",
+      "question": "关于左值引用，下列用法或叙述不正确的是____",
+      "options": {
+        "A": "引用可以先定义，再赋值；",
+        "B": "引用可以作为函数参数；",
+        "C": "函数可以返回引用；",
+        "D": "引用是另一个有名字变量的别名。"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "college_programming",
+      "sample_id": "11",
+      "question": "在类中说明的友元函数时____",
+      "options": {
+        "A": "必须声明在私有成员部分",
+        "B": "必须声明在共有成员部分",
+        "C": "必须声明在类开始处",
+        "D": "可以声明在类中任何地方"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "college_programming",
+      "sample_id": "7",
+      "question": "以下说法正确的是____",
+      "options": {
+        "A": "在const成员函数中不可以使用this指针；",
+        "B": "在static成员函数中不可以使用this 指针；",
+        "C": "抽象类的成员函数都是纯虚函数；",
+        "D": "抽象类的派生类必须实现抽象类中的纯虚函数。"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "college_economics",
+      "sample_id": "30",
+      "question": "在均衡价格下____",
+      "options": {
+        "A": "价格趋于下降",
+        "B": "供给量超过需求量",
+        "C": "价格趋于上升",
+        "D": "价格不应变动"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "college_economics",
+      "sample_id": "26",
+      "question": "新凯恩斯主义者认为，劳动供过于求时，____。",
+      "options": {
+        "A": "会产生非自愿性失业",
+        "B": "工资会跌落",
+        "C": "一方面会产生非自愿性失业，一方面工资会跌落",
+        "D": "工资并不会跌落，非自愿性失业也不会产生"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "college_economics",
+      "sample_id": "35",
+      "question": "已知某商品的需求量增加80%，而同期消费者的收入却增加了40%，则该商品很可能是____。",
+      "options": {
+        "A": "必需品",
+        "B": "奢侈品",
+        "C": "一般低档商品",
+        "D": "吉芬商品"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "college_economics",
+      "sample_id": "24",
+      "question": "根据完全竞争市场的条件，以下哪些行业最接近完全竞争行业____",
+      "options": {
+        "A": "家电行业",
+        "B": "汽车行业",
+        "C": "蔬菜行业",
+        "D": "玉米行业"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "college_economics",
+      "sample_id": "13",
+      "question": "科斯定理假设交易成本为____",
+      "options": {
+        "A": "0",
+        "B": "1",
+        "C": "大于1",
+        "D": "大于0小于1"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "college_economics",
+      "sample_id": "42",
+      "question": "假设一国的β=0.8，政府购买支出减少了100亿元，由此产生的政府财政盈余通过减少等额的税收来抵消。那么，对国民收入的影响为____。",
+      "options": {
+        "A": "增加500亿元",
+        "B": "增加400亿元",
+        "C": "减少100亿元",
+        "D": "政府购买支出减少额为税收所抵消，故对国民收入没有影响"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "college_economics",
+      "sample_id": "54",
+      "question": "兰德只买激光唱片和棒棒糖，他有固定收入，不能借钱，当他沿着预算约束移动时____",
+      "options": {
+        "A": "激光唱片的价格在改变，而其收入和棒棒糖的价格不变",
+        "B": "棒棒糖的价格在改变，而其收入和激光唱片的价格不变",
+        "C": "激光唱片和棒棒糖的价格在改变，而其收入不变",
+        "D": "激光唱片和棒棒糖的价格及其收入都不变"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "college_economics",
+      "sample_id": "29",
+      "question": "下列哪种情况使总收益增加？____",
+      "options": {
+        "A": "需求缺乏弹性，提高价格",
+        "B": "需求缺乏弹性，降低价格",
+        "C": "需求富有弹性，提高价格",
+        "D": "需求单位弹性，降低价格"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "college_economics",
+      "sample_id": "27",
+      "question": "消费者的根本问题是____",
+      "options": {
+        "A": "在预算约束内实现效用最大化",
+        "B": "在一定的效用水平内实现预算约束最小化",
+        "C": "在预算约束内实现效用最小化",
+        "D": "在一定的效用水平内实现预算约束最大化"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "college_economics",
+      "sample_id": "17",
+      "question": "财政政策和货币政策的有效性在很大程度上取决于____。",
+      "options": {
+        "A": "决策人的意愿",
+        "B": "IS和LM曲线的交点",
+        "C": "IS和LM曲线的斜率",
+        "D": "货币供应量"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "college_economics",
+      "sample_id": "53",
+      "question": "外部效应可以产生于____",
+      "options": {
+        "A": "人的消费行为而非生产行为",
+        "B": "人的生产行为而非消费行为",
+        "C": "人的生产行为和消费行为",
+        "D": "以上都不是"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "college_economics",
+      "sample_id": "7",
+      "question": "长期平均成本曲线呈U形的原因在于____",
+      "options": {
+        "A": "边际效用递减规律",
+        "B": "边际生产力递减规律",
+        "C": "生产由规模经济向规模不经济变动",
+        "D": "生产的一般规律"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "college_economics",
+      "sample_id": "20",
+      "question": "当一国人均GDP极低时____",
+      "options": {
+        "A": "它注定要永远穷下去",
+        "B": "它必定是一个小国",
+        "C": "由于“追求效应“，它有较迅速增长的潜力",
+        "D": "资本增加对产量的影响微乎其微"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "college_economics",
+      "sample_id": "41",
+      "question": "在一条狭窄的巷子里，两个年轻人骑着自行车相向而行，每个人都有两个策略，即或者选择“冲过去”，或者选择“避让”。如果选择避让，不管对方采取什么策略，他得到的收益都是0，如果一人采取“冲过去”的战略，那么如果对方采取“避让”，他得到的收益是9；如果对方不避让，他得到的收益是-36。这个博弈有两个纯策略纳什均衡和____。",
+      "options": {
+        "A": "一个混合策略纳什均衡，即两个人都以80%的概率选择“避让”，以20%的概率选择“冲过去”",
+        "B": "一个混合策略纳什均衡，即一个人以20%的概率选择“避让”，另一个人以80%的概率选择“冲过去”",
+        "C": "一个混合策略纳什均衡，即两个人都以40%的概率选择“避让”，以60%的概率选择“冲过去”",
+        "D": "没有混合策略纳什均衡"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "college_economics",
+      "sample_id": "39",
+      "question": "甲公司是垄断厂商，利润为100万元。现有乙公司，欲进入同一市场。如果乙公司不进入，自然没有收益。如果乙公司选择进入，甲公司可以选择接纳和阻挠，如果选择容纳，则两个公司都可以获得利润50万元，如果选择阻挠，则两家公司都会损耗50万元，这个博弈的均衡解为____。",
+      "options": {
+        "A": "乙公司进入，甲公司接纳",
+        "B": "乙公司不进入，甲公司接纳",
+        "C": "乙公司进入，甲公司阻挠",
+        "D": "乙公司不进入，甲公司阻挠"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "college_economics",
+      "sample_id": "28",
+      "question": "在计划经济时代，许多商品经常短缺。在市场经济时代，人们通常能够买到需要的商品。这是因为：____",
+      "options": {
+        "A": "计划经济时代比市场经济时代的生产能力更低",
+        "B": "计划经济时代比市场经济时代的消费水平更高",
+        "C": "市场经济时代生产者的道德更加高尚，处处为消费者着想",
+        "D": "市场价格引导了生产者和需求者的自利行为，达到人们满意的程度"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "college_economics",
+      "sample_id": "48",
+      "question": "垄断竞争厂商获得最大利润的方法有____",
+      "options": {
+        "A": "质量竞争",
+        "B": "调整价格从而确定产量",
+        "C": "广告竞争",
+        "D": "上述方法都可以"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "college_economics",
+      "sample_id": "43",
+      "question": "如图所示，两个消费者的无差异曲线相切于E1、E2、E3，这意味着____。",
+      "options": {
+        "A": "对于消费者1而言，E1的效用水平高于E2",
+        "B": "对于消费者2而言，E3的效用水平高于E2",
+        "C": "E2属于帕累托最优状态，E1和E3不属于帕累托最优状态",
+        "D": "E1、E2、E3都属于帕累托最优状态"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "college_economics",
+      "sample_id": "36",
+      "question": "假定本国的重要贸易伙伴由于实行货币扩张而发生了较为严重的通货膨胀，在固定汇率制度之下，下面哪种情况描述的是合理的?____",
+      "options": {
+        "A": "本国贸易逆差",
+        "B": "政府采取措施令货币贬值",
+        "C": "投机行为将会稳定汇率",
+        "D": "本国货币供给减少"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "college_economics",
+      "sample_id": "12",
+      "question": "社会技术进步导致部分人不适应工作岗位要求，由此产生的失业属于____。",
+      "options": {
+        "A": "自愿性失业",
+        "B": "结构性失业",
+        "C": "需求不足的失业",
+        "D": "摩擦性失业"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "college_economics",
+      "sample_id": "33",
+      "question": "一厂商的生产函数为f(x，y，z)=(x+y)0.5z0.5，三种要素x，y，z的价格为1，2，3。假如y价格升为原来的2倍，其他两种的价格不变，则总的生产成本____。",
+      "options": {
+        "A": "增加了50%",
+        "B": "增加了2倍",
+        "C": "不变",
+        "D": "以上说法都不对"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "college_economics",
+      "sample_id": "16",
+      "question": "劳动力参与率反映的是____。",
+      "options": {
+        "A": "成年劳动力占成年人口的比率",
+        "B": "成年人就业比率",
+        "C": "劳动力就业比率",
+        "D": "劳动力就业比率与失业比率之和"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "college_economics",
+      "sample_id": "49",
+      "question": "根据生命周期假说，消费者的消费对积累的财富的比率的变化情况是____。",
+      "options": {
+        "A": "在退休前，这个比率是上升的，退休后，这个比率是下降的",
+        "B": "在退休前后，这个比率保持不变",
+        "C": "在退休前后，这个比率都下降",
+        "D": "在退休前，这个比率下降，退休后，则会上升"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "college_economics",
+      "sample_id": "37",
+      "question": "当厂商支付高于市场工资的效率工资时____。",
+      "options": {
+        "A": "经济在充分就业的状态下运行",
+        "B": "存在对劳动力的过剩供给",
+        "C": "不存在非自愿性失业",
+        "D": "劳动力市场在效率工资水平下出清"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "college_economics",
+      "sample_id": "18",
+      "question": "使用自有资金也应计算利息收入，这种利息从成本角度看是____",
+      "options": {
+        "A": "固定成本",
+        "B": "隐含成本",
+        "C": "会计成本",
+        "D": "生产成本"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "teacher_qualification",
+      "sample_id": "38",
+      "question": "语文教师裴老师每天下课后都会对自己一天的工作进行总结反思，并记录下来。这属于布鲁巴奇反思方法中的____。",
+      "options": {
+        "A": "反思日记",
+        "B": "详细描述",
+        "C": "交流讨论",
+        "D": "行动研究"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "teacher_qualification",
+      "sample_id": "9",
+      "question": "小红每天晚上临睡前都要多次反复检查自己的书包，确保带齐了第二天需要用的教材和文具。她明知道没有这个必要，但就是控制不住。她可能出现了____。",
+      "options": {
+        "A": "抑郁症",
+        "B": "焦虑症",
+        "C": "强迫症",
+        "D": "恐惧症"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "teacher_qualification",
+      "sample_id": "22",
+      "question": "王老师在课堂上给学生演示了与知识点有关的几个实验。这属于____。",
+      "options": {
+        "A": "实物直观",
+        "B": "模象直观",
+        "C": "言语直观",
+        "D": "思维直观"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "teacher_qualification",
+      "sample_id": "5",
+      "question": "张老师根据自己班级的情况，为解决班级内部班干部的人际关系问题，建立和谐融洽的班级氛围，自主开发了“和谐人际”的班级课程，这体现了教师____。",
+      "options": {
+        "A": "是教育教学的研究者",
+        "B": "是课程的建设者和开发者",
+        "C": "是学生学习的促进者",
+        "D": "是社区型的开放教师"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "teacher_qualification",
+      "sample_id": "24",
+      "question": "唐朝时形成了“父教其子，子教其弟”“五尺童子耻不言文墨焉”的社会风尚，它的形成主要得益于____。",
+      "options": {
+        "A": "社会经济的繁荣",
+        "B": "科举制度的推行",
+        "C": "学校体系的完备",
+        "D": "三省六部制的确立"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "teacher_qualification",
+      "sample_id": "31",
+      "question": "近代原子核物理学之父是____。",
+      "options": {
+        "A": "普朗克",
+        "B": "卢瑟福",
+        "C": "玻尔",
+        "D": "霍金"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "teacher_qualification",
+      "sample_id": "13",
+      "question": "学期结束时，班主任王老师会对学生思想品德的发展变化情况进行评价。这项工作属于____。",
+      "options": {
+        "A": "工作总结",
+        "B": "工作计划",
+        "C": "操行评定",
+        "D": "建立学生档案"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "teacher_qualification",
+      "sample_id": "39",
+      "question": "以下关于幼儿有意注意发展的表述，不正确的是____",
+      "options": {
+        "A": "幼儿有意注意发展受大脑发育水平局限",
+        "B": "幼儿有意注意的发展水平较低，无法依靠活动和操作来维持",
+        "C": "幼儿在幼儿园需要遵守各种行为规则，完成各项任务，这都需要幼儿形成或发展有意注意",
+        "D": "教师在组织活动时，要求幼儿保持注意的对象应该是幼儿认知范围以内或幼儿易于理解的事物"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "teacher_qualification",
+      "sample_id": "19",
+      "question": "杨老师在教授生字词的过程中发现部分学生有缺笔少画的现象，于是他把“小学生缺笔少画现象的原因及对策研究”作为研究课题，拟订相应的研究计划，在工作中收集、整理相关资料并实施教学措施，最后根据反馈信息调整教学方案。这种研究方法属于____。",
+      "options": {
+        "A": "教育行动研究法",
+        "B": "教育实验法",
+        "C": "教育叙事研究法",
+        "D": "个案研究法"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "teacher_qualification",
+      "sample_id": "36",
+      "question": "高中毕业会考是一种达标考试，属于____。",
+      "options": {
+        "A": "定量评价",
+        "B": "相对性评价",
+        "C": "形成性评价",
+        "D": "绝对性评价"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "teacher_qualification",
+      "sample_id": "8",
+      "question": "“小型分散，便于开展多种多样的活动，满足学生不同的兴趣、爱好，发展学生的才能，使学生得到更多的学习和锻炼的机会。”这种课外活动的形式是____。",
+      "options": {
+        "A": "科技活动",
+        "B": "学科活动",
+        "C": "个人活动",
+        "D": "小组活动"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "teacher_qualification",
+      "sample_id": "20",
+      "question": "小青的数学成绩不好，她认为这是因为自己脑子笨，不是学数学的料。她的这种归因属于____。",
+      "options": {
+        "A": "内部、稳定，不可控的归因",
+        "B": "外部、稳定、可控的归因",
+        "C": "内部、不稳定，可控的归因",
+        "D": "外部，不稳定，不可控的归因"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "teacher_qualification",
+      "sample_id": "28",
+      "question": "王浩同学活动过多、注意力不集中、冲动行为多。这种心理障碍可能是____。",
+      "options": {
+        "A": "多动综合征",
+        "B": "学习困难综合征",
+        "C": "儿童厌学症",
+        "D": "儿童强迫行为"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "teacher_qualification",
+      "sample_id": "40",
+      "question": "某幼儿园根据幼儿的发展情况将班级分为快班、中班和慢班。对于快班的幼儿安排大量优秀师资和先进设备，而对于慢班的幼儿则给予较少的优良教育资源。该幼儿园的做法违背了素质教育内涵中的____。",
+      "options": {
+        "A": "以提高国民素质为基本宗旨",
+        "B": "面向全体幼儿",
+        "C": "促进幼儿全面发展",
+        "D": "促进幼儿个性发展"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "teacher_qualification",
+      "sample_id": "25",
+      "question": "教导处的刘老师抓到两名学生藏在厕所里偷偷抽烟，于是把他们叫到办公室，慢悠悠地点燃了一根香烟，准备耐心细致地给他们做思想工作。对此，以下说法错误的是____。",
+      "options": {
+        "A": "刘老师既禁止学生抽烟，又能耐心劝导，严慈相济，真正做到了关爱学生",
+        "B": "刘老师要求学生不要抽烟，却在学生面前抽烟，违背了为人师表的要求",
+        "C": "刘老师的抽烟行为与他教导学生不能抽烟的言词相悖，很容易损害自己的威信",
+        "D": "刘老师的行为表明教师队伍中存在一些教师需要对其加强师风师德建设的"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "teacher_qualification",
+      "sample_id": "32",
+      "question": "很多人因为有了受教育的机会而得到了和父辈完全不同的人生发展机遇。这说明教育在人的发展中起到____。",
+      "options": {
+        "A": "辅助作用",
+        "B": "决定作用",
+        "C": "次要作用",
+        "D": "主导作用"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "teacher_qualification",
+      "sample_id": "41",
+      "question": "作为古埃及文明的象征之一，____既寄托了古埃及人对死后重生的向往，又证明了新一代法老王权统治的神圣不可侵犯，充分显示了古埃及人的高度智慧和精湛的建筑艺术。",
+      "options": {
+        "A": "金字塔",
+        "B": "帕特农神庙",
+        "C": "圆形竞技场",
+        "D": "麦加清真寺"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "teacher_qualification",
+      "sample_id": "21",
+      "question": "中小学教科书不同于其他任何书籍的基本特点是内容的____。",
+      "options": {
+        "A": "准确性",
+        "B": "示范性",
+        "C": "新颖性",
+        "D": "基础性"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "teacher_qualification",
+      "sample_id": "30",
+      "question": "在讲解方程时，王老师先讲一元一次方程，再讲二元一次方程，然后讲一元二次方程，逐步加深难度。这种教学方式所遵循的原则是____。",
+      "options": {
+        "A": "理论联系实际原则",
+        "B": "启发性原则",
+        "C": "循序渐进原则",
+        "D": "巩固性原则"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "teacher_qualification",
+      "sample_id": "4",
+      "question": "学校规定学生不能烫染头发，但是小文为了彰显个性，在假期把头发染成了棕色。面对小文的情况，教师应该怎样处理？____",
+      "options": {
+        "A": "年轻人追求个性是合情合理的，应该宽容对待",
+        "B": "违反学校的校规，应该严格处分",
+        "C": "强制要求小文将头发颜色染回来才可以进校门",
+        "D": "探明小文违反校规的原因，并对其进行劝导和教育"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "teacher_qualification",
+      "sample_id": "27",
+      "question": "有的成语与历史人物密切相关。下列选项中，与“狡兔三窟”相关的历史人物是____。",
+      "options": {
+        "A": "管仲与齐桓公",
+        "B": "毛遂与平原君",
+        "C": "冯谖与孟尝君",
+        "D": "曹刿与鲁庄公"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "teacher_qualification",
+      "sample_id": "15",
+      "question": "县级以上地方各级人民代表大会是县级以上地方国家权力机关，其职权不包括____。",
+      "options": {
+        "A": "改变或撤销本级人大常务委员会不适当的决定",
+        "B": "选举并有权罢免本级人民法院院长",
+        "C": "批准本行政区域内的预算执行情况的报告",
+        "D": "决定并宣布下一级行政区城进入紧急状态"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "teacher_qualification",
+      "sample_id": "7",
+      "question": "在古代印度，有一户人家经营一家棉布店销售自己手工制作的衣服。你认为这户人家属于哪个等级？____",
+      "options": {
+        "A": "婆罗门",
+        "B": "刹帝利",
+        "C": "吠舍",
+        "D": "首陀罗"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "teacher_qualification",
+      "sample_id": "17",
+      "question": "李老师在教学生区分形近字“渴”“竭”“碣”“谒”时，将四个字相同的右半部分用白色粉笔写出，相异的左半部分用彩色粉笔写出。李老师运用了知觉的____。",
+      "options": {
+        "A": "整体性",
+        "B": "选择性",
+        "C": "理解性",
+        "D": "恒常性"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "teacher_qualification",
+      "sample_id": "34",
+      "question": "找规律填数字是一项很有趣的活动，特别锻炼观察和思考能力。下列选项中，填入数列“1、7、8、57、____、26050”空缺处的数字，符合该组数字排列规律的是____。",
+      "options": {
+        "A": "456",
+        "B": "457",
+        "C": "458",
+        "D": "459"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "business_administration",
+      "sample_id": "7",
+      "question": "下列关于不存在减值迹象的可供出售金融资产会计处理的表述，正确的是____。",
+      "options": {
+        "A": "取得时将发生的相关交易费用计入当期损益",
+        "B": "将出售的剩余部分重分类为交易性金融资产",
+        "C": "资产负债表日将公允价值与账面价值的差额计入当期损益",
+        "D": "将出售时实际收到的金额与账面价值之间的差额计入当期损益"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "business_administration",
+      "sample_id": "30",
+      "question": "“预付账款”科目明细账中若有贷方余额，应计入资产负债表中的____项目。",
+      "options": {
+        "A": "应收账款",
+        "B": "应付账款",
+        "C": "预收账款",
+        "D": "预付账款"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "business_administration",
+      "sample_id": "0",
+      "question": "最早对管理的具体职能加以概括和系统论述的是____。",
+      "options": {
+        "A": "泰罗",
+        "B": "法约尔",
+        "C": "孔茨",
+        "D": "韦伯"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "business_administration",
+      "sample_id": "25",
+      "question": "某股份有限公司对期末存货采用成本与可变现净值孰低法计价，2011年12月31日A库存商品的实际成本为40万元，预计进一步加工所需费用为16万元，预计销售费用及税金为8万元。该库存商品的市场销售价格为60万元。假定该公司以前年度未计提存货跌价准备，则2011年12月31日该项存货应计提的跌价准备为____万元。",
+      "options": {
+        "A": "0",
+        "B": "4",
+        "C": "16",
+        "D": "20"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "business_administration",
+      "sample_id": "28",
+      "question": "证券市场线可以用来描述市场均衡条件下单项资产或资产组合的期望收益与风险之间的关系。当投资者的风险厌恶感普遍减弱时，会导致证券市场线____。",
+      "options": {
+        "A": "向下平行移动",
+        "B": "斜率上升",
+        "C": "斜率下降",
+        "D": "向上平行移动"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "business_administration",
+      "sample_id": "19",
+      "question": "存货的可变现净值是指____。",
+      "options": {
+        "A": "预计售价",
+        "B": "现时的重置成本",
+        "C": "预计售价减去进一步加工的成本和预计销售费用",
+        "D": "存货的折现值"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "business_administration",
+      "sample_id": "27",
+      "question": "甲企业以融资租赁方式租入乙企业的一台机械设备，则下列对该设备计提折旧的叙述中，正确的是____。",
+      "options": {
+        "A": "甲企业对该设备不计提折旧",
+        "B": "甲企业应采用与自有资产相一致的会计政策",
+        "C": "如果能够合理确定该设备在租赁期届满时甲企业将会取得此设备的所有权，则应以该设备全新时的预计使用年限作为折旧期间",
+        "D": "该设备的折旧方法和折旧年限应按乙企业有关资产的折旧方法和折旧年限处理"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "business_administration",
+      "sample_id": "17",
+      "question": "边际贡献率和变动成本率____。",
+      "options": {
+        "A": "反方向变化",
+        "B": "同方向变化",
+        "C": "同比例变化",
+        "D": "反比例变化"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "business_administration",
+      "sample_id": "6",
+      "question": "对于自行开发取得的无形资产，在研究阶段发生的支出应计入____。",
+      "options": {
+        "A": "无形资产的成本",
+        "B": "当期损益",
+        "C": "投资收益",
+        "D": "其他业务成本"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "business_administration",
+      "sample_id": "23",
+      "question": "采用权益法核算长期股权投资时，对于被投资企业因外币资本结算引起的所有者权益的增加，投资企业应按所拥有的表决权资本的比例计算应享有的份额，将其计入____。",
+      "options": {
+        "A": "资本公积",
+        "B": "投资收益",
+        "C": "其他业务收入",
+        "D": "营业外收入"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "business_administration",
+      "sample_id": "2",
+      "question": "当所在行业处于寿命周期的成熟期时，大企业应采取的竞争战略是____。",
+      "options": {
+        "A": "集中化战略",
+        "B": "成本集聚战略",
+        "C": "稳定型战略",
+        "D": "差异化战略"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "business_administration",
+      "sample_id": "16",
+      "question": "已知某投资项目的原始投资额为1500万元，建设期2年，投产后第1年到第5年每年净现金流量为50万元，第6年到第10年每年净现金流量为80万元，则该项目包括建设期的静态投资回收期为____年。",
+      "options": {
+        "A": "6.375",
+        "B": "8.375",
+        "C": "5.625",
+        "D": "7.625"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "business_administration",
+      "sample_id": "22",
+      "question": "利润是边际贡献和____的差额。",
+      "options": {
+        "A": "变动成本",
+        "B": "固定成本总额",
+        "C": "销售收入",
+        "D": "成本总额"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "business_administration",
+      "sample_id": "11",
+      "question": "假设业务发生前速动比率大于1，偿还应付账款若干，将会____。",
+      "options": {
+        "A": "增大流动比率，不影响速动比率",
+        "B": "增大速动比率，不影响流动比率",
+        "C": "增大流动比率，也增大速动比率",
+        "D": "降低流动比率，也降低速动比率"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "business_administration",
+      "sample_id": "9",
+      "question": "经营战略的本质是____。",
+      "options": {
+        "A": "目标与目的",
+        "B": "资源",
+        "C": "公司远景",
+        "D": "组织结构"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "business_administration",
+      "sample_id": "13",
+      "question": "已知某企业生产销售甲、乙两种产品，2005年销售量分别为10万件和15万件，单价分别为20元和30元，单位变动成本分别为12元和15元，单位变动销售成本分别为10元和12元，固定成本总额为100万元，则下列说法不正确的是____。",
+      "options": {
+        "A": "加权平均边际贡献率56",
+        "B": "加权平均边际贡献率为46",
+        "C": "盈亏临界点销售额为213",
+        "D": "甲产品盈亏临界点销售量为3"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "business_administration",
+      "sample_id": "12",
+      "question": "当两个投资方案为互斥选择时，应优先选择____。",
+      "options": {
+        "A": "净现值大的方案",
+        "B": "现值指数大的方案",
+        "C": "内含报酬率大的方案",
+        "D": "投资额小的方案"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "business_administration",
+      "sample_id": "18",
+      "question": "企业内部环境分析的核心是对企业____的分析。",
+      "options": {
+        "A": "财务状况",
+        "B": "研究与开发能力",
+        "C": "核心能力",
+        "D": "管理人员数量及素质"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "business_administration",
+      "sample_id": "8",
+      "question": "下列关于金融资产的后续计量的说法，不正确的是____。",
+      "options": {
+        "A": "资产负债表日，企业应以公允价值计量，且其变动计入当期损益的金融资产的公允价值变动计入当期损益",
+        "B": "以摊余成本计量的金融资产在持有期间应当按照摊余成本和实际利率计算确认利息收入，计入投资收益",
+        "C": "资产负债表日，以公允价值计量且其变动计入其他综合收益的金融资产应当以公允价值计量，公允价值大于取得成本的差额计入其他综合收益",
+        "D": "资产负债表日，以公允价值计量且其变动计入其他综合收益的金融资产应当以公允价值计量，且其公允价值变动计入当期损益"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "business_administration",
+      "sample_id": "4",
+      "question": "《价格法》并没有对所有的价格歧视都加以禁止，应加以禁止的价格歧视行为是____",
+      "options": {
+        "A": "甲企业对乙企业和丙企业提供相同的商品或服务，但实行不同的价格",
+        "B": "运输企业对老人、在岗人员和学生制定不同的价格",
+        "C": "寒暑假期间，民航对乘坐飞机的教师可凭教师证给予7折优惠",
+        "D": "电信部门对单位用市话和家庭用市话制定不同的收费标准"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "business_administration",
+      "sample_id": "21",
+      "question": "关于损失，下列说法中正确的是____。",
+      "options": {
+        "A": "损失是指由企业日常活动所发生的、会导致所有者权益减少的经济利益的流出",
+        "B": "损失只能计入所有者权益项目，不能计入当期损益",
+        "C": "损失是指由企业非日常活动所发生的、会导致所有者权益减少的、与向所有者分配利润无关的经济利益的流出",
+        "D": "损失只能计入当期损益，不能计入所有者权益项目"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "business_administration",
+      "sample_id": "31",
+      "question": "基层组织的管理者主要承担____。",
+      "options": {
+        "A": "决策职能",
+        "B": "控制职能",
+        "C": "承上启下的职能作用",
+        "D": "协调职能"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "business_administration",
+      "sample_id": "32",
+      "question": "产品组合的长度是____。",
+      "options": {
+        "A": "产品大类的数量",
+        "B": "产品项目的数量",
+        "C": "产品大类的相关程度",
+        "D": "产品大类的序列"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "business_administration",
+      "sample_id": "15",
+      "question": "某企业只生产一种产品，单价5元，销量100件，变动成本率30%，则贡献边际为____。",
+      "options": {
+        "A": "150元",
+        "B": "250元",
+        "C": "350元",
+        "D": "450元"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "business_administration",
+      "sample_id": "20",
+      "question": "下列各项中，属于狭义在产品的是____。",
+      "options": {
+        "A": "正在车间加工的在制品",
+        "B": "本步骤已完工，但还需继续加工的半成品",
+        "C": "已完工，但尚未验收入库的产成品",
+        "D": "已完工，但需对外销售的自制半成品"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "art_studies",
+      "sample_id": "15",
+      "question": "“吴门四家”不包括____。",
+      "options": {
+        "A": "沈周",
+        "B": "文征明",
+        "C": "唐寅",
+        "D": "徐渭"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "art_studies",
+      "sample_id": "26",
+      "question": "最早发展工业设计的北欧国家，开创北欧工业设计之先河的是____。",
+      "options": {
+        "A": "瑞典",
+        "B": "芬兰",
+        "C": "挪威",
+        "D": "波兰"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "art_studies",
+      "sample_id": "30",
+      "question": "《美狄亚》和《希波吕托斯》是____的代表作。",
+      "options": {
+        "A": "欧里庇得斯",
+        "B": "阿里斯托芬",
+        "C": "埃斯库罗斯",
+        "D": "索福克勒斯"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "art_studies",
+      "sample_id": "13",
+      "question": "因在《牧羊女》、《天山之春》、《太孜间奏曲》等舞蹈中以精湛的表演技艺享誉中外的中国舞蹈家是____。",
+      "options": {
+        "A": "阿依吐拉",
+        "B": "白淑湘",
+        "C": "陈爱莲",
+        "D": "崔美善"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "art_studies",
+      "sample_id": "19",
+      "question": "《潘烈士投海》、《黑籍冤魂》属于____。",
+      "options": {
+        "A": "时装新戏",
+        "B": "连台本戏",
+        "C": "古装新戏",
+        "D": "京剧"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "art_studies",
+      "sample_id": "9",
+      "question": "德国表现主义剧作家恺撒的代表作是____。",
+      "options": {
+        "A": "《鬼魂奏鸣曲》",
+        "B": "《从清晨到午夜》",
+        "C": "《去大马士革》",
+        "D": "《万能机器人》"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "art_studies",
+      "sample_id": "28",
+      "question": "《缀白裘》是____的集锦选本。",
+      "options": {
+        "A": "折子戏",
+        "B": "沪剧",
+        "C": "二人转",
+        "D": "乐剧"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "art_studies",
+      "sample_id": "22",
+      "question": "曹禺的《北京人》被研究者称为中国最伟大的____。",
+      "options": {
+        "A": "喜剧",
+        "B": "悲剧",
+        "C": "社会问题剧",
+        "D": "正剧"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "art_studies",
+      "sample_id": "23",
+      "question": "元代的漆器品种较多，以____为主，有剔红、剔黄、剔黑、剔彩等不同的色彩运用。",
+      "options": {
+        "A": "雕漆",
+        "B": "戗金",
+        "C": "螺钿",
+        "D": "平脱"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "art_studies",
+      "sample_id": "6",
+      "question": "1912年成立于西安的秦腔改良团体是____。",
+      "options": {
+        "A": "易俗社",
+        "B": "昆剧传习所",
+        "C": "富连成社",
+        "D": "伶工学社"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "art_studies",
+      "sample_id": "1",
+      "question": "程婴、公孙杵臼是____中的人物。",
+      "options": {
+        "A": "《赵氏孤儿》",
+        "B": "《杀狗记》",
+        "C": "《墙头马上》",
+        "D": "《岳阳楼》"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "art_studies",
+      "sample_id": "27",
+      "question": "明传奇《目连救母劝善记》是____写的。",
+      "options": {
+        "A": "周朝俊",
+        "B": "高濂",
+        "C": "许自昌",
+        "D": "郑自珍"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "art_studies",
+      "sample_id": "14",
+      "question": "《十五贯》又叫____。",
+      "options": {
+        "A": "《清忠谱》",
+        "B": "《双熊梦》",
+        "C": "《十五贯戏言成巧祸》",
+        "D": "《奈何天》"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "art_studies",
+      "sample_id": "10",
+      "question": "创作风格被誉为“音乐芭蕾”的芭蕾舞编导大师是____。",
+      "options": {
+        "A": "马里乌斯.彼季帕",
+        "B": "米歇尔.福金",
+        "C": "乔治.巴兰钦",
+        "D": "列夫.伊万诺夫"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "art_studies",
+      "sample_id": "2",
+      "question": "____不是古典主义戏剧的代表人物。",
+      "options": {
+        "A": "高乃依",
+        "B": "拉辛",
+        "C": "莎士比",
+        "D": "莫里哀"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "art_studies",
+      "sample_id": "12",
+      "question": "____不是水华的作品。",
+      "options": {
+        "A": "《早春二月》",
+        "B": "《林家铺子》",
+        "C": "《土地》",
+        "D": "《白毛女》"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "art_studies",
+      "sample_id": "0",
+      "question": "蓝印花布是一种传统的民间纺织印染工艺品。蓝印花布印制方法始于____。",
+      "options": {
+        "A": "汉代",
+        "B": "魏晋时期",
+        "C": "唐代",
+        "D": "宋代"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "art_studies",
+      "sample_id": "20",
+      "question": "商代青铜器的代表纹样是____。",
+      "options": {
+        "A": "饕餮纹、夔纹",
+        "B": "窃曲纹、环带纹",
+        "C": "蟠螭纹",
+        "D": "铭文"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "art_studies",
+      "sample_id": "17",
+      "question": "歌剧《奥菲欧》的作者蒙特威尔第是____。",
+      "options": {
+        "A": "意大利人",
+        "B": "德国人",
+        "C": "希腊人",
+        "D": "英国人"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "art_studies",
+      "sample_id": "11",
+      "question": "《钦差大臣》是____创作的。",
+      "options": {
+        "A": "萧伯纳",
+        "B": "契诃夫",
+        "C": "易卜生",
+        "D": "果戈理"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "art_studies",
+      "sample_id": "3",
+      "question": "____创作的《大卫》是第一件复兴了古代裸体雕像传统的作品。",
+      "options": {
+        "A": "吉贝尔蒂",
+        "B": "布鲁内莱斯基",
+        "C": "多纳泰罗",
+        "D": "马萨乔"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "art_studies",
+      "sample_id": "8",
+      "question": "《羊泉村》、《狗占马槽》是文艺复兴时期____的代表作。",
+      "options": {
+        "A": "歌德",
+        "B": "易卜生",
+        "C": "洛卜.德.维迦",
+        "D": "威廉.莎士比亚"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "art_studies",
+      "sample_id": "7",
+      "question": "《枉凝眉》是电视剧____的主题曲。",
+      "options": {
+        "A": "《红楼梦》",
+        "B": "《水浒传》",
+        "C": "《四世同堂》",
+        "D": "《小街》"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "art_studies",
+      "sample_id": "29",
+      "question": "《尼伯龙根的指环》是____的作品。",
+      "options": {
+        "A": "布拉姆斯",
+        "B": "肖邦",
+        "C": "威尔第",
+        "D": "瓦格纳"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "art_studies",
+      "sample_id": "24",
+      "question": "《方珍珠》、《西望长安》和《宝船》是____的作品。",
+      "options": {
+        "A": "田汉",
+        "B": "郭沫若",
+        "C": "欧阳予倩",
+        "D": "老舍"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "professional_tour_guide",
+      "sample_id": "23",
+      "question": "李求真在“万里晴空，几片闲云浮海角；一湾碧水，八方游子恋天涯”联语中巧妙地嵌入了“海角天涯”四个字，它是____省的旅游名胜。",
+      "options": {
+        "A": "广东",
+        "B": "广西",
+        "C": "贵州",
+        "D": "海南"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "professional_tour_guide",
+      "sample_id": "25",
+      "question": "元大都是按照____传统都城的布局建造的。",
+      "options": {
+        "A": "汉族",
+        "B": "藏族",
+        "C": "蒙古族",
+        "D": "满族"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "professional_tour_guide",
+      "sample_id": "16",
+      "question": "世界旅游组织总部设在____。",
+      "options": {
+        "A": "旧金山",
+        "B": "曼谷",
+        "C": "海牙",
+        "D": "马德里"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "professional_tour_guide",
+      "sample_id": "0",
+      "question": "《临川先生文集》中的“王临川”用的是____称谓。",
+      "options": {
+        "A": "别号",
+        "B": "官爵",
+        "C": "地望",
+        "D": "排行"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "professional_tour_guide",
+      "sample_id": "6",
+      "question": "上海豫园鱼乐榭有一上实下空的墙，遮挡了原来流水较近的短处，产生了源远流长的效果，这是____的神来之笔。",
+      "options": {
+        "A": "抑景",
+        "B": "框景",
+        "C": "借景",
+        "D": "障景"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "professional_tour_guide",
+      "sample_id": "17",
+      "question": "《梦溪笔谈》被称为“中国科学史上的坐标”，其作者是____。",
+      "options": {
+        "A": "沈括",
+        "B": "祖冲之",
+        "C": "徐霞客",
+        "D": "吴敬梓"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "professional_tour_guide",
+      "sample_id": "10",
+      "question": "西周时的商高是见于著述的中国古代第一位____。",
+      "options": {
+        "A": "农学家",
+        "B": "医学家",
+        "C": "数学家",
+        "D": "天文学家"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "professional_tour_guide",
+      "sample_id": "19",
+      "question": "我国成功发射的世界首颗量子科学实验卫星叫____。",
+      "options": {
+        "A": "“墨子号”",
+        "B": "“玉兔号”",
+        "C": "“嫦娥号”",
+        "D": "“天宫号”"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "professional_tour_guide",
+      "sample_id": "5",
+      "question": "中国历史上第一个奴隶制国家政权夏朝建立在____。",
+      "options": {
+        "A": "晋南",
+        "B": "洛阳",
+        "C": "安阳",
+        "D": "二里岗"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "professional_tour_guide",
+      "sample_id": "22",
+      "question": "清乾隆年间“四大徽班进京”对京剧艺术的形成影响深远，四大徽班中最早进京演出并大获成功的是____。",
+      "options": {
+        "A": "和春班",
+        "B": "四喜班",
+        "C": "三庆班",
+        "D": "春台班"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "professional_tour_guide",
+      "sample_id": "8",
+      "question": "我国的“四大名砚”中，唯一不用岩石为砚材制作原料的是____。",
+      "options": {
+        "A": "端砚",
+        "B": "歙砚",
+        "C": "澄泥砚",
+        "D": "洮河砚"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "professional_tour_guide",
+      "sample_id": "11",
+      "question": "被誉为“四大国宝”的我国一级保护动物是____。",
+      "options": {
+        "A": "藏羚羊、白唇鹿、白鳍豚、金丝猴",
+        "B": "华南虎、白鳍豚、亚洲象、大熊猫",
+        "C": "大熊猫、金丝猴、白鳍豚、白唇鹿",
+        "D": "金丝猴、东北虎、白唇鹿、亚洲象"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "professional_tour_guide",
+      "sample_id": "1",
+      "question": "广东风味小吃有____。",
+      "options": {
+        "A": "猫耳朵",
+        "B": "五芳斋粽子",
+        "C": "双皮奶",
+        "D": "虾爆鳝面"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "professional_tour_guide",
+      "sample_id": "2",
+      "question": "我国国内卫星通信网正式建成于____。",
+      "options": {
+        "A": "1980年",
+        "B": "1983年",
+        "C": "1986年",
+        "D": "1988年"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "professional_tour_guide",
+      "sample_id": "13",
+      "question": "我国现存最古老的木结构建筑位于____。",
+      "options": {
+        "A": "山西五台县南禅寺",
+        "B": "山西五台县佛光寺",
+        "C": "山西五台县塔院寺",
+        "D": "山西芮城县广仁王庙"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "professional_tour_guide",
+      "sample_id": "18",
+      "question": "北方园林尤以____为代表。",
+      "options": {
+        "A": "开封",
+        "B": "西安",
+        "C": "洛阳",
+        "D": "北京"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "professional_tour_guide",
+      "sample_id": "24",
+      "question": "下列园林建筑中，____形式优美且不讲究对称布局。",
+      "options": {
+        "A": "榭",
+        "B": "轩",
+        "C": "亭",
+        "D": "廊"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "professional_tour_guide",
+      "sample_id": "21",
+      "question": "郁金香真正的原产地是____。",
+      "options": {
+        "A": "荷兰",
+        "B": "土耳其",
+        "C": "法国",
+        "D": "意大利"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "professional_tour_guide",
+      "sample_id": "14",
+      "question": "____是伦敦的标志性建筑之一，有英国最大的钟。",
+      "options": {
+        "A": "伦敦塔桥",
+        "B": "伊丽莎白塔",
+        "C": "圣保罗教堂",
+        "D": "海德公园"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "professional_tour_guide",
+      "sample_id": "12",
+      "question": "英国为了打开中国市场，在____发动了鸦片战争，清朝战败。",
+      "options": {
+        "A": "1780年",
+        "B": "1820年",
+        "C": "1840年",
+        "D": "1860年"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "professional_tour_guide",
+      "sample_id": "27",
+      "question": "下列风物特产中，属于韩国风物特产的是____。",
+      "options": {
+        "A": "珍珠",
+        "B": "燕窝",
+        "C": "高丽参",
+        "D": "香料"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "professional_tour_guide",
+      "sample_id": "4",
+      "question": "对我国名山的描述正确的是____。",
+      "options": {
+        "A": "泰山有“天下第一山”之称，被列入世界自然与文化双重遗产",
+        "B": "黄山有“五岳独秀”之称，被列入世界自然与文化双重遗产",
+        "C": "华山最高峰南峰海拔1800米，自古以险闻名遐迩",
+        "D": "衡山有七十二峰，三大主峰莲花峰、天都峰、祝融峰都超过1800米"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "professional_tour_guide",
+      "sample_id": "3",
+      "question": "东汉由西汉王室刘秀创建，建都____。",
+      "options": {
+        "A": "长安",
+        "B": "洛阳",
+        "C": "成都",
+        "D": "建业"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "professional_tour_guide",
+      "sample_id": "20",
+      "question": "我国最大的丛书是____。",
+      "options": {
+        "A": "《吕氏春秋》",
+        "B": "《永乐大典》",
+        "C": "《古今图书集成》",
+        "D": "《四库全书》"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "professional_tour_guide",
+      "sample_id": "28",
+      "question": "西汉的____，包括《素问》和《灵枢》两部分，奠定了传统中医学理论基础，是我国现存最早的一部医书。",
+      "options": {
+        "A": "《黄帝内经》",
+        "B": "《伤寒杂病论》",
+        "C": "《脉经》",
+        "D": "《千金方》"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "tax_accountant",
+      "sample_id": "40",
+      "question": "甲公司某零件年需要量为2000件，每次订货成本为30元，单位储存成本为0.75元/件。按照经济订货量进货，下列计算结果中错误的是____。",
+      "options": {
+        "A": "经济订货量为400件",
+        "B": "年订货次数为5次",
+        "C": "总订货成本为300元",
+        "D": "与进货批量相关的总成本为300元"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "tax_accountant",
+      "sample_id": "31",
+      "question": "M公司资金周转出现困难，其法定代表人甲向好友乙借款100万元，甲把自己的宝马汽车抵押给乙，抵押合同中约定若甲不能按时还钱，甲的宝马汽车归乙所有。下列说法正确的是____。",
+      "options": {
+        "A": "该抵押未登记，乙的抵押权未生效",
+        "B": "甲、乙的约定无效",
+        "C": "甲、乙的约定经登记才有效",
+        "D": "甲应把自己的汽车交付给乙，抵押权才生效"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "tax_accountant",
+      "sample_id": "27",
+      "question": "下列关于车船税的说法中，正确的是____。",
+      "options": {
+        "A": "拖拉机属于车船税的征收范围",
+        "B": "扣缴义务人代扣代缴车船税的，车辆登记地主管税务机关不再征收",
+        "C": "境内单位和个人将船舶出租到境外的，不征收车船税",
+        "D": "客货两用车依照乘用车的标准计征车船税"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "tax_accountant",
+      "sample_id": "4",
+      "question": "某酒厂为增值税一般纳税人，2020年10月发放1吨自制白酒作为职工福利，同类白酒不含税售价50000元/吨，成本价35000元/吨。该酒厂上述业务当月应纳消费税____元。",
+      "options": {
+        "A": "7700",
+        "B": "8700",
+        "C": "10000",
+        "D": "11000"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "tax_accountant",
+      "sample_id": "42",
+      "question": "2020年5月10日，税务机关在检查某公司的纳税情况过程中，发现该公司2019年的业务存在关联交易，少缴纳企业所得税30万元。该公司于2020年5月31日补缴了该税款，并按规定提供了同期资料及有关资料。已知2019年12月31日中国人民银行公布的一年期人民币贷款年利率为6%。税务机关对该公司补缴税款应加收利息____万元。",
+      "options": {
+        "A": "1.8",
+        "B": "1.95",
+        "C": "3.3",
+        "D": "3.6"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "tax_accountant",
+      "sample_id": "1",
+      "question": "FY公司与FC机械厂均为国有企业，合资设立A有限责任公司(以下简称“A公司”)，出资比例为30%与70%。下列有关A公司董事会组成的说法中，不符合规定的是____。",
+      "options": {
+        "A": "董事会成员中应当有公司职工代表",
+        "B": "董事张某任期内辞职，在新选出董事就任前，张某仍应履行董事职责",
+        "C": "A公司董事长可由公司章程规定由小股东FY公司派人担任",
+        "D": "FY公司和FC机械厂可通过公司章程约定不按出资比例分红"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "tax_accountant",
+      "sample_id": "15",
+      "question": "以下项目在计算土地增值税时，不得扣除成本费用是____。",
+      "options": {
+        "A": "建成后产权属于全体业主的会所",
+        "B": "建成后无偿移交派出所用于办公的房屋",
+        "C": "建成后有偿出售的停车场",
+        "D": "建成后待售出租的商业用房"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "tax_accountant",
+      "sample_id": "32",
+      "question": "甲、乙、丙成立一家科贸有限公司，约定公司注册资本100万元，甲、乙、丙各按20%、30%、50%的比例出资。甲、乙缴足了出资，丙仅实缴30万元。公司章程对于红利分配没有特别约定。当年年底公司进行分红。对此，下列说法中正确的是____。",
+      "options": {
+        "A": "丙只能按30%的比例分红",
+        "B": "应按实缴注册资本80万元，由甲、乙、丙按各自的实际出资比例分红",
+        "C": "由于丙违反出资义务，其他股东可通过决议取消其当年分红资格",
+        "D": "丙有权按50%的比例分红，但应当承担未足额出资的违约责任"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "tax_accountant",
+      "sample_id": "8",
+      "question": "对于不符合收入准则规定的合同成立的条件，企业将已收取客户的对价确认为收入的条件为____。",
+      "options": {
+        "A": "开具增值税专用发票",
+        "B": "不再负有向客户转让商品的剩余义务，且已向客户收取的对价无需退回",
+        "C": "具有商业实质",
+        "D": "商品已经发出"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "tax_accountant",
+      "sample_id": "18",
+      "question": "下列各项中，不属于增量预算应遵循的假定是____。",
+      "options": {
+        "A": "以现有业务活动和各项活动的开支水平，确定预算期各项活动的预算数",
+        "B": "预算费用标准必须进行调整",
+        "C": "企业现有各项业务的开支水平是合理的，在预算期予以保持",
+        "D": "企业现有业务活动是合理的，不需要进行调整"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "tax_accountant",
+      "sample_id": "22",
+      "question": "甲公司2019年3月31日发现2018年度多计管理费用200万元，并进行了2018年企业所得税申报，甲公司适用企业所得税税率25%，并按净利润的10%提取法定盈余公积。假设甲公司2018年度财务报表于2019年3月10日对外报出，且当年度企业所得税申报的应纳税所得税额大于零，则下列甲公司对此项重要前期差错进行更正的会计处理中正确的是____。",
+      "options": {
+        "A": "调减2019年度当期管理费用200万元",
+        "B": "调增2019年当期未分配利润150万元",
+        "C": "调减2019年年初未分配利润135万元",
+        "D": "调增2019年年初未分配利润135万元"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "tax_accountant",
+      "sample_id": "10",
+      "question": "下列各项中，属于非相关成本的是____。",
+      "options": {
+        "A": "机会成本",
+        "B": "重置成本",
+        "C": "差额成本",
+        "D": "沉没成本"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "tax_accountant",
+      "sample_id": "19",
+      "question": "下列有关或有事项的表述中，正确的是____。",
+      "options": {
+        "A": "清偿因或有事项而确认的负债所需支出全部或部分预期由第三方补偿时，补偿金额在很可能收到时才能作为资产单独确认",
+        "B": "对于或有事项既要确认或有负债，也要确认或有资产",
+        "C": "对固定资产计提折旧不属于或有事项",
+        "D": "或有事项应确认为预计负债"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "tax_accountant",
+      "sample_id": "36",
+      "question": "某县生猪屠宰主管部门强制该县50户养猪农民养殖1号猪，并对其他品种的生猪将不予屠宰。对于此行为，下列说法正确的是____。",
+      "options": {
+        "A": "由于该行为属于普遍约束力的决定、命令，属于行政诉讼不受理的案件范围",
+        "B": "该行为是行政机关为作出行政行为而实施的过程性行政行为，因此不具可诉性",
+        "C": "该行为是具体行政行为，具有可诉性",
+        "D": "该行为是国家行为，属于行政诉讼不受理的案件范围"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "tax_accountant",
+      "sample_id": "34",
+      "question": "某卷烟批发企业在2020年10月发生下列业务：批发销售给卷烟零售企业卷烟10标准箱，取得不含税收入150万元；批发销售给卷烟批发商卷烟5标准箱，取得不含税收入65万元。该企业当月应纳消费税____万元。",
+      "options": {
+        "A": "16.5",
+        "B": "16.75",
+        "C": "23.65",
+        "D": "24.03"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "tax_accountant",
+      "sample_id": "13",
+      "question": "下列说法符合律师事务所及其从业人员个人所得税征收规定的是____。",
+      "options": {
+        "A": "兼职律师从律师事务所取得工资、薪金性质的所得，事务所在代扣代缴其个人所得税时，应先扣除税法规定的费用扣除标准",
+        "B": "计算律师事务所经营所得时，出资律师本人的工资、薪金不得扣除",
+        "C": "律师个人承担的按照律师协会规定参加的业务培训费用，不得扣除",
+        "D": "受雇于律师事务所的律师从事务所取得的分成收入，应单独作为一个月的工资、薪金，扣除办案费用后缴纳个人所得税"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "tax_accountant",
+      "sample_id": "9",
+      "question": "关于税务登记的说法，错误的是____。",
+      "options": {
+        "A": "一般纳税人资格认定的权限，在县(市、区)税务局或同级别的税务分局",
+        "B": "纳税人应当向其机构所在地主管税务机关申请一般纳税人资格认定",
+        "C": "年应税销售额达到一般纳税人标准的纳税人，未申请办理一般纳税人手续的，应按销售额依照增值税税率计算应纳税额，可以抵扣进项税额，但不得使用增值税专用发票",
+        "D": "纳税人应在领取《税务登记证》副本后和申报纳税之前，申请税种认定登记"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "tax_accountant",
+      "sample_id": "46",
+      "question": "境外旅客购物离境退税的方式包括现金退税和银行转账退税两种方式。自行选择退税方式时，退税额应未超过____元。",
+      "options": {
+        "A": "500",
+        "B": "1000",
+        "C": "5000",
+        "D": "10000"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "tax_accountant",
+      "sample_id": "44",
+      "question": "2020年10月，为响应环保节能号召，陈某从汽车4S店(增值税一般纳税人)购买一辆新能源汽车，支付不含税价款150000元。另支付汽车4S店代办保险费2000元，代办车辆牌照费300元，代收款项4S店未开具发票。陈某应纳车辆购置税____元。",
+      "options": {
+        "A": "0",
+        "B": "10500",
+        "C": "15000",
+        "D": "15203.54"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "tax_accountant",
+      "sample_id": "37",
+      "question": "下列各项中，不属于税务行政诉讼目的的是____。",
+      "options": {
+        "A": "维护和监督税务机关依法行使行政职权",
+        "B": "保证税法的公平、公正",
+        "C": "保护纳税人、扣缴义务人等当事人的合法权益",
+        "D": "保证人民法院正确、及时审理税务行政案件"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "tax_accountant",
+      "sample_id": "45",
+      "question": "某供热企业为增值税一般纳税人，2020年10月取得不含税供热收入860万元，其中向居民个人收取120万元，当月外购原材料取得增值税专用发票注明税额70万元。该企业2020年10月可以抵扣的进项税额为____万元。",
+      "options": {
+        "A": "15.13",
+        "B": "24.9",
+        "C": "28.94",
+        "D": "60.23"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "tax_accountant",
+      "sample_id": "48",
+      "question": "某企业为增值税一般纳税人，2021年6月从某花木栽培公司手中购入花卉1100盆，取得的专用发票上注明价款为110580元。该企业将1/4用于赠送给某节日庆典，其余全部卖给客户取得产品不含税销售额705000元。则该企业当月应纳增值税税额为____元。",
+      "options": {
+        "A": "59442",
+        "B": "91236.2",
+        "C": "107824.6",
+        "D": "74647.8"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "tax_accountant",
+      "sample_id": "39",
+      "question": "下列凭证中，需要计算缴纳印花税的是____。",
+      "options": {
+        "A": "无息、贴息贷款合同",
+        "B": "新设立的资金账簿",
+        "C": "财产所有人将财产赠给学校所立的书据",
+        "D": "施工单位分包给其他施工单位的分包合同"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "tax_accountant",
+      "sample_id": "2",
+      "question": "下列关于预约定价安排管理的表述中，正确的是____。",
+      "options": {
+        "A": "预约定价安排执行期满后自动失效，企业申请续签的，应当在预约定价安排执行期满之日前30日内向税务机关提出续签申请",
+        "B": "企业申请双边预约定价安排的，应及时向省级税务机关提出谈签意向",
+        "C": "预约定价安排适用于自企业提交正式书面申请年度当年起10个连续年度的关联交易",
+        "D": "在预约定价安排执行期内，税务机关应当每年监控企业执行预约定价安排的情况"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "tax_accountant",
+      "sample_id": "3",
+      "question": "下列各项行为中，应征收个人所得税的是____。",
+      "options": {
+        "A": "离婚析产分割房屋产权",
+        "B": "军人的转业费、复员费、退役金",
+        "C": "按照国家统一规定发放的退休费、离休费",
+        "D": "个人购买福利彩票，一次中奖收入12000元"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "physician",
+      "sample_id": "28",
+      "question": "早期出现肺门及纵膈多发淋巴结转移的肺癌类型是____",
+      "options": {
+        "A": "鳞癌",
+        "B": "大细胞肺癌",
+        "C": "小细胞肺癌",
+        "D": "腺癌"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "physician",
+      "sample_id": "35",
+      "question": "诊断性腹腔穿刺不应用于____",
+      "options": {
+        "A": "小儿及老年人",
+        "B": "精神状态不正常者",
+        "C": "昏迷病人",
+        "D": "诊断已明确的病人"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "physician",
+      "sample_id": "30",
+      "question": "医疗机构从业人员基本行为规范是哪些人应当遵守的。____",
+      "options": {
+        "A": "医生",
+        "B": "护士",
+        "C": "所有从业人员",
+        "D": "其他人员"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "physician",
+      "sample_id": "43",
+      "question": "患者男，56岁。右膝关节疼痛半年，加重5天，尤以上楼梯时加剧。X线检查显示膝关节退行性改变，诊断为髌骨软骨软化症。非手术治疗首先应制动膝关节的时间是____",
+      "options": {
+        "A": "1～2周",
+        "B": "3~4周",
+        "C": "4~5周",
+        "D": "6~7周"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "physician",
+      "sample_id": "3",
+      "question": "给胃癌患者实施直肠指诊检查的目的是了解有无____",
+      "options": {
+        "A": "种植转移",
+        "B": "淋巴转移",
+        "C": "血行转移",
+        "D": "直接浸润"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "physician",
+      "sample_id": "21",
+      "question": "经典途径激活补体的抗原抗体复合物____",
+      "options": {
+        "A": "SigA与抗原组成的复合物",
+        "B": "1个lgM与抗原组成的复合物",
+        "C": "1个lgG与抗原组成的复合物",
+        "D": "1个lgE与抗原组成的复合物"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "physician",
+      "sample_id": "2",
+      "question": "约60%足月儿和80%以上的早产儿可于生后____",
+      "options": {
+        "A": "生后1～2天出现黄疸",
+        "B": "生后2～3天出现黄疸",
+        "C": "生后2～4天出现黄疸",
+        "D": "生后2～5天出现黄疸"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "physician",
+      "sample_id": "42",
+      "question": "以下母乳喂养的优点中，不正确的是____",
+      "options": {
+        "A": "蛋白质、脂肪、糖比例合适",
+        "B": "母乳含免疫性物质",
+        "C": "母乳喂养帮助母亲产后子宫复原",
+        "D": "母乳中酪蛋白多"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "physician",
+      "sample_id": "5",
+      "question": "有排石史，发现左肾内有一直径0.4cm的结石，首选____",
+      "options": {
+        "A": "观察，多饮水",
+        "B": "体外冲击波碎石",
+        "C": "输尿管镜取石碎石术",
+        "D": "开放手术"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "physician",
+      "sample_id": "37",
+      "question": "一胎龄为38周的新生儿，出生体重为3500g，其体重位于同胎龄体重标准的第85百分位，下列哪个诊断最为全面而准确____",
+      "options": {
+        "A": "足月儿，适于胎龄儿",
+        "B": "足月儿，大于胎龄儿",
+        "C": "过期产儿，巨大儿",
+        "D": "过期产儿，大于胎龄儿"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "physician",
+      "sample_id": "0",
+      "question": "患者的下列哪种表现有可能不是因为焦虑引起的？____",
+      "options": {
+        "A": "敏感多疑",
+        "B": "丢三落四",
+        "C": "手心出汗",
+        "D": "失眠"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "physician",
+      "sample_id": "14",
+      "question": "关于肿瘤的转移错误的是____",
+      "options": {
+        "A": "胃癌可转移至盆腔",
+        "B": "乳癌可转移至锁骨上淋巴结",
+        "C": "交界性肿瘤不出现转移",
+        "D": "肝癌可出现脑转移"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "physician",
+      "sample_id": "10",
+      "question": "足月儿出生7天后出现黄疸，下列哪项诊断是不可能的____",
+      "options": {
+        "A": "败血症",
+        "B": "ABO溶血病",
+        "C": "新生儿肺炎",
+        "D": "胆道闭锁"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "physician",
+      "sample_id": "34",
+      "question": "甲肝感染____",
+      "options": {
+        "A": "抗HIV阳性",
+        "B": "抗HAV阳性",
+        "C": "抗EBV阳性",
+        "D": "抗HBC阳性"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "physician",
+      "sample_id": "9",
+      "question": "前置胎盘发生产后出血的原因____",
+      "options": {
+        "A": "子宫下段组织脆弱收缩力差",
+        "B": "子宫下段血运丰富",
+        "C": "两者均有关",
+        "D": "两者均无关"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "physician",
+      "sample_id": "38",
+      "question": "下列哪种方法诊断妊娠最可靠____",
+      "options": {
+        "A": "停经史，胎动感，腹部渐膨隆",
+        "B": "早孕反应，双合诊子宫增大，尿HCG阳性",
+        "C": "停经史，双合诊子宫增大，B超宫内见妊娠囊",
+        "D": "停经史，早孕反应，B超宫内见光团"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "physician",
+      "sample_id": "19",
+      "question": "抢救急性一氧化碳中毒，尽快纠正组织缺氧效果最佳的是哪项____",
+      "options": {
+        "A": "迅速离开现场",
+        "B": "吸氧",
+        "C": "输血",
+        "D": "高压氧舱治疗"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "physician",
+      "sample_id": "6",
+      "question": "食物中每克碳水化合物、脂肪和蛋白质可供给能量(kcal)分别为____",
+      "options": {
+        "A": "4，9，4",
+        "B": "9，4，4",
+        "C": "4，9，9",
+        "D": "9，9，4"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "physician",
+      "sample_id": "48",
+      "question": "骨骼肌中Ca离子的结合位点是____",
+      "options": {
+        "A": "肌纤蛋白",
+        "B": "原肌凝蛋白",
+        "C": "肌钙蛋白亚单位I",
+        "D": "肌钙蛋白亚单位C"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "physician",
+      "sample_id": "20",
+      "question": "补钾速度一般每小时不宜超过____",
+      "options": {
+        "A": "10mmol",
+        "B": "20mmol",
+        "C": "30mmol",
+        "D": "40mmol"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "physician",
+      "sample_id": "13",
+      "question": "不能引起肺部化脓性病变的病原体是____",
+      "options": {
+        "A": "金黄色葡萄球菌",
+        "B": "肺炎杆菌",
+        "C": "肺炎球菌",
+        "D": "嗜肺性军团杆菌"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "physician",
+      "sample_id": "18",
+      "question": "正常情况下，小儿颈曲形成的时间是____",
+      "options": {
+        "A": "7个月",
+        "B": "6个月",
+        "C": "4个月",
+        "D": "3个月"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "physician",
+      "sample_id": "11",
+      "question": "下列哪项不是医疗机构应当在12小时内向当地卫生行政部门报告的重大医疗过失行为____",
+      "options": {
+        "A": "发生死亡的",
+        "B": "有重度残疾的",
+        "C": "有中度残疾的",
+        "D": "同时二人人身损害后果的"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "physician",
+      "sample_id": "17",
+      "question": "女性，40岁，参加婚宴后右上腹痛，呈剧烈绞痛，查体见表情痛苦不安。对该患者在确诊前应禁忌的处置是____",
+      "options": {
+        "A": "镇痛药止痛",
+        "B": "抗生素消炎",
+        "C": "急查血常规",
+        "D": "行PTC检查"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "physician",
+      "sample_id": "32",
+      "question": "左心衰竭肺水肿____",
+      "options": {
+        "A": "粉红色浆液性泡沫样痰",
+        "B": "铁锈色血痰",
+        "C": "砖红色胶冻样粘痰",
+        "D": "粉红色乳样痰"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "accountant",
+      "sample_id": "10",
+      "question": "下列各项中，不属于注册会计师职业道德守则禁止的商业关系的是____。",
+      "options": {
+        "A": "审计项目组成员按照正常的商业程序从审计客户购买无论从金额还是从性质的角度考虑均不重大或特殊的商品或服务",
+        "B": "按照协议，将会计师事务所的产品或服务与客户的产品或服务结合在一起，并以双方名义捆绑销售",
+        "C": "按照协议，会计师事务所销售或推广客户的产品或服务",
+        "D": "按照协议，客户销售或推广会计师事务所的产品或服务"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "accountant",
+      "sample_id": "45",
+      "question": "某股票为固定增长股票，其固定增长率为3%，预期第一年的股利为4元。假定目前100年期长期政府债券报酬率为13%，平均风险股票的必要报酬率为18%，而该股票的贝塔系数为1.2，则该股票的价值为____元。",
+      "options": {
+        "A": "25",
+        "B": "40",
+        "C": "26.67",
+        "D": "30"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "accountant",
+      "sample_id": "43",
+      "question": "因土地规模化耕种需要，农村居民张某经批准搬迁，搬迁前住宅占用耕地220平方米，搬迁后新建自用住宅占用耕地260平方米(规定用地标准内)，当地耕地占用税税额每平方米20元，张某应缴纳耕地占用税____元。",
+      "options": {
+        "A": "0",
+        "B": "400",
+        "C": "800",
+        "D": "2600"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "accountant",
+      "sample_id": "33",
+      "question": "甲公司是牛肉生产、加工及零售企业。近期甲公司开始考虑将其业务扩展到国际市场，在劳工成本较低的越南设立统一的牛肉加工厂，并在多个国家从事牛肉加工食品零售业务。甲公司管理层采用集权式管理方式，为确保牛肉加工食品的质量，甲公司计划将所有原料牛在日本农场饲养。根据以上内容，适合甲公司选择的国际化发展战略是____。",
+      "options": {
+        "A": "多元化成长战略",
+        "B": "全球化战略",
+        "C": "多国化战略",
+        "D": "跨国化战略"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "accountant",
+      "sample_id": "41",
+      "question": "下列有关内部审计和注册会计师审计的关系的说法中，错误的是____。",
+      "options": {
+        "A": "为支持所得出的结论，内部审计和注册会计师审计中的审计人员都需要获取充分、适当的审计证据，但内部审计不会采用函证和分析程序",
+        "B": "注册会计师应当考虑内部审计工作的某些方面是否有助于确定审计程序的性质、时间安排和范围，包括了解内部控制所采用的程序、评估财务报表重大错报风险所采用的程序和实质性程序",
+        "C": "如果内部审计的工作结果表明被审计单位的财务报表在某些领域存在重大错报风险，注册会计师应对这些领域给予特别关注",
+        "D": "注册会计师必须对与财务报表审计有关的所有重大事项独立作出职业判断，而不应完全依赖内部审计工作"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "accountant",
+      "sample_id": "3",
+      "question": "税务行政复议的申请人可以在得知税务机关作出具体行政行为之日起____日内提出行政复议申请。",
+      "options": {
+        "A": "60",
+        "B": "30",
+        "C": "7",
+        "D": "3"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "accountant",
+      "sample_id": "13",
+      "question": "目前越来越普遍的显示主要绩效数据的方法是____。",
+      "options": {
+        "A": "以图解方法通过屏幕显示",
+        "B": "以口头的方式公开展示",
+        "C": "以文字的形式出版展示",
+        "D": "以报表的形式对外列报"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "accountant",
+      "sample_id": "0",
+      "question": "下列关于税法基本原则的表述中，不正确的是____。",
+      "options": {
+        "A": "税收法定原则包括税收要件法定原则和税务合法性原则",
+        "B": "税收公平原则源于法律上的平等性原则",
+        "C": "税收效率原则包含经济效率和行政效率两个方面",
+        "D": "税务机关按法定程序依法征税，可以自由做出减征、停征或免征税款的决定"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "accountant",
+      "sample_id": "9",
+      "question": "下列关于预付卡的表述中，不正确的是____。",
+      "options": {
+        "A": "记名预付卡可挂失，可赎回，不得设置有效期",
+        "B": "不记名预付卡一般不挂失，不赎回",
+        "C": "预付卡可以具有透支功能",
+        "D": "不记名预付卡有效期不得低于3年"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "accountant",
+      "sample_id": "23",
+      "question": "下列属于中央固定收入的是____。",
+      "options": {
+        "A": "增值税",
+        "B": "城市维护建设税",
+        "C": "资源税",
+        "D": "车辆购置税"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "accountant",
+      "sample_id": "40",
+      "question": "截至2015年秋，U国N航空公司与M航空公司合并已有5年，但原N公司和M公司机舱服务员的劳工合约仍未统一。为此，原N公司与M公司的机舱服务员在临近圣诞节期间，发起抗议行动，有效推动了该项问题的解决。本案例中原N公司与M公司机舱服务员的权力来源于____。",
+      "options": {
+        "A": "在管理层次中的地位",
+        "B": "个人的素质和影响",
+        "C": "参与或影响企业战略决策与实施过程",
+        "D": "利益相关者集中或联合的程度"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "accountant",
+      "sample_id": "27",
+      "question": "下列各项中，不属于TPS处理过程的基本活动的是____。",
+      "options": {
+        "A": "数据输入",
+        "B": "数据库维护",
+        "C": "文件和报告生成",
+        "D": "信息输出"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "accountant",
+      "sample_id": "8",
+      "question": "注册会计师在出具审计报告时，存在以下事项，其中不正确的是____。",
+      "options": {
+        "A": "审计报告采用书面形式",
+        "B": "审计报告由不是注册会计师的项目经理签字盖章",
+        "C": "审计报告应当具有标题，统一规范为“审计报告”",
+        "D": "审计报告应当按照审计业务约定的要求载明收件人"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "accountant",
+      "sample_id": "22",
+      "question": "根据COSO内部控制框架，反舞弊机制属于内部控制要素中的____。",
+      "options": {
+        "A": "风险评估",
+        "B": "控制活动",
+        "C": "监控",
+        "D": "信息与沟通"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "accountant",
+      "sample_id": "48",
+      "question": "下列各项中，不能增加企业核心竞争力的是____。",
+      "options": {
+        "A": "产品差异化",
+        "B": "购买生产专利权",
+        "C": "创新生产技术",
+        "D": "聘用生产外包商"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "accountant",
+      "sample_id": "26",
+      "question": "关于市场支配地位推定标准，下列不符合我国《反垄断法》规定的是____。",
+      "options": {
+        "A": "经营者在相关市场的市场份额达到1/2的，推定为具有市场支配地位",
+        "B": "2个经营者在相关市场的市场份额合计达到2/3，其中有的经营者市场份额不足1/10的，不应当推定该经营者具有市场支配地位",
+        "C": "3个经营者在相关市场的市场份额合计达到3/4，其中有2个经营者市场份额合计不足1/5的，不应当推定该两个经营者具有市场支配地位",
+        "D": "被推定具有市场支配地位的经营者，有证据证明不具有市场支配地位的，不应当认定其具有市场支配地位"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "accountant",
+      "sample_id": "15",
+      "question": "下列关于诉讼时效中止的表述，不正确的是____。",
+      "options": {
+        "A": "中止诉讼时效的事由包括不可抗力与其他障碍",
+        "B": "诉讼时效中止使已经进行的诉讼时效期间全部归于无效",
+        "C": "只有在诉讼时效期间的最后6个月内发生不可抗力的情况和其他障碍，才能中止时效的进行",
+        "D": "中止事由发生前已经经过的诉讼时效期限仍然有效，自中止时效的原因消除之日起满6个月，诉讼时效期间屑满"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "accountant",
+      "sample_id": "20",
+      "question": "某企业2016年拥有一幢三层的办公楼，原值6000万元，将其中的1/3以每月15万元的租金出租给其他单位使用，2016年4月底，原租户的租期到期，该企业将该幢办公楼进行改建，更换楼内电梯，将原值80万元的电梯更换为120万元的新电梯，为该楼安装了300万元的智能化楼宇设施，这些改建工程于7月底完工，该企业所在地省人民政府规定计算房产余值的减除比例为30%，该企业2016年应纳房产税____万元。",
+      "options": {
+        "A": "51.49",
+        "B": "52.38",
+        "C": "53.05",
+        "D": "53.19"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "accountant",
+      "sample_id": "37",
+      "question": "下列关于货币市场的表述中，正确的是____。",
+      "options": {
+        "A": "交易的证券期限长",
+        "B": "利率或要求的报酬率较高",
+        "C": "主要功能是保持金融资产的流动性",
+        "D": "主要功能是进行长期资本的融通"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "accountant",
+      "sample_id": "32",
+      "question": "某国有企业因有违反税收征收管理法的行为，被税务机关处以8000元的罚款。假定该企业收到税务行政处罚决定书的时间为2015年3月1日，则该企业4月5日缴纳罚款时的总金额为____。",
+      "options": {
+        "A": "8000元",
+        "B": "9200元",
+        "C": "13040元",
+        "D": "16640元"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "accountant",
+      "sample_id": "28",
+      "question": "甲公司平价发行5年期的公司债券，债券的票面利率为12%，每季度付息一次，到期一次偿还本金，该债券的有效年利率为____。",
+      "options": {
+        "A": "12.25%",
+        "B": "12.55%",
+        "C": "10%",
+        "D": "9.50%"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "accountant",
+      "sample_id": "34",
+      "question": "2019年5月1日，人民法院受理了对甲公司提起的破产申请。根据企业破产法律制度的规定，下列有资格担任管理人的是____。",
+      "options": {
+        "A": "甲公司董事乙",
+        "B": "甲公司董事会秘书的女儿丙",
+        "C": "曾于2014年1月1日至2015年1月1日担任甲公司法律顾问的丁律师",
+        "D": "3年前被吊销执业证书，事后重新获取执业资格的注册会计师戊"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "accountant",
+      "sample_id": "1",
+      "question": "甲公司是国内一家领先的新媒体、通信及移动增值服务公司，由于遭受世界金融危机，甲公司经济利润严重下滑，经营面临困境，但为了稳定职工队伍，公司并未进行裁员，而是实行高层管理人员减薪措施。甲公司此举采用的收缩战略方式是____。",
+      "options": {
+        "A": "转向战略",
+        "B": "放弃战略",
+        "C": "紧缩与集中战略",
+        "D": "稳定战略"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "accountant",
+      "sample_id": "47",
+      "question": "下列关于营业预算的计算等式中，不正确的是____。",
+      "options": {
+        "A": "本期生产数量=(本期销售数量+期末产成品存量)-期初产成品存量",
+        "B": "本期购货付现=本期购货付现部分+以前期赊购本期付现的部分",
+        "C": "本期材料采购数量=(本期生产耗用数量+期末材料存量)-期初材料存量",
+        "D": "本期销售商品所收到的现金=本期的销售收入+期末应收账款-期初应收账款"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "accountant",
+      "sample_id": "42",
+      "question": "下列企业中，财务困境成本最高的是____。",
+      "options": {
+        "A": "石油开采企业",
+        "B": "日用品生产企业",
+        "C": "汽车制造企业",
+        "D": "软件开发企业"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "civil_servant",
+      "sample_id": "27",
+      "question": "实验证明，植物体内含有一种觉察光的蛋白质，可以“分辨”光的强弱。这种能力很可能使植物看到人类视力所看不到的波长，而且具有较高的灵敏度。植物能感觉光照射过来的方向，光使植物知道早上什么时候该醒来，同样也能促使植物额外分泌栎精和堪非醇这两种无色色素，他们能过滤强烈的阳光，充分发挥遮光剂的作用，从而保护植物免受紫外线的强烈照射。 这段文字主要介绍的是____。",
+      "options": {
+        "A": "植物是怎么辨别方向的",
+        "B": "植物是如何避免阳光暴晒的",
+        "C": "植物具有一定意义上的“视觉”",
+        "D": "感知阳光对植物生长的重要性"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "civil_servant",
+      "sample_id": "4",
+      "question": "VIP服务本来是个好东西，大企业作为市场竞争的主体，实行差别化服务，无可厚非。但近年来，一些企业纷纷进军医院、机场、车站等公共场所，掏些赞助费，设立所谓“贵宾厅”，霸占公共资源，不仅带来浪费，更造成公共资源分配的不公。这段文字主要强调的是____。",
+      "options": {
+        "A": "公共资源不该过度VIP",
+        "B": "VIP服务导致了公共资源的不公平分配",
+        "C": "一些企业搬进医院、机场、车站办公",
+        "D": "实行差别化服务是VIP服务的优势所在"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "civil_servant",
+      "sample_id": "22",
+      "question": "3，7，16，107，____",
+      "options": {
+        "A": "1704",
+        "B": "1072",
+        "C": "1707",
+        "D": "1068"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "civil_servant",
+      "sample_id": "15",
+      "question": "在某市一项对公司年轻人员的最新调查中，与往年相比，今年有70％的人打算购买房屋，这一比例已达到历史最高值。然而，在房屋管理局的统计中，该市今年的房屋成交量却比往年有所下降。以下哪项如果为真，最不能解释上述现象?____",
+      "options": {
+        "A": "一些打算购买房屋的年轻人目前并不具备该市购买房屋的条件",
+        "B": "往年资料表明，年轻人员购买房屋的比例不足购买房屋成员的30％",
+        "C": "近年来爆发的金融风暴，对房地产行业有一定的打击",
+        "D": "近几个月该市楼市价格不稳定，使得一些购房者持观望态度"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "civil_servant",
+      "sample_id": "5",
+      "question": "2，5，8，12，17，24，____",
+      "options": {
+        "A": "30",
+        "B": "32",
+        "C": "34",
+        "D": "36"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "civil_servant",
+      "sample_id": "37",
+      "question": "改革开放以来，中国农学会____“献身、创新、求实、协作”的宗旨，始终不渝地坚持以推动农业科技进步、促进农村发展为己任，大力开展学术交流和科技普及，积极____和举荐人才，为提高广大农民科技素质、加快农业科技进步作出了重要贡献。 填入画横线部分最恰当的一项是____。",
+      "options": {
+        "A": "继承 出谋划策",
+        "B": "继承 建言献策",
+        "C": "秉承 建言献策",
+        "D": "秉承 出谋划策"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "civil_servant",
+      "sample_id": "11",
+      "question": "____全党同志和全国人民团结一心，坚持不懈地奋斗，不断取得扎扎实实的成效，我们____一定能够使社会主义新农村建设真正成为惠及广大农民群众的民心工程。 填入画横线部分最恰当的一项是____。",
+      "options": {
+        "A": "如果 就",
+        "B": "只有 才能",
+        "C": "只要 就",
+        "D": "倘若 也就"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "civil_servant",
+      "sample_id": "34",
+      "question": "下列没有歧义的一项是____。",
+      "options": {
+        "A": "几个派出所的民警。",
+        "B": "法院门前的石狮子。",
+        "C": "这份起诉书我写不好。",
+        "D": "咬死了主人的藏獒。"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "civil_servant",
+      "sample_id": "31",
+      "question": "3，5，16，82，1315，____",
+      "options": {
+        "A": "107834",
+        "B": "12849",
+        "C": "12847",
+        "D": "108847"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "civil_servant",
+      "sample_id": "19",
+      "question": "古人归纳总结出许多观天象识天气的谚语。下列与天气变化无关的谚语是____。",
+      "options": {
+        "A": "朝霞不出门，晚霞行千里",
+        "B": "天上鱼鳞云，地下雨淋淋",
+        "C": "东风是个精，不下也要阴",
+        "D": "百日连阴雨，总有一日晴"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "civil_servant",
+      "sample_id": "8",
+      "question": "一天，一个农民的驴子掉到枯井里，那可怜的驴子在井里凄凉地惨叫了几个钟头，农民亦急得团团转，就是毫无办法把它救起来，最后，他断然认定：驴子已老了，这口枯井也该填起来，不值得花精力去救驴子。他请来所有邻居帮他填井。大家抓起铁锹，开始往井里填土。驴子很快意识到发生了什么事，起初，它恐慌地大哭，不一会儿，居然安静下来。人们忍不住往井里看，奇迹发生了。每一铲砸到驴子背上的土，它都作了出人意料的处理：迅速抖落一身尘土，然后狠狠地用脚踩紧。这样，没过多久，驴子竟然自己把自己升了起来，到了井口，它纵身一跳，平安地跑开了，在场的人均惊诧不已。 这段文字告诉我们的道理是____。",
+      "options": {
+        "A": "人生中的每一个困难都是通往成功的垫脚石",
+        "B": "换一种思维常常能够产生意想不到的效果",
+        "C": "冷静思考是克服困难的首要条件",
+        "D": "求人不如求己，很多时候，自己才是自己最大的救星"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "civil_servant",
+      "sample_id": "20",
+      "question": "从《论语》看，孔子对音乐的重视，可以说远远超出了后世那些尊敬他的人的想象，这一方面来自他对于乐的精神艺术的新发现。艺术，只在人们精神的发现中才存在，可以说，就现在见到的材料看，孔子可能是中国历史上最伟大的艺术精神的发现者。这段文字重点强调____。",
+      "options": {
+        "A": "孔子在音乐方面的成就与贡献",
+        "B": "后人评价孔子时所存在的偏颇",
+        "C": "艺术精神在乐教传承中的作用",
+        "D": "《论语》作为文献的重要意义"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "civil_servant",
+      "sample_id": "24",
+      "question": "一特殊跑道为正三角形，某运动员用6米／秒的速度跑一圈耗时50秒，问该运动员提速10％后从跑道的某个顶点横穿跑道跑向对边，问最少约需多少秒可踏足对边?(四舍五入到个位)____",
+      "options": {
+        "A": "9秒",
+        "B": "10秒",
+        "C": "13秒",
+        "D": "15秒"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "civil_servant",
+      "sample_id": "39",
+      "question": "“新生代散文”作家大多有写现代诗的背景，诗人所拥有的____的思维、大胆的想象、敏锐的感觉，将“诗质”____在散文语言的血液和肌理里。这不同于平铺直叙式的浅浮的诗意，而是自我心灵的体认中____而成的诗质。 填入画横线部分最恰当的一项是____。",
+      "options": {
+        "A": "跳脱 镶嵌 凝结",
+        "B": "另类 浓缩 升华",
+        "C": "感性 渗透 铸就",
+        "D": "活跃 散播 提炼"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "civil_servant",
+      "sample_id": "16",
+      "question": "我们以往所理解的“现代化”概念仅仅局限于物质层面，局限于表层经济现代化，这也是迟发展国家长期存在的一个普遍性问题：在物质层面上求变的欲望很强，而在制度层面和观念层面上却是文化守成主义的，这种状况对于现代化实际进程的影响自不必说，它对于学术的影响是导致知识的流俗化。不断地更换新词语，在新词语的装潢下重复古老的思想观念，结果是词语和口号不断地更换而社会精神气质则没有实质性的变化。 这段文字要表达的主要意思是____。",
+      "options": {
+        "A": "现代化应包括物质的、制度的、观念的三个层面",
+        "B": "片面理解现代化是迟发展国家长期存在的一个普遍性问题",
+        "C": "物质层面的落后现状是迟发展国家片面理解现代化的一个重要因素",
+        "D": "片面理解现代化会导致知识的流俗化"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "civil_servant",
+      "sample_id": "30",
+      "question": "民意“被满意”，民众“不满意”，甚至“很生气”。尊重民意、顺应民意、采纳民意是服务型政府的执政要义，是政治文明建设的题中之意。民意的力量一方面取决于民意征集占全民的比例，即广泛性；另一方面也体现在政府对民意的尊重程度上。保障民众的知情权、参与权、表达权和监督权，就是要随时随地与民众进行多种途径的沟通、交流。民意内涵民智，民意关乎民生。我们不仅要从民意中看到民众欢迎什么、反对什么，为科学决策提供依据，而且要充分发挥民智的作用。尊重民意、吸纳民智是科学决策的重要保证，也是衡量政府亲民为民的重要标志。阅读上面文字，最符合文意的一项是____。",
+      "options": {
+        "A": "让民众“不满意”“很生气”的政府就不是服务型政府",
+        "B": "知情权是监督权的前提，参与权是表达权的前提",
+        "C": "尊重民意、吸纳民智是科学决策的决定性因素",
+        "D": "民意力量的发挥取决于民意征集的广度和尊重民意的程度"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "civil_servant",
+      "sample_id": "17",
+      "question": "皮肤破损出血、颈髓损伤、锐器插入体内、严重挤压伤等是灾害发生时的常见损伤类型．掌握科学的自救方法对于延续生命、等待救援很重要。下列自救措施中，恰当的是____。",
+      "options": {
+        "A": "锐器插人体内后，应快速将锐器拔出，简单处理伤口后立即送往医院救治",
+        "B": "对颈后锐痛、活动时疼痛加剧等症状，即用颈托，一时无颈托，可临时用敷料、硬板纸或塑料板做成颈圈固定颈部",
+        "C": "伤口发生喷射状出血时，应立即用厚消毒纱布(或毛巾)包扎好伤口",
+        "D": "被重物挤压引起肢体肿胀或青紫时，应尽快在患处用热毛巾湿敷消肿"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "civil_servant",
+      "sample_id": "12",
+      "question": "下列关于世界银行的说法中不正确的是____。",
+      "options": {
+        "A": "原名国际复兴开发银行，于1944年开始营业",
+        "B": "它是联合国下属的一个专门机构",
+        "C": "是负责长期贷款的国际金融机构",
+        "D": "贷款期限较长，一般为数年，最长可达30年"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "civil_servant",
+      "sample_id": "18",
+      "question": "多年以来，医生和家属对待癌症患者大多采取这样的态度：即向患者隐瞒已得癌症的实情，这样的做法在医学上叫作“保护性医疗”，其目的在于减少患者的心理负担。但是，某肿瘤医生新设立的康复科的张主任却主张实行“公开性治疗”。 由此可推知下文将要论述的是____。",
+      "options": {
+        "A": "家属对实行“公开性治疗”的态度",
+        "B": "“保护性医疗”的弊端",
+        "C": "“公开性治疗”将使病情得到控制和好转",
+        "D": "“公开性治疗”的含义和形式"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "civil_servant",
+      "sample_id": "23",
+      "question": "我始终____，开始在内心生活得更严肃的人，也会在外在上开始生活得更____。在一个奢华浪费的年代，我希望能向世界____，人类真正要的东西是非常之微小的。 填入画横线部分最恰当的一项是____。",
+      "options": {
+        "A": "确认 朴素 表明",
+        "B": "相信 质朴 证明",
+        "C": "确认 质朴 证明",
+        "D": "相信 朴素 表明"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "civil_servant",
+      "sample_id": "45",
+      "question": "政府职能与成本问题一直备受争议，但这方面的研究似乎还处于一种观点与立场远未一致的状态，一个重要原因是研究视角与方法的局限。大体上看，这类研究有两条思路，一条是信守新古典经济学理论预设，认为市场可以有效解决经济社会发展中的问题，持“小政府”观点；另一条是信守政府干预主义理论预设，认为政府不时干预是市场能够健康运转的必要条件。笔者认为，要解决这种困境，必须有新的理论视野和新的研究方法，而新兴古典经济学理论就是其中之一。 这段文字接下来最有可能讲述的是____。",
+      "options": {
+        "A": "新兴古典经济学的理论框架与研究方法",
+        "B": "新理论视野对提高政府的行政效率有何帮助",
+        "C": "新古典经济学理论预设的局限性",
+        "D": "政府职能与成本之间矛盾难解的原因"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "civil_servant",
+      "sample_id": "33",
+      "question": "日本松下公司日前在东京“松下中心”向当地媒体展示了其面向未来的“零排放概念环保房屋”。环保屋的主要特点是“节能、创能、蓄能”。“节能”就是提高对自然界既有资源的利用率，同时采用环保隔热的建筑材料以及最先进的环保节能家电设备等。 下文最有可能介绍的是____。",
+      "options": {
+        "A": "环保屋是怎样设计出来的",
+        "B": "环保屋的创能、蓄能特点",
+        "C": "环保屋的推广",
+        "D": "环保屋的材料"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "civil_servant",
+      "sample_id": "14",
+      "question": "按照行政层级标准来划分，我国政府机构的类型有____。",
+      "options": {
+        "A": "一般地方国家行政机关和基层国家行政机关两大类",
+        "B": "常设机构与非常设机构两类",
+        "C": "领导机构、办公办事机构、职能机构和派出机构四类",
+        "D": "中央国家行政机关和地方国家行政机关两大类"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "civil_servant",
+      "sample_id": "10",
+      "question": "侯方域：《桃花扇》____",
+      "options": {
+        "A": "蒲松龄：《聊斋志异》",
+        "B": "石头记：《红楼梦》",
+        "C": "崔莺莺：《西厢记》",
+        "D": "秦始皇：《后汉书》"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "civil_servant",
+      "sample_id": "41",
+      "question": "20世纪60年代以前，世界各国普遍注重防洪的工程措施，即通过修建大堤、水库水利设施对洪水进行控制。但在60年代以后，世界各国在防洪规划中越来越重视非工程措施的运用，即通过洪水预警、灾情评估、洪灾保险等多种手段，结合各种工程措施，从而尽可能减少洪灾对人类经济、环境和社会发展的影响。 这段文字主要谈的是____。",
+      "options": {
+        "A": "世界各国防洪理念的转变",
+        "B": "世界各国控制洪水的新途径",
+        "C": "单纯重视防洪工程不能有效控制洪水",
+        "D": "非工程措施逐渐成为防洪规划的主导"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "urban_and_rural_planner",
+      "sample_id": "6",
+      "question": "下列不属于村庄规划的具体内容的是____。",
+      "options": {
+        "A": "社会经济规划",
+        "B": "道路交通规划",
+        "C": "绿化景观规划",
+        "D": "市政规划"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "urban_and_rural_planner",
+      "sample_id": "29",
+      "question": "在城市规划分析中，下列用来反映数据离散程度的是____",
+      "options": {
+        "A": "平均数",
+        "B": "众数",
+        "C": "标准差",
+        "D": "频数分布"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "urban_and_rural_planner",
+      "sample_id": "7",
+      "question": "居住区的规划布局形式类型中不包括____。",
+      "options": {
+        "A": "居住区—小区—组团",
+        "B": "居住区—组团",
+        "C": "街坊式",
+        "D": "联合式组团"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "urban_and_rural_planner",
+      "sample_id": "18",
+      "question": "大修的城市道路竣工后____年内不得挖掘；因特殊情况需要挖掘的，须经县级以上城市人民政府批准。",
+      "options": {
+        "A": "3",
+        "B": "4",
+        "C": "5",
+        "D": "6"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "urban_and_rural_planner",
+      "sample_id": "2",
+      "question": "城市总体规划的强制性内容，在防灾方面没涉及的灾害是____。",
+      "options": {
+        "A": "洪灾",
+        "B": "震灾",
+        "C": "涝灾",
+        "D": "火灾"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "urban_and_rural_planner",
+      "sample_id": "14",
+      "question": "下列不属于堆肥方法运用于固体垃圾处理优点的是____",
+      "options": {
+        "A": "占地较小",
+        "B": "投资较低",
+        "C": "产品可用作肥料",
+        "D": "无害化程度很高"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "urban_and_rural_planner",
+      "sample_id": "45",
+      "question": "标志着欧洲进入封建社会的中世纪的是____。",
+      "options": {
+        "A": "奥匈帝国的灭亡",
+        "B": "古希腊的灭亡",
+        "C": "波斯帝国的灭亡",
+        "D": "罗马帝国的灭亡"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "urban_and_rural_planner",
+      "sample_id": "30",
+      "question": "城市交通调查的目的是____。",
+      "options": {
+        "A": "进行城市交通规划、城市道路系统规划和城市道路设计的基础工作",
+        "B": "收集城市公共交通客运总量、货运总量，对外交通客、货运总量等运输现状与发展资料",
+        "C": "根据调查的资料，分析城市车辆以及客、货运量的增长特点和规律",
+        "D": "摸清城市道路上的交通状况，城市交通的产生、分布、运行规律以及现状存在的主要问题"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "urban_and_rural_planner",
+      "sample_id": "39",
+      "question": "根据《城市规划编制单位资质管理规定》，下列关于城市规划编制单位资质监督管理的表述中，不正确的是____。",
+      "options": {
+        "A": "城市规划编制单位提交的城市规划编制成果，应当在文件扉页注明单位资质等级和证书编号",
+        "B": "禁止无城市规划编制的机构对城市规划编制单位实行资质年检制度",
+        "C": "发证部门或其委托的机构对城市规划编制单位实行资质年检制度",
+        "D": "甲、乙级城市规划编制单位跨省、自治区、直辖市承担规划编制任务时，未向其人民政府城市规划行政主管部门备案的，由该人民政府城市规划行政主管部门给予警告，责令其补办备案手续，并处1万元以上5万元以下的罚款"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "urban_and_rural_planner",
+      "sample_id": "16",
+      "question": "下列哪一项不是城市总体规划中城市发展目标的内容?____",
+      "options": {
+        "A": "城市性质",
+        "B": "用地规模",
+        "C": "人口规模",
+        "D": "基础设施和公共设施配套水平"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "urban_and_rural_planner",
+      "sample_id": "12",
+      "question": "下列属于工业固体废物的产生量的预测方法的是____",
+      "options": {
+        "A": "单位产品法",
+        "B": "百元产值法",
+        "C": "人均指标法",
+        "D": "增长率法"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "urban_and_rural_planner",
+      "sample_id": "42",
+      "question": "____是建立城市艺术骨架和组织城市空间的重要手段之一，它可以把城市空间组织成一个有秩序、有韵律的整体。",
+      "options": {
+        "A": "城市绿化",
+        "B": "城市水面",
+        "C": "城市制高点",
+        "D": "城市轴线"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "urban_and_rural_planner",
+      "sample_id": "17",
+      "question": "工商业活动集聚的场所是____，也是从事工商业活动的人群聚居的场所。",
+      "options": {
+        "A": "乡村",
+        "B": "郊区",
+        "C": "田园",
+        "D": "城市"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "urban_and_rural_planner",
+      "sample_id": "13",
+      "question": "以下有关城市规划编制单位资质管理的说法正确的是____。",
+      "options": {
+        "A": "三个以上城市规划编制单位合作编制城市规划时，有关规划编制单位应当共同向任务所在地相应的主管部门备案",
+        "B": "城市规划编制单位合并或者分立，应当在批准之日起15日内重新申请办理《资质证书》",
+        "C": "申请乙级、丙级资质的，由所在地市、县人民政府城市规划主管部门审批，核发《资质证书》，并报国务院城市规划主管部门备案",
+        "D": "乙、丙级城市规划编制单位跨省、自治区、直辖市设立的分支机构中，非独立法人的机构，不得以分支机构名义承揽业务"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "urban_and_rural_planner",
+      "sample_id": "11",
+      "question": "采用一元线性回归的方法分析预测规划期城市人口规模的主要依据是____。",
+      "options": {
+        "A": "可以准确预测规划远期的人口数量",
+        "B": "在某一时间段内城市人口的数量与时间，是一组相关的线性函数关系",
+        "C": "城市人口遵循直线增长的规律",
+        "D": "已掌握了充足的城市人口历年变动的资料"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "urban_and_rural_planner",
+      "sample_id": "19",
+      "question": "洛杉矶的交通发展模式为____。",
+      "options": {
+        "A": "以小汽车为主、公交为辅的交通模式",
+        "B": "以小汽车为主体的交通模式",
+        "C": "以轨道公交为主、小汽车和地面公交为辅的交通模式",
+        "D": "公交为主、小汽车为主导(公交与小汽车并重)"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "urban_and_rural_planner",
+      "sample_id": "8",
+      "question": "造成城乡生产力结构根本区别的是____。",
+      "options": {
+        "A": "文化观念的差异",
+        "B": "生产力结构的差异",
+        "C": "职能的差异",
+        "D": "物质形态的差异"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "urban_and_rural_planner",
+      "sample_id": "33",
+      "question": "在城市详细规划阶段预测用电负荷，一般采用下列哪种方法?____",
+      "options": {
+        "A": "人均综合用电量指标法",
+        "B": "单位建设用地负荷指标法",
+        "C": "单位建筑面积负荷指标法",
+        "D": "电力弹性系数法"
+      },
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "subject": "urban_and_rural_planner",
+      "sample_id": "43",
+      "question": "为了定量分析采取某项措施对于减少城市污染的效果，所开发的系统属于____",
+      "options": {
+        "A": "决策支持系统",
+        "B": "事务管理系统",
+        "C": "管理信息系统",
+        "D": "专家系统"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "urban_and_rural_planner",
+      "sample_id": "4",
+      "question": "下列城市全部由国务院公布为历史文化名城的是____",
+      "options": {
+        "A": "延安、淮安、泰安、瑞安、雅安",
+        "B": "金华、银川、同仁、铁岭、无锡",
+        "C": "韩城、聊城、邹城、晋城、塔城",
+        "D": "歙县、寿县、祁县、浚县、代县"
+      },
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "subject": "urban_and_rural_planner",
+      "sample_id": "27",
+      "question": "根据《省级国土空间规划编制指南(试行)》，以城镇建设、农业生产和工业生产等为主的国土空间开发活动是指____",
+      "options": {
+        "A": "国土空间开发",
+        "B": "国土空间利用",
+        "C": "国土空间规划",
+        "D": "国土空间保护"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "urban_and_rural_planner",
+      "sample_id": "37",
+      "question": "城市供热一级管网宜采用____。",
+      "options": {
+        "A": "闭式",
+        "B": "开式",
+        "C": "开式双管制",
+        "D": "闭式单管制"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "urban_and_rural_planner",
+      "sample_id": "22",
+      "question": "根据《历史文化名城名镇名村保护条例》，保护规划应当自历史文化名城、名镇、名村批准公布之日起____年内编制完成。",
+      "options": {
+        "A": "半",
+        "B": "1",
+        "C": "2",
+        "D": "3"
+      },
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "subject": "urban_and_rural_planner",
+      "sample_id": "15",
+      "question": "公民、法人和社会团体为了促进城市规划有效、合理地实施，为了维护自己的合法权利，可以依法对城市规划行政机关做出的具体行政行为提出____。",
+      "options": {
+        "A": "行政诉讼",
+        "B": "民事诉讼",
+        "C": "行政仲裁",
+        "D": "申诉"
+      },
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "subject": "urban_and_rural_planner",
+      "sample_id": "34",
+      "question": "在规划实施过程中由城乡规划主管部门核发的证书不包括____。",
+      "options": {
+        "A": "建设用地规划许可证",
+        "B": "建设工程规划许可证",
+        "C": "乡村建设规划许可证",
+        "D": "建设工程施工许可证"
+      },
+      "answer": "D",
+      "explanation": ""
+    }
+  ]
+}

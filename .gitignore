@@ -1,0 +1,32 @@
+# 虚拟环境
+.venv/
+venv/
+
+# 模型权重与 HuggingFace 缓存（体积大，不入库）
+cache/
+models/
+*.safetensors
+*.bin
+
+# 原始数据（可由脚本重新下载）
+data/raw/
+
+# 逐题记录入库：说明书要求「所有汇报数字能追溯至逐题记录」，
+# 所以 logs/*.jsonl 与 *_summary.json 都纳入版本控制（约几百 KB，可接受）。
+# 若以后体积过大，可改为只保留 summary，jsonl 随 zip 提交。
+# 仅忽略临时/调试产物：
+logs/_*.jsonl
+logs/_*.json
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store
+
+# WorkBuddy 项目记忆目录（非课程产出）
+.workbuddy/

@@ -1,0 +1,330 @@
+# C-Eval 小语言模型基准评测、改进与消融
+
+课程课题代码库。在本地（单张消费级显卡 / CPU）复现 Qwen2.5-Instruct 在 C-Eval 上的评测，
+并在提示词、少样本、自检、多次采样等推理环节做受控改进，报告效果与计算开销。
+
+- 基准：**C-Eval 本组自选子集**（不使用完整 C-Eval，不代表官方成绩）
+- 模型：Qwen2.5-1.5B-Instruct（fp16）
+- 评测方式：生成式作答 + 固定规则提取选项（不使用选项似然打分）
+
+---
+
+## 1. 硬件与软件要求
+
+| 项 | 本组实测环境 | 最低可用 |
+|---|---|---|
+| GPU | RTX 3060 Laptop 6GB（可用约 4.3GB） | 无独显亦可，改用 0.5B + CPU，但会慢 10 倍以上 |
+| CPU | Ryzen 7 5800H | 任意 x86 |
+| 内存 | 15.4GB | 8GB（0.5B）/ 12GB（1.5B） |
+| 磁盘 | 项目占用约 9GB | 15GB 空闲 |
+| 系统 | Windows 11 | Linux / macOS 亦可（命令中路径分隔符需自行调整） |
+| Python | 3.13.14 | 3.10–3.13 |
+
+依赖版本见 `requirements.txt`，核心为 `torch 2.6.0+cu124`、`transformers 4.51.3`。
+
+---
+
+## 2. 环境准备
+
+```bash
+python -m venv .venv
+# Windows
+.venv\Scripts\activate
+# Linux / macOS
+source .venv/bin/activate
+```
+
+**torch 必须单独用 CUDA 索引安装。** 直接 `pip install torch` 在 Windows 上装到的是 CPU 版
+（`torch.__version__` 会显示 `+cpu`），之后 `torch.cuda.is_available()` 为 False，
+推理会静默退化成 CPU，白跑几小时：
+
+```bash
+pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+pip install -r requirements.txt
+```
+
+> 国内网络从 `download.pytorch.org` 拉 2.4GB 常常只有 0.5MB/s。实测可用阿里云镜像，
+> 速度相近但更稳定：`pip install torch==2.6.0 -f https://mirrors.aliyun.com/pytorch-wheels/cu124/`
+
+验证环境（会真跑一次 GPU 矩阵乘）：
+
+```bash
+python scripts/check_env.py
+```
+
+关键看两行：`torch 2.6.0+cu124`（必须带 `+cu124`）与 `CUDA 可用 True`。末行应为
+「可以开始跑 smoke test」。
+
+---
+
+## 3. 数据准备
+
+只使用 C-Eval 的 **dev** 与 **val**：test 划分的标签不公开、需提交官网，本课题无法使用。
+
+> 说明：官方 README 里的 `ceval-exam.zip` 直链已失效（404），Hugging Face 上的数据集
+> 现在改为「每学科 × 每划分一个 parquet」。`download_data.py` 从 parquet 拉取后
+> 转成传统 CSV，使下游代码不依赖 parquet 格式。
+
+```bash
+python scripts/download_data.py            # 约 3.7MB
+python scripts/download_data.py --mirror   # 国内网络走 hf-mirror.com
+```
+
+产物结构：
+
+```
+data/raw/ceval-exam/
+├── dev/<subject>_dev.csv      # 每学科 5 题，带解析，供少样本示例
+├── val/<subject>_val.csv      # 每学科约 10–40 题，标签公开，唯一可评测的划分
+├── test/<subject>_test.csv    # 无标签，不使用
+└── subject_mapping.json       # 学科中英文名
+```
+
+## 4. 模型准备
+
+```bash
+python scripts/download_model.py                 # 1.5B，约 3.1GB
+python scripts/download_model.py --mirror        # 国内镜像
+python scripts/download_model.py --size 0.5B     # 可选，约 1.0GB，用于冒烟或 CPU 兜底
+```
+
+权重下载到 `cache/models/`（项目内），不走 `~/.cache/huggingface`，
+避免"缓存一份 + 项目再拷一份"的双倍磁盘占用。整个 `cache/` 目录可直接拷到别的机器离线运行。
+
+---
+
+## 5. 冒烟测试（先做这一步）
+
+跑 10 道题，量出单题耗时、输出长度、峰值显存，再决定实验预算：
+
+```bash
+python -m src.smoke_test --model cache/models/Qwen2.5-1.5B-Instruct --n 10
+
+# 额外探测 5-shot 长提示是否会爆显存（6GB 卡上很关键）
+python -m src.smoke_test --model cache/models/Qwen2.5-1.5B-Instruct --n 10 --probe-long
+```
+
+输出示例：
+
+```
+单题耗时    平均    620 ms   p50     610 ms   最大    980 ms
+输出长度    平均   2.1 tok   最大 8 tok
+峰值显存    3.42 GB / 6.00 GB （余量 2.58 GB）
+格式可解析  10/10 = 100%
+按单题均耗时外推 300 题：约 3.1 分钟
+```
+
+报告同时写入 `logs/smoke_report.json`。**计时口径**：只覆盖 `generate()`，
+不含模型加载与数据读取；首次 forward 含 cudnn autotune，已 warmup 后排除。
+
+### 真模型还没下完？先用迷你模型验证管线
+
+「代码写得对不对」和「模型下没下完」是两件事。先花 30 秒生成一个随机权重的迷你
+Qwen2（约 48MB，复用真 tokenizer），即可验证 data → infer → parser → score → 日志
+整条链路是通的：
+
+```bash
+python scripts/make_tiny_model.py
+python -m src.smoke_test --model cache/models/_tiny_qwen --n 5
+```
+
+它的输出是乱码、解析率 0%、准确率约 25%，**这是正常的**——它只证明管线能跑，
+产生的任何结果都不得写进实验记录表。真模型就绪后请指向 `Qwen2.5-1.5B-Instruct`。
+
+---
+
+## 6. 构造评测子集（冻结后不得更换）
+
+先看各学科 val 到底有多少题——**不要先定学科再发现题不够**：
+
+```bash
+python scripts/build_subset.py --list
+```
+
+再按说明书门槛（≥200 题、≥5 学科、每学科 ≥20 题）挑学科。
+
+⚠️ **注意：C-Eval val 每学科题数很少**（最多 55 题，多数 20–40 题，52 学科均值约 26）。
+所以是「多学科 × 少题」，不是「少学科 × 多题」。下面这个组合是 12 学科 × 25 题 = 300 题：
+
+```bash
+python scripts/build_subset.py \
+  --subjects college_economics,accountant,civil_servant,college_programming,electrical_engineer,art_studies,business_administration,education_science,college_chemistry,chinese_language_and_literature,clinical_medicine,computer_architecture \
+  --per-subject 25 \
+  --seed 42 \
+  --out subsets/subset_v1.json
+```
+
+> 上面这个学科清单只是示例。**请先跑 `--list` 用真实题数确认**，学科名以 `--list` 输出为准
+> （不同数据版本的 slug 可能不同，如 `electrical_engineer` 而非 `electrical_engineering`）。
+
+冻结：
+
+```bash
+git add subsets/subset_v1.json src/parser_v1.py
+git commit -m "freeze: subset_v1 + parser_v1"
+git tag frozen-v1
+```
+
+冻结后，基线、全部改进与消融必须使用同一份 `subset_v1.json`。
+修改子集意味着所有实验作废重跑。
+
+> 为什么建议 300 题而不是刚好 200：n=200、p≈0.4 时 95% 置信区间约 ±6.8pp，
+> 而改进通常只有 2–4pp，200 题分不出真提升与噪声。
+
+---
+
+## 7. 跑实验
+
+```bash
+# 基线 B0
+python -m src.run --config configs/E01_b0_zeroshot.yaml
+
+# 改进
+python -m src.run --config configs/E02_i1_cot.yaml        # I1 零样本 CoT
+python -m src.run --config configs/E03_i2_fewshot5.yaml   # I2 5-shot
+```
+
+调试时先跑少量题：
+
+```bash
+python -m src.run --config configs/E01_b0_zeroshot.yaml --limit 20
+```
+
+每次运行产出：
+
+- `logs/<exp_id>.jsonl` —— 逐题记录，**边跑边写**，中断不丢已完成部分
+- `logs/<exp_id>_summary.json` —— 聚合指标
+
+逐题记录字段（对齐说明书 §7.2）：
+
+```
+exp_id, subject, sample_id, prompt, raw_output, pred, gold, correct,
+parse_rule, gen_seconds, n_new_tokens, status,
+model, dtype, max_new_tokens, temperature, batch_size, num_samples, seed, commit, ts
+```
+
+`status` 取值：`ok` / `truncated`（生成达到上限）/ `parse_fail`（无法唯一确定选项）。
+三类样本**一律计入分母**，不剔除、不单独重跑。
+
+---
+
+## 8. 评分
+
+评分在 `run` 结束时自动完成，也可对既有日志重新聚合：
+
+```python
+from src import score
+import json
+rows = [json.loads(l) for l in open("logs/E01_b0_zeroshot.jsonl", encoding="utf-8")]
+print(score.format_table(score.summarize(rows, "E01_b0_zeroshot")))
+```
+
+指标定义：
+
+| 指标 | 定义 |
+|---|---|
+| 总体准确率 | 答对题数 / **全部**评测题数（解析失败计错，不从分母剔除） |
+| 各学科准确率 | 同上，按 subject 分组 |
+| 答案格式有效率 | 能按固定规则确定唯一选项的题数 / 全部题数 |
+| 截断率 | 生成 token 数达到 `max_new_tokens` 的题数 / 全部题数 |
+| 总耗时 / 平均单题耗时 | `generate()` 墙钟时间之和 / 除以题数，不含模型加载 |
+
+**答案提取规则**见 `src/parser_v1.py`，优先级：最终答案标记 → 选项表述 → `\boxed{}` →
+极短输出单字母 → 唯一字母兜底 → 无法确定则计错。
+回归测试：`python tests/test_parser.py`。
+
+> 该规则一经冻结不得为提高某项方法的分数而修改。
+> 若确属修复真实解析错误，须写明原因并对**所有**配置统一重评。
+
+---
+
+## 9. 目录结构
+
+```
+.
+├── configs/              每个实验一个 YAML，字段即实验记录表
+├── prompts/              提示模板（[[TOKEN]] 占位，避免 LaTeX 花括号被 format 吃掉）
+├── subsets/              冻结的评测子集
+├── src/
+│   ├── config.py         配置加载
+│   ├── data.py           数据读取 / 提示拼装 / 子集抽样
+│   ├── parser_v1.py      答案提取（冻结）
+│   ├── infer.py          模型加载 / 批量生成 / 计时 / 显存
+│   ├── score.py          指标聚合
+│   ├── run.py            单实验入口
+│   └── smoke_test.py     10 题冒烟测试
+├── scripts/              环境自检、数据与模型下载、子集构造
+├── tests/                解析器回归测试
+├── docs/                 方案、错误案例、成员贡献表
+├── logs/                 逐题记录与汇总（不入库）
+├── cache/                模型权重（不入库）
+└── data/raw/             原始数据（不入库）
+```
+
+## 10. 实验编号约定
+
+| 编号 | 内容 | 负责人 |
+|---|---|---|
+| E01 | B0 基线：0-shot 直答 | 甲 |
+| E02 | I1 0-shot CoT 引导 | 乙 |
+| E03 | I2 5-shot 示例 | 乙 |
+| E04 | I3 两阶段自检 | 丙 |
+| E05 | I4 自一致性投票 k=5 | 丙 |
+| E06 | I5 效率优化（batch + 短解码） | 甲 |
+| E07+ | 消融 2×2 补格、shot 曲线、vote k 曲线 | 全组 |
+
+每次正式实验必须在 `docs/实验记录表.md` 登记：实验编号、负责人、commit hash、
+改动说明、调用次数、耗时、准确率、格式有效率。
+
+---
+
+## 11. 常见问题
+
+**Q：`torch.cuda.is_available()` 是 False**
+装成了 CPU 版。卸载后按 §2 用 CUDA 索引重装：`pip uninstall torch -y` 再装。
+
+**Q：CUDA out of memory**
+按顺序尝试：`batch_size` 降到 1 → 降低 `max_new_tokens` → 设环境变量
+`PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`。
+`src/infer.py` 已内置 OOM 自动拆批重试，但仍会在日志里如实记录。
+
+**Q：格式有效率很低**
+先看 `logs/<exp_id>.jsonl` 里的 `raw_output`。常见原因是模型没按「只输出字母」作答，
+或 `max_new_tokens` 太小导致被截断（看 `status=truncated`）。
+**不要**为此放宽解析规则；应改提示词并把它作为一次独立改动来记录。
+
+**Q：换了台机器，数字对不上**
+核对 `logs/*_summary.json` 里的 `commit`、`dtype`、`batch_size`。
+不同精度（fp16 / bf16）与不同 batch 会带来 1–2pp 波动，对照实验必须在同一台机器上跑。
+
+**Q：能不能用 CPU 跑**
+可以，但 1.5B 在 CPU 上单题约 5–15 秒，300 题需 1 小时以上。建议 CPU 只跑 0.5B 验证流程。
+
+---
+
+## 12. 验证状态（2026-11-28）
+
+诚实记录哪些环节已经跑通、哪些还没：
+
+| 环节 | 状态 | 证据 |
+|---|---|---|
+| 解析器规则 | ✅ 已验证 | `tests/test_parser.py` 16/16 通过 |
+| 数据读取与提示拼装 | ✅ 已验证 | 真实 C-Eval val 数据，LaTeX 花括号未被破坏 |
+| 子集抽样与题数统计 | ✅ 已验证 | `build_subset.py --list` 输出 17 学科真实题数 |
+| 批量推理 / 投票 / 少样本 / 计时 / 显存 | ✅ 已验证（迷你模型） | `_tiny_qwen` 上跑通 few-shot + 3 采样投票，逐题 JSONL 正常落盘 |
+| GPU 可用性 | ✅ 已验证 | `check_env.py`：torch 2.6.0+cu124，matmul 通过 |
+| 1.5B 真模型端到端数字 | ⏳ 待补 | 权重下载中（网络约 0.9MB/s） |
+
+真模型下完后，跑一遍 `python -m src.smoke_test --n 10` 并把它输出的四个数字
+（单题耗时 / 输出长度 / 峰值显存 / 格式有效率）填进《选型与环境一页纸》，G0 即完成。
+
+> 迷你模型（`cache/models/_tiny_qwen`，48MB）可以长期留着：以后改代码先跑它，
+> 30 秒就能知道管线有没有被改坏，不用等 3GB 加载。
+
+## 13. 学术规范
+
+- 模型、数据、评测代码来源已在上文标注；本组修改部分见 git 提交历史。
+- 不将论文或模型卡上的分数作为本组 baseline，所有分数均来自本仓库实际运行。
+- 少样本示例只取自 `dev`，与评测子集无重叠；不向模型提供任何评测题目的参考答案或解析。
+- 不按模型答对与否筛选评测题目，不为不同方法挑选不同题目。
+- AI 编程辅助的使用情况记录于 `docs/成员贡献表.md`。

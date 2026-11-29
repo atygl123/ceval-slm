@@ -1,0 +1,31 @@
+# I1（乙）：CoT 引导。唯一改动 = 是否要求先分析再作答。
+# 控制：仍为 0-shot、同一子集、贪心解码、同一模型与精度。
+# 注意：此改动同时移除了基线的"直接输出字母"约束，属于已知混淆项，分析时要说明
+#       （它换掉的是格式约束+推理引导两件事，因此不能直接解读为"推理能力提升"）。
+exp_id: E02_i1_cot
+owner: 乙
+note: I1 零样本 CoT 引导，max_new_tokens 提高到 256 以容纳推理过程
+
+model:
+  path: cache/models/Qwen2.5-1.5B-Instruct
+  dtype: float16
+  device: cuda
+
+gen:
+  max_new_tokens: 256
+  do_sample: false
+  temperature: 0.0
+  top_p: 1.0
+  batch_size: 2          # 输出变长，batch 降到 2 控制显存
+  num_samples: 1
+  seed: 42
+
+data:
+  raw_dir: data/raw/ceval-exam
+  split: val
+  subset_file: subsets/subset_v1.json
+
+prompt:
+  template: prompts/zero_shot_cot.txt
+  shots: 0
+  system: 你是一个中文考试助手，回答简洁准确。

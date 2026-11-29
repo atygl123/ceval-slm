@@ -1,0 +1,30 @@
+# I2（乙）：5-shot 少样本。唯一改动 = 提示中是否加入同科目 dev 示例。
+# 控制：0-shot 的直接作答结构保留，示例只用 dev（与 val 无重叠），贪心解码不变。
+exp_id: E03_i2_fewshot5
+owner: 乙
+note: I2 同科目 5-shot，示例来自 dev，直接作答版
+
+model:
+  path: cache/models/Qwen2.5-1.5B-Instruct
+  dtype: float16
+  device: cuda
+
+gen:
+  max_new_tokens: 8
+  do_sample: false
+  temperature: 0.0
+  top_p: 1.0
+  batch_size: 1          # 5-shot 输入约 1200 tok，6GB 上 batch=1 最稳
+  num_samples: 1
+  seed: 42
+
+data:
+  raw_dir: data/raw/ceval-exam
+  split: val
+  subset_file: subsets/subset_v1.json
+
+prompt:
+  template: prompts/few_shot_direct.txt
+  shots: 5
+  example_split: dev
+  system: 你是一个中文考试助手，回答简洁准确。

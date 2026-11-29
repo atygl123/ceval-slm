@@ -1,0 +1,29 @@
+# E00 冒烟配置：只用于 10 题试跑，不产生正式结果
+exp_id: E00_smoke
+owner: 甲
+note: 冒烟测试，用于标定单题耗时/显存，不进正式结果表
+
+model:
+  path: cache/models/Qwen2.5-1.5B-Instruct
+  dtype: float16
+  device: cuda
+
+gen:
+  max_new_tokens: 8
+  do_sample: false
+  temperature: 0.0
+  top_p: 1.0
+  batch_size: 1
+  num_samples: 1
+  seed: 42
+
+data:
+  raw_dir: data/raw/ceval-exam
+  split: val
+  subjects: [computer_network]
+  per_subject: 10
+
+prompt:
+  template: prompts/zero_shot_direct.txt
+  shots: 0
+  system: 你是一个中文考试助手，回答简洁准确。
