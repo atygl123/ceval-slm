@@ -33,12 +33,25 @@ from src.infer import Generator, peak_vram_gb, reset_peak_vram
 
 
 def git_commit() -> str:
+    """返回 commit hash；若代码有未提交修改，追加 -dirty。
+
+    为什么要标 dirty：说明书要求「每次正式实验记录 commit hash」，
+    但如果改完代码没提交就开跑，那个 hash 指向的是旧代码，事后无法复现。
+    这里只检查代码与配置目录，不看 logs/（跑实验必然会改日志）。
+    """
+    dirs = ["src", "scripts", "configs", "prompts", "subsets", "tests"]
     try:
-        out = subprocess.run(
+        head = subprocess.run(
             ["git", "rev-parse", "--short", "HEAD"],
             cwd=ROOT, capture_output=True, text=True, timeout=5,
-        )
-        return out.stdout.strip() or "nogit"
+        ).stdout.strip()
+        if not head:
+            return "nogit"
+        dirty = subprocess.run(
+            ["git", "status", "--porcelain", "--", *dirs],
+            cwd=ROOT, capture_output=True, text=True, timeout=5,
+        ).stdout.strip()
+        return f"{head}-dirty" if dirty else head
     except Exception:
         return "nogit"
 
@@ -92,16 +105,31 @@ def main() -> int:
     with open(cfg.abspath(cfg.prompt.template), "r", encoding="utf-8") as f:
         template = f.read()
 
-    # 少样本示例：只从 dev 取，且只取本学科内、不在评测子集里的题
+    # 少样本示例：只从 dev 取。
+    # 注意：C-Eval 的 dev 与 val 各自独立编号（都是 0 起），所以「用 id 判断示例是否
+    # 落在评测集里」只在同一划分内才有意义。跨划分比对会把 dev 的前几条全部误删，
+    # 导致 shots=5 实际只注入 2 条——这类静默错误必须靠下面的自检拦住。
     eval_ids = {(r.subject, r.sample_id) for r in records}
+    same_split = cfg.prompt.example_split == cfg.data.split
     examples_by_subject: dict[str, str] = {}
+    example_counts: dict[str, int] = {}
     if cfg.prompt.shots > 0:
+        if same_split:
+            print("[!] 示例划分与评测划分相同，已启用题目去重；"
+                  "正常情况下示例应取自 dev、评测取自 val")
         for subject in sorted({r.subject for r in records}):
-            dev = D.load_subject(raw_dir, subject, cfg.prompt.example_split)
-            dev = [d for d in dev if (d.subject, d.sample_id) not in eval_ids]
+            pool = D.load_subject(raw_dir, subject, cfg.prompt.example_split)
+            if same_split:
+                pool = [d for d in pool if (d.subject, d.sample_id) not in eval_ids]
+            use = pool[: cfg.prompt.shots]
+            example_counts[subject] = len(use)
             examples_by_subject[subject] = D.render_examples(
-                dev, cot="cot" in Path(cfg.prompt.template).stem, n=cfg.prompt.shots
+                use, cot="cot" in Path(cfg.prompt.template).stem, n=cfg.prompt.shots
             )
+        short = {s: n for s, n in example_counts.items() if n < cfg.prompt.shots}
+        if short:
+            print(f"[!] 以下学科示例不足 {cfg.prompt.shots} 条：{short}"
+                  f"（{cfg.prompt.example_split} 划分题数有限）")
 
     prompts = [
         D.build_prompt(
@@ -128,6 +156,9 @@ def main() -> int:
     logs_dir.mkdir(exist_ok=True)
     jsonl_path = logs_dir / f"{cfg.exp_id}.jsonl"
     commit = git_commit()
+    if commit.endswith("-dirty"):
+        print(f"[!] 代码有未提交修改，本次实验记为 {commit}")
+        print("    正式实验请先 commit 再跑，否则该 hash 无法复现")
     reset_peak_vram()
 
     t_start = time.perf_counter()
