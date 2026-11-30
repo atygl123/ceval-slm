@@ -27,6 +27,19 @@ class GenOutput:
     n_new_tokens: int             # 本次调用生成的 token 总数（含所有样本）
     seconds: float                # 仅 generate 的墙钟时间，不含加载与数据读取
     per_item_new_tokens: list[int]  # 每题（含其全部样本）实际生成的 token 数
+    sample_token_counts: list[list[int]]
+    sample_truncated: list[list[bool]]
+    chats: list[str]
+    generate_calls: int
+    oom_retries: int = 0
+
+
+def sequence_stats(token_ids: list[int], eos_ids: set[int], limit: int) -> tuple[int, bool]:
+    """计入第一个 EOS（之后才是填充），自然结束不算被上限截断。"""
+    for i, token in enumerate(token_ids):
+        if token in eos_ids:
+            return i + 1, False
+    return len(token_ids), len(token_ids) >= limit
 
 
 class Generator:
@@ -36,11 +49,13 @@ class Generator:
         dtype: str = "float16",
         device: str = "cuda",
         system_prompt: str = "你是一个中文考试助手，回答简洁准确。",
+        allow_oom_split: bool = True,
     ):
         self.model_path = model_path
         self.dtype = dtype
         self.device = device
         self.system_prompt = system_prompt
+        self.allow_oom_split = allow_oom_split
         self.model = None
         self.tokenizer = None
         self.load_seconds = 0.0
@@ -140,15 +155,22 @@ class Generator:
         if do_sample:
             gen_kwargs.update(temperature=temperature, top_p=top_p)
 
+        if self.model.device.type == "cuda":
+            torch.cuda.synchronize(self.model.device)
         t0 = time.perf_counter()
         try:
             with torch.inference_mode():
                 out = self.model.generate(**enc, **gen_kwargs)
+            if self.model.device.type == "cuda":
+                torch.cuda.synchronize(self.model.device)
         except torch.cuda.OutOfMemoryError:
-            # 显存不足时降级：拆半递归，不静默丢样本
-            if len(chats) == 1:
-                torch.cuda.empty_cache()
+            # 正式实验不能悄悄改变 batch 或采样 RNG 的消耗顺序。
+            if not self.allow_oom_split or len(chats) == 1:
                 raise
+            out = None
+        seconds = time.perf_counter() - t0
+        if out is None:
+            del enc
             torch.cuda.empty_cache()
             mid = len(chats) // 2
             left = self._generate_chats(
@@ -160,29 +182,36 @@ class Generator:
             return GenOutput(
                 texts=left.texts + right.texts,
                 n_new_tokens=left.n_new_tokens + right.n_new_tokens,
-                seconds=left.seconds + right.seconds,
+                seconds=seconds + left.seconds + right.seconds,
                 per_item_new_tokens=left.per_item_new_tokens + right.per_item_new_tokens,
+                sample_token_counts=left.sample_token_counts + right.sample_token_counts,
+                sample_truncated=left.sample_truncated + right.sample_truncated,
+                chats=chats,
+                generate_calls=1 + left.generate_calls + right.generate_calls,
+                oom_retries=1 + left.oom_retries + right.oom_retries,
             )
-        seconds = time.perf_counter() - t0
 
-        new_tokens = out[:, prompt_len:]
-        decoded = self.tokenizer.batch_decode(new_tokens, skip_special_tokens=True)
-        n_new = int((new_tokens != self.tokenizer.pad_token_id).sum().item())
-
-        # 逐题 token 数：pad 位置不计入
-        mask = (new_tokens != self.tokenizer.pad_token_id).sum(dim=1).tolist()
-        per_item = [
-            int(sum(mask[i * num_samples:(i + 1) * num_samples]))
-            for i in range(len(chats))
-        ]
-
-        # 每题的 num_samples 个样本按行优先排列
-        grouped = [decoded[i * num_samples:(i + 1) * num_samples] for i in range(len(chats))]
+        new_tokens = out[:, prompt_len:].tolist()
+        eos = self.model.generation_config.eos_token_id
+        eos_ids = {eos} if isinstance(eos, int) else set(eos or [])
+        stats = [sequence_stats(seq, eos_ids, max_new_tokens) for seq in new_tokens]
+        decoded = self.tokenizer.batch_decode(
+            [seq[:n] for seq, (n, _) in zip(new_tokens, stats)], skip_special_tokens=True
+        )
+        starts = range(0, len(stats), num_samples)
+        counts = [[n for n, _ in stats[i:i + num_samples]] for i in starts]
+        truncated = [[flag for _, flag in stats[i:i + num_samples]] for i in starts]
+        per_item = [sum(ns) for ns in counts]
+        grouped = [decoded[i:i + num_samples] for i in starts]
         return GenOutput(
             texts=grouped,
-            n_new_tokens=n_new,
+            n_new_tokens=sum(per_item),
             seconds=seconds,
             per_item_new_tokens=per_item,
+            sample_token_counts=counts,
+            sample_truncated=truncated,
+            chats=chats,
+            generate_calls=1,
         )
 
 
@@ -195,7 +224,6 @@ def peak_vram_gb() -> float:
 def reset_peak_vram() -> None:
     if torch.cuda.is_available():
         torch.cuda.reset_peak_memory_stats()
-        torch.cuda.empty_cache()
 
 
 def vram_total_gb() -> float:

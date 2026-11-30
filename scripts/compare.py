@@ -22,7 +22,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 def load(path: str) -> dict:
     rows = [json.loads(line) for line in open(path, encoding="utf-8") if line.strip()]
-    return {(r["subject"], r["sample_id"]): r for r in rows}
+    index = {(r["subject"], r["sample_id"]): r for r in rows}
+    if len(index) != len(rows):
+        raise ValueError(f"{path}: 重复题号")
+    if any(r["status"] in {"error", "timeout"} for r in rows):
+        raise ValueError(f"{path}: 有系统失败的题目，须先补跑完整实验")
+    return index
 
 
 def mcnemar_exact(b: int, c: int) -> float:
@@ -39,7 +44,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("base")
     ap.add_argument("other")
-    ap.add_argument("--label", action="append", default=None)
+    ap.add_argument("--label", action="append", default=[])
     args = ap.parse_args()
 
     base = load(args.base)
@@ -52,7 +57,10 @@ def main() -> int:
     only_a, only_b = set(base) - set(other), set(other) - set(base)
     if only_a or only_b:
         print(f"[!] 题号不一致：仅基线有 {len(only_a)} 题，仅对照有 {len(only_b)} 题")
-        print("    只比较交集部分，结论需在报告中说明")
+        return 1
+    if any(base[k]["gold"] != other[k]["gold"] for k in keys):
+        print("[x] 参考选项不一致，拒绝比较")
+        return 1
 
     acc_a = sum(base[k]["correct"] for k in keys) / len(keys)
     acc_b = sum(other[k]["correct"] for k in keys) / len(keys)
@@ -73,7 +81,7 @@ def main() -> int:
     print(f"  改对（基线错 → 对照对）  {fix:>4} 题")
     print(f"  改错（基线对 → 对照错）  {broke:>4} 题")
     print(f"  净变化                   {fix-broke:+4} 题")
-    print(f"  McNemar 精确检验         p = {p:.3f}")
+    print(f"  McNemar 精确检验         p = {p:.4g}")
     print("  " + ("差异显著（p<0.05）" if p < 0.05 else "差异不显著，不能宣称有效提升"))
 
     # 这批"改错"的题就是错误案例分析的现成素材

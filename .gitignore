@@ -17,6 +17,7 @@ data/raw/
 # 仅忽略临时/调试产物：
 logs/_*.jsonl
 logs/_*.json
+logs/debug/
 
 # Python
 __pycache__/

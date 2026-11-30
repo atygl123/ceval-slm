@@ -8,62 +8,44 @@
     logs/<exp_id>_summary.json   聚合指标
 
 设计要点：
-- 逐题落盘。跑 400 题中途崩了不用从头再来，这是实验管理的基本功。
+- 逐题落盘；中断留下的日志不覆盖，须用新编号按统一规则重跑。
 - 每行都带 commit hash、模型、精度、种子、解码参数，事后能追溯。
 - 解析失败/截断/异常都如实记录并计入分母，不剔除。
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
-import subprocess
+import random
 import sys
 import time
 from collections import Counter
+from dataclasses import asdict
 from datetime import datetime
+from importlib.metadata import version
 from pathlib import Path
+
+import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src import data as D
-from src import parser_v1 as P
+from src import parser_v2 as P
 from src import score as S
 from src.config import ROOT, Config, load_config
 from src.infer import Generator, peak_vram_gb, reset_peak_vram
+from src.run_artifacts import code_commit, ensure_unused, output_paths, require_clean_commit
 
 
-def git_commit() -> str:
-    """返回 commit hash；若代码有未提交修改，追加 -dirty。
-
-    为什么要标 dirty：说明书要求「每次正式实验记录 commit hash」，
-    但如果改完代码没提交就开跑，那个 hash 指向的是旧代码，事后无法复现。
-    这里只检查代码与配置目录，不看 logs/（跑实验必然会改日志）。
-    """
-    dirs = ["src", "scripts", "configs", "prompts", "subsets", "tests"]
-    try:
-        head = subprocess.run(
-            ["git", "rev-parse", "--short", "HEAD"],
-            cwd=ROOT, capture_output=True, text=True, timeout=5,
-        ).stdout.strip()
-        if not head:
-            return "nogit"
-        dirty = subprocess.run(
-            ["git", "status", "--porcelain", "--", *dirs],
-            cwd=ROOT, capture_output=True, text=True, timeout=5,
-        ).stdout.strip()
-        return f"{head}-dirty" if dirty else head
-    except Exception:
-        return "nogit"
+def set_seed(seed: int) -> None:
+    random.seed(seed)
+    torch.manual_seed(seed)  # PyTorch CPU 与所有 CUDA 设备
 
 
 def majority_vote(samples: list[str]) -> tuple[str | None, str, list[str | None]]:
     """自一致性投票。平票时按 A<B<C<D 取字典序最小者，规则固定可复现。"""
-    preds: list[str | None] = []
-    rules: list[str] = []
-    for s in samples:
-        r = P.extract(s)
-        preds.append(r.pred)
-        rules.append(r.rule)
+    preds = [P.extract(s).pred for s in samples]
     valid = [p for p in preds if p]
     if not valid:
         return None, "no_valid_sample", preds
@@ -91,16 +73,35 @@ def build_items(cfg: Config) -> tuple[list[D.Record], dict]:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", required=True)
-    ap.add_argument("--limit", type=int, default=0, help="只跑前 N 题，调试用")
+    ap.add_argument("--limit", type=int, help="只跑前 N 题，写入 logs/debug/")
+    ap.add_argument("--run-id", help="可选的新运行编号，默认使用配置的 exp_id")
     args = ap.parse_args()
 
+    debug = args.limit is not None
+    if debug and args.limit <= 0:
+        ap.error("--limit 必须为正整数")
     cfg = load_config(args.config)
+    run_id = args.run_id or cfg.exp_id
+    try:
+        jsonl_path, summary_path = output_paths(ROOT / "logs", run_id, debug)
+        ensure_unused(jsonl_path, summary_path)
+        commit = code_commit() if debug else require_clean_commit(Path(args.config))
+    except (ValueError, FileExistsError) as exc:
+        ap.error(str(exc))
+    if not debug and not cfg.data.subset_file:
+        ap.error("正式运行必须指定冻结子集")
+    if min(cfg.gen.batch_size, cfg.gen.num_samples, cfg.gen.max_new_tokens) <= 0:
+        ap.error("batch_size、num_samples、max_new_tokens 都必须为正整数")
+    if cfg.gen.num_samples > 1 and not cfg.gen.do_sample:
+        ap.error("多次回答须启用 do_sample")
     raw_dir = cfg.abspath(cfg.data.raw_dir)
     mapping = D.load_mapping(raw_dir)
 
     records, subset_meta = build_items(cfg)
-    if args.limit:
+    if debug:
         records = records[: args.limit]
+    if not records:
+        ap.error("没有可评测的题目")
 
     with open(cfg.abspath(cfg.prompt.template), "r", encoding="utf-8") as f:
         template = f.read()
@@ -109,27 +110,23 @@ def main() -> int:
     # 注意：C-Eval 的 dev 与 val 各自独立编号（都是 0 起），所以「用 id 判断示例是否
     # 落在评测集里」只在同一划分内才有意义。跨划分比对会把 dev 的前几条全部误删，
     # 导致 shots=5 实际只注入 2 条——这类静默错误必须靠下面的自检拦住。
-    eval_ids = {(r.subject, r.sample_id) for r in records}
-    same_split = cfg.prompt.example_split == cfg.data.split
     examples_by_subject: dict[str, str] = {}
-    example_counts: dict[str, int] = {}
+    example_ids: dict[str, list[str]] = {}
     if cfg.prompt.shots > 0:
-        if same_split:
-            print("[!] 示例划分与评测划分相同，已启用题目去重；"
-                  "正常情况下示例应取自 dev、评测取自 val")
+        if (cfg.prompt.example_split != "dev"
+                or subset_meta.get("split", cfg.data.split) == "dev"):
+            ap.error("少样本示例须取自 dev，且评测不得使用 dev")
+        if "[[EXAMPLES]]" not in template:
+            ap.error("模板缺少 [[EXAMPLES]]，不会静默略过少样本示例")
         for subject in sorted({r.subject for r in records}):
             pool = D.load_subject(raw_dir, subject, cfg.prompt.example_split)
-            if same_split:
-                pool = [d for d in pool if (d.subject, d.sample_id) not in eval_ids]
             use = pool[: cfg.prompt.shots]
-            example_counts[subject] = len(use)
+            if len(use) != cfg.prompt.shots:
+                ap.error(f"{subject} 的 dev 示例不足 {cfg.prompt.shots} 条")
+            example_ids[subject] = [r.sample_id for r in use]
             examples_by_subject[subject] = D.render_examples(
                 use, cot="cot" in Path(cfg.prompt.template).stem, n=cfg.prompt.shots
             )
-        short = {s: n for s, n in example_counts.items() if n < cfg.prompt.shots}
-        if short:
-            print(f"[!] 以下学科示例不足 {cfg.prompt.shots} 条：{short}"
-                  f"（{cfg.prompt.example_split} 划分题数有限）")
 
     prompts = [
         D.build_prompt(
@@ -143,40 +140,55 @@ def main() -> int:
         dtype=cfg.model.dtype,
         device=cfg.model.device,
         system_prompt=cfg.prompt.system,
+        allow_oom_split=debug,
     )
-    print(f"[{cfg.exp_id}] 加载模型 {cfg.model.path} ...")
+    print(f"[{run_id}] 加载模型 {cfg.model.path} ...", flush=True)
     try:
         gen.load()
     except FileNotFoundError as e:
         print(f"\n[x] {e}")
         return 2
-    print(f"[{cfg.exp_id}] 模型加载 {gen.load_seconds:.1f}s，题目 {len(records)} 道")
-
-    logs_dir = ROOT / "logs"
-    logs_dir.mkdir(exist_ok=True)
-    jsonl_path = logs_dir / f"{cfg.exp_id}.jsonl"
-    commit = git_commit()
-    if commit.endswith("-dirty"):
-        print(f"[!] 代码有未提交修改，本次实验记为 {commit}")
-        print("    正式实验请先 commit 再跑，否则该 hash 无法复现")
+    print(f"[{run_id}] 模型加载 {gen.load_seconds:.1f}s，题目 {len(records)} 道", flush=True)
+    bs = cfg.gen.batch_size
+    gen_kwargs = {
+        "max_new_tokens": cfg.gen.max_new_tokens,
+        "do_sample": cfg.gen.do_sample,
+        "temperature": cfg.gen.temperature,
+        "top_p": cfg.gen.top_p,
+        "num_samples": cfg.gen.num_samples,
+    }
+    set_seed(cfg.gen.seed)
+    print(f"[{run_id}] 正式参数预热一批，不计入实验", flush=True)
+    gen.generate(prompts[:bs], **gen_kwargs)
+    set_seed(cfg.gen.seed)
     reset_peak_vram()
 
+    jsonl_path.parent.mkdir(parents=True, exist_ok=True)
+    total_generate_calls = 0
+    oom_retries = 0
     t_start = time.perf_counter()
     rows: list[dict] = []
-    bs = cfg.gen.batch_size
 
-    with open(jsonl_path, "w", encoding="utf-8") as fout:
+    with jsonl_path.open("x", encoding="utf-8") as fout:
         for i in range(0, len(records), bs):
             chunk = records[i:i + bs]
             chunk_prompts = prompts[i:i + bs]
-            out = gen.generate(
-                chunk_prompts,
-                max_new_tokens=cfg.gen.max_new_tokens,
-                do_sample=cfg.gen.do_sample,
-                temperature=cfg.gen.temperature,
-                top_p=cfg.gen.top_p,
-                num_samples=cfg.gen.num_samples,
-            )
+            try:
+                out = gen.generate(chunk_prompts, **gen_kwargs)
+            except Exception as exc:
+                for rec, prompt in zip(chunk, chunk_prompts):
+                    row = {
+                        "exp_id": run_id, "commit": commit,
+                        "subject": rec.subject, "sample_id": rec.sample_id, "prompt": prompt,
+                        "gold": rec.answer, "pred": None, "raw_output": None, "correct": False,
+                        "status": "timeout" if isinstance(exc, TimeoutError) else "error",
+                        "error": f"{type(exc).__name__}: {exc}",
+                    }
+                    fout.write(json.dumps(row, ensure_ascii=False) + "\n")
+                print(f"\n[{run_id}] 生成失败，不发布汇总；请用新编号重跑。", file=sys.stderr)
+                raise
+            total_generate_calls += out.generate_calls
+            oom_retries += out.oom_retries
             per_q_seconds = out.seconds / len(chunk)
 
             for j, rec in enumerate(chunk):
@@ -190,31 +202,38 @@ def main() -> int:
                     raw = samples[0] if samples else ""
 
                 n_tok = out.per_item_new_tokens[j]
-                # 生成恰好达到上限，视为可能被截断（保守判定，宁多不少）
-                status = "truncated" if n_tok >= cfg.gen.max_new_tokens else "ok"
+                sample_truncated = out.sample_truncated[j]
+                status = "truncated" if any(sample_truncated) else "ok"
                 if pred is None:
                     status = "parse_fail" if status == "ok" else status
 
                 row = {
-                    "exp_id": cfg.exp_id,
+                    "exp_id": run_id,
+                    "config_exp_id": cfg.exp_id,
                     "owner": cfg.owner,
                     "subject": rec.subject,
                     "sample_id": rec.sample_id,
                     "prompt": chunk_prompts[j],
+                    "model_input": out.chats[j],
                     "raw_output": raw,
                     "all_samples": samples if cfg.gen.num_samples > 1 else None,
                     "sample_preds": sample_preds if cfg.gen.num_samples > 1 else None,
+                    "sample_token_counts": out.sample_token_counts[j],
+                    "sample_truncated": sample_truncated,
                     "pred": pred,
                     "gold": rec.answer,
                     "correct": pred == rec.answer,
                     "parse_rule": rule,
-                    "gen_seconds": round(per_q_seconds, 4),
+                    "parser_version": P.RULES_VERSION,
+                    "gen_seconds": per_q_seconds,
                     "n_new_tokens": n_tok,
                     "status": status,
                     "model": cfg.model.path,
                     "dtype": cfg.model.dtype,
                     "max_new_tokens": cfg.gen.max_new_tokens,
                     "temperature": cfg.gen.temperature,
+                    "do_sample": cfg.gen.do_sample,
+                    "top_p": cfg.gen.top_p,
                     "batch_size": bs,
                     "num_samples": cfg.gen.num_samples,
                     "seed": cfg.gen.seed,
@@ -231,20 +250,39 @@ def main() -> int:
 
     print()
     total_wall = time.perf_counter() - t_start
-    summary = S.summarize(rows, cfg.exp_id)
+    summary = S.summarize(rows, run_id)
     summary.update({
         "config_file": str(args.config),
+        "config": asdict(cfg),
+        "debug": debug,
+        "parser_version": P.RULES_VERSION,
         "commit": commit,
         "model": cfg.model.path,
         "dtype": cfg.model.dtype,
         "subset_meta": subset_meta,
+        "subset_sha256": hashlib.sha256(cfg.abspath(cfg.data.subset_file).read_bytes()).hexdigest()
+        if cfg.data.subset_file else None,
+        "example_ids_by_subject": example_ids,
         "n_calls": len(rows) * cfg.gen.num_samples,
+        "generate_calls": total_generate_calls,
+        "oom_retries": oom_retries,
+        "warmup_batches": 1,
+        "timing_scope": "synchronized model.generate only; excludes warmup and tokenization",
+        "environment": {
+            "python": sys.version.split()[0],
+            "torch": str(torch.__version__),
+            "transformers": version("transformers"),
+            "device": cfg.model.device,
+            "gpu": torch.cuda.get_device_name(gen.model.device) if cfg.model.device == "cuda" else None,
+            "torch_threads": torch.get_num_threads(),
+            "torch_interop_threads": torch.get_num_interop_threads(),
+        },
         "wall_seconds": round(total_wall, 2),
         "peak_vram_gb": round(peak_vram_gb(), 2),
         "num_samples": cfg.gen.num_samples,
         "batch_size": bs,
     })
-    with open(logs_dir / f"{cfg.exp_id}_summary.json", "w", encoding="utf-8") as f:
+    with summary_path.open("x", encoding="utf-8") as f:
         json.dump(summary, f, ensure_ascii=False, indent=2)
 
     print()

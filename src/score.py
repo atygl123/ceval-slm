@@ -47,7 +47,7 @@ def summarize(rows: list[dict], exp_id: str = "") -> dict:
     for r in rows:
         rule_dist[r.get("parse_rule") or "none"] += 1
 
-    return {
+    summary = {
         "exp_id": exp_id,
         "n": n,
         "acc": _rate(correct, n),
@@ -61,6 +61,11 @@ def summarize(rows: list[dict], exp_id: str = "") -> dict:
         "per_subject": per_subject,
         "parse_rule_dist": dict(sorted(rule_dist.items(), key=lambda kv: -kv[1])),
     }
+    if all("sample_truncated" in r for r in rows):
+        flags = [flag for r in rows for flag in r["sample_truncated"]]
+        summary["n_truncated_samples"] = sum(flags)
+        summary["sample_truncation_rate"] = _rate(sum(flags), len(flags))
+    return summary
 
 
 def format_table(summary: dict) -> str:
