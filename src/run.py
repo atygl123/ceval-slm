@@ -34,7 +34,7 @@ from src import data as D
 from src import parser_v2 as P
 from src import score as S
 from src.config import ROOT, Config, load_config
-from src.infer import Generator, peak_vram_gb, reset_peak_vram
+from src.infer import GenOutput, Generator, peak_vram_gb, reset_peak_vram
 from src.run_artifacts import code_commit, ensure_unused, output_paths, require_clean_commit
 
 
@@ -53,6 +53,50 @@ def majority_vote(samples: list[str]) -> tuple[str | None, str, list[str | None]
     best = max(counts.values())
     winners = sorted([k for k, v in counts.items() if v == best])
     return winners[0], "vote", preds
+
+
+def review_batch(
+    gen: Generator, prompts: list[str], first: GenOutput, review_prompt: str, kwargs: dict
+) -> GenOutput:
+    # 第二轮只能看到首轮问题和模型首答；标签不经过这条路径。
+    return gen.generate(
+        prompts, followups=[(samples[0], review_prompt) for samples in first.texts], **kwargs
+    )
+
+
+def review_fields(first: GenOutput, review: GenOutput, i: int, review_prompt: str) -> dict:
+    initial_pred = P.extract(first.texts[i][0]).pred
+    return {
+        "initial": {
+            "raw_output": first.texts[i][0],
+            "pred": initial_pred,
+            "gen_seconds": first.seconds / len(first.texts),
+            "n_new_tokens": first.sample_token_counts[i][0],
+            "truncated": first.sample_truncated[i][0],
+        },
+        "review": {
+            "prompt": review_prompt,
+            "model_input": review.chats[i],
+            "gen_seconds": review.seconds / len(review.texts),
+            "n_new_tokens": review.sample_token_counts[i][0],
+            "truncated": review.sample_truncated[i][0],
+        },
+    }
+
+
+def summarize_review(rows: list[dict]) -> dict:
+    first_correct = [r["initial"]["pred"] == r["gold"] for r in rows]
+    return {
+        "initial_correct": sum(first_correct),
+        "initial_acc": round(sum(first_correct) / len(rows), 4),
+        "initial_format_valid_rate": round(sum(r["initial"]["pred"] is not None for r in rows) / len(rows), 4),
+        "wrong_to_right": sum(not c and r["correct"] for c, r in zip(first_correct, rows)),
+        "right_to_wrong": sum(c and not r["correct"] for c, r in zip(first_correct, rows)),
+        "prediction_changed": sum(r["initial"]["pred"] != r["pred"] for r in rows),
+        "initial_gen_seconds": round(sum(r["initial"]["gen_seconds"] for r in rows), 2),
+        "review_gen_seconds": round(sum(r["review"]["gen_seconds"] for r in rows), 2),
+        "review_truncated": sum(r["review"]["truncated"] for r in rows),
+    }
 
 
 def build_items(cfg: Config) -> tuple[list[D.Record], dict]:
@@ -94,6 +138,13 @@ def main() -> int:
         ap.error("batch_size、num_samples、max_new_tokens 都必须为正整数")
     if cfg.gen.num_samples > 1 and not cfg.gen.do_sample:
         ap.error("多次回答须启用 do_sample")
+    review_prompt = None
+    if cfg.review.template:
+        if cfg.gen.do_sample or cfg.gen.num_samples != 1:
+            ap.error("两阶段自检只支持与直答基线相同的单条贪心生成")
+        review_prompt = cfg.abspath(cfg.review.template).read_text(encoding="utf-8").strip()
+        if not review_prompt:
+            ap.error("复核提示不能为空")
     raw_dir = cfg.abspath(cfg.data.raw_dir)
     mapping = D.load_mapping(raw_dir)
 
@@ -159,7 +210,9 @@ def main() -> int:
     }
     set_seed(cfg.gen.seed)
     print(f"[{run_id}] 正式参数预热一批，不计入实验", flush=True)
-    gen.generate(prompts[:bs], **gen_kwargs)
+    first_warmup = gen.generate(prompts[:bs], **gen_kwargs)
+    if review_prompt is not None:
+        review_batch(gen, prompts[:bs], first_warmup, review_prompt, gen_kwargs)
     set_seed(cfg.gen.seed)
     reset_peak_vram()
 
@@ -173,10 +226,14 @@ def main() -> int:
         for i in range(0, len(records), bs):
             chunk = records[i:i + bs]
             chunk_prompts = prompts[i:i + bs]
+            first = None
+            review_out = None
             try:
-                out = gen.generate(chunk_prompts, **gen_kwargs)
+                first = gen.generate(chunk_prompts, **gen_kwargs)
+                if review_prompt is not None:
+                    review_out = review_batch(gen, chunk_prompts, first, review_prompt, gen_kwargs)
             except Exception as exc:
-                for rec, prompt in zip(chunk, chunk_prompts):
+                for j, (rec, prompt) in enumerate(zip(chunk, chunk_prompts)):
                     row = {
                         "exp_id": run_id, "commit": commit,
                         "subject": rec.subject, "sample_id": rec.sample_id, "prompt": prompt,
@@ -184,12 +241,17 @@ def main() -> int:
                         "status": "timeout" if isinstance(exc, TimeoutError) else "error",
                         "error": f"{type(exc).__name__}: {exc}",
                     }
+                    if first is not None:
+                        row["failed_stage"] = "review"
+                        row["initial_raw_output"] = first.texts[j][0]
                     fout.write(json.dumps(row, ensure_ascii=False) + "\n")
                 print(f"\n[{run_id}] 生成失败，不发布汇总；请用新编号重跑。", file=sys.stderr)
                 raise
-            total_generate_calls += out.generate_calls
-            oom_retries += out.oom_retries
-            per_q_seconds = out.seconds / len(chunk)
+            stages = [first, review_out] if review_out is not None else [first]
+            out = stages[-1]
+            total_generate_calls += sum(stage.generate_calls for stage in stages)
+            oom_retries += sum(stage.oom_retries for stage in stages)
+            per_q_seconds = sum(stage.seconds for stage in stages) / len(chunk)
 
             for j, rec in enumerate(chunk):
                 samples = out.texts[j]
@@ -201,8 +263,8 @@ def main() -> int:
                     pred, rule, sample_preds = res.pred, res.rule, [res.pred]
                     raw = samples[0] if samples else ""
 
-                n_tok = out.per_item_new_tokens[j]
-                sample_truncated = out.sample_truncated[j]
+                sample_token_counts = [n for stage in stages for n in stage.sample_token_counts[j]]
+                sample_truncated = [f for stage in stages for f in stage.sample_truncated[j]]
                 status = "truncated" if any(sample_truncated) else "ok"
                 if pred is None:
                     status = "parse_fail" if status == "ok" else status
@@ -214,11 +276,11 @@ def main() -> int:
                     "subject": rec.subject,
                     "sample_id": rec.sample_id,
                     "prompt": chunk_prompts[j],
-                    "model_input": out.chats[j],
+                    "model_input": first.chats[j],
                     "raw_output": raw,
                     "all_samples": samples if cfg.gen.num_samples > 1 else None,
                     "sample_preds": sample_preds if cfg.gen.num_samples > 1 else None,
-                    "sample_token_counts": out.sample_token_counts[j],
+                    "sample_token_counts": sample_token_counts,
                     "sample_truncated": sample_truncated,
                     "pred": pred,
                     "gold": rec.answer,
@@ -226,7 +288,7 @@ def main() -> int:
                     "parse_rule": rule,
                     "parser_version": P.RULES_VERSION,
                     "gen_seconds": per_q_seconds,
-                    "n_new_tokens": n_tok,
+                    "n_new_tokens": sum(sample_token_counts),
                     "status": status,
                     "model": cfg.model.path,
                     "dtype": cfg.model.dtype,
@@ -240,6 +302,8 @@ def main() -> int:
                     "commit": commit,
                     "ts": datetime.now().isoformat(timespec="seconds"),
                 }
+                if review_out is not None:
+                    row.update(review_fields(first, review_out, j, review_prompt))
                 rows.append(row)
                 fout.write(json.dumps(row, ensure_ascii=False) + "\n")
                 fout.flush()
@@ -263,10 +327,10 @@ def main() -> int:
         "subset_sha256": hashlib.sha256(cfg.abspath(cfg.data.subset_file).read_bytes()).hexdigest()
         if cfg.data.subset_file else None,
         "example_ids_by_subject": example_ids,
-        "n_calls": len(rows) * cfg.gen.num_samples,
+        "n_calls": sum(len(r["sample_token_counts"]) for r in rows),
         "generate_calls": total_generate_calls,
         "oom_retries": oom_retries,
-        "warmup_batches": 1,
+        "warmup_batches": 2 if review_prompt is not None else 1,
         "timing_scope": "synchronized model.generate only; excludes warmup and tokenization",
         "environment": {
             "python": sys.version.split()[0],
@@ -282,6 +346,8 @@ def main() -> int:
         "num_samples": cfg.gen.num_samples,
         "batch_size": bs,
     })
+    if review_prompt is not None:
+        summary["self_check"] = summarize_review(rows)
     with summary_path.open("x", encoding="utf-8") as f:
         json.dump(summary, f, ensure_ascii=False, indent=2)
 

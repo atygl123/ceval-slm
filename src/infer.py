@@ -99,12 +99,22 @@ class Generator:
 
     # ---------- 提示词 ----------
 
-    def build_chat(self, user_texts: list[str]) -> list[str]:
+    def build_chat(
+        self, user_texts: list[str], followups: list[tuple[str, str]] | None = None
+    ) -> list[str]:
         convs = [
             [{"role": "system", "content": self.system_prompt},
              {"role": "user", "content": t}]
             for t in user_texts
         ]
+        if followups is not None:
+            if len(followups) != len(convs):
+                raise ValueError("每道题必须恰好对应一份首答和复核提示")
+            for conv, (answer, followup) in zip(convs, followups):
+                conv.extend([
+                    {"role": "assistant", "content": answer},
+                    {"role": "user", "content": followup},
+                ])
         return [
             self.tokenizer.apply_chat_template(
                 c, tokenize=False, add_generation_prompt=True
@@ -125,8 +135,10 @@ class Generator:
         temperature: float = 0.0,
         top_p: float = 1.0,
         num_samples: int = 1,
+        *,
+        followups: list[tuple[str, str]] | None = None,
     ) -> GenOutput:
-        chats = self.build_chat(user_texts)
+        chats = self.build_chat(user_texts, followups)
         return self._generate_chats(
             chats, max_new_tokens, do_sample, temperature, top_p, num_samples
         )

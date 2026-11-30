@@ -48,6 +48,11 @@ class PromptCfg:
 
 
 @dataclass
+class ReviewCfg:
+    template: str = ""  # 非空时在首答后追加一轮复核；生成设置与首答相同
+
+
+@dataclass
 class Config:
     exp_id: str = "E00"
     owner: str = ""
@@ -56,6 +61,7 @@ class Config:
     gen: GenCfg = field(default_factory=GenCfg)
     data: DataCfg = field(default_factory=DataCfg)
     prompt: PromptCfg = field(default_factory=PromptCfg)
+    review: ReviewCfg = field(default_factory=ReviewCfg)
 
     def abspath(self, p: str) -> Path:
         q = Path(p)
@@ -88,6 +94,8 @@ def load_config(path: str | Path) -> Config:
         cfg.data = _build(DataCfg, raw.pop("data"))
     if "prompt" in raw:
         cfg.prompt = _build(PromptCfg, raw.pop("prompt"))
+    if "review" in raw:
+        cfg.review = _build(ReviewCfg, raw.pop("review"))
     if raw:
         raise ValueError(f"配置顶层有未定义的键: {sorted(raw)}")
     return cfg

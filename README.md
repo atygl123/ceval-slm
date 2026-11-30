@@ -181,6 +181,19 @@ python -m src.run --config configs/E12_i1_cot_matched.yaml     # 只改变是否
 python -m src.run --config configs/E13_i2_fewshot5_matched.yaml # 只加入 5 条同科 dev 示例
 ```
 
+自检和投票：
+
+```bash
+python -m src.run --config configs/E04_i3_self_check.yaml
+python -m src.run --config configs/E05_i4_sample1.yaml
+python -m src.run --config configs/E05_i4_vote5.yaml
+```
+
+E04 首答完全沿用 E11b，随后将原题和模型首答放进同一对话追加复核，不提供参考答案。
+复核答复用 v2 评分，不回退到首答；日志中 `initial` 和 `review` 分别记录两轮。
+E05 固定采样参数，`k=1` 直接评分，`k=5` 对可解析候选投票，平票按 A→D 取字母最小者；
+全部不可解析时计错，不减少分母。复现同一实验时用新 `--run-id`，不要覆盖原日志。
+
 上述配置统一 batch、生成上限、采样和最终答案格式。正式运行只接受已提交的 `configs/`
 下的配置，以及非日志文件干净的工作区。历史 E01–E03 保留，首次 E11 尝试中途停止、
 无汇总，不用于正式对比。已有同名结果时用 `--run-id <新编号>`；所有输出拒绝覆盖。
@@ -207,7 +220,8 @@ do_sample, top_p, batch_size, num_samples, seed, commit, ts
 
 `ok` / `truncated` / `parse_fail` 一律计入分母；被截断的回答仍按统一规则评分。
 若推理抛出异常，记录 `error` 或 `timeout` 并停止，不发布汇总；修复后用新编号全量重跑。
-`n_calls` 是生成的候选回答数；`generate_calls` 是 `model.generate()` 实际批次数，均不含预热。
+`n_calls` 是生成的回答序列数（自检计两轮，投票计全部候选）；
+`generate_calls` 是 `model.generate()` 实际批次数，均不含预热。
 
 ---
 
@@ -229,7 +243,7 @@ print(score.format_table(score.summarize(rows, "E01_b0_zeroshot")))
 | 总体准确率 | 答对题数 / **全部**评测题数（解析失败计错，不从分母剔除） |
 | 各学科准确率 | 同上，按 subject 分组 |
 | 答案格式有效率 | 能按固定规则确定唯一选项的题数 / 全部题数 |
-| 截断率 | 任一候选达到生成上限且未遇到 EOS 的题数 / 全部题数；另报候选级截断率 |
+| 截断率 | 任一轮或任一候选达到生成上限且未遇到 EOS 的题数 / 全部题数；另报序列级截断率 |
 | 总耗时 / 平均单题耗时 | CUDA 同步后的 `model.generate()` 墙钟时间之和 / 除以题数；不含加载、预热、分词和解码 |
 
 **新实验统一使用 `src/parser_v2.py`**。多行回答须在最后一行明确给出结论；
@@ -273,8 +287,8 @@ print(score.format_table(score.summarize(rows, "E01_b0_zeroshot")))
 | E01 | 历史基线：0-shot 直答 | 甲 |
 | E02 | 历史 I1：0-shot CoT 引导 | 乙 |
 | E03 | 历史 I2：5-shot 示例 | 乙 |
-| E04 | I3 两阶段自检 | 丙 |
-| E05 | I4 自一致性投票 k=5 | 丙 |
+| E04 | I3 两阶段自检 | 甲 |
+| E05 | I4 自一致性投票 k=5 及 k=1 采样对照 | 丙 |
 | E06 | I5 效率优化（batch + 短解码） | 甲 |
 | E07–E10 | 消融、参数分析与最终方案 | 全组 |
 | E11b–E13 | 受控的直答基线、CoT、5-shot 对照 | 甲 / 乙 |

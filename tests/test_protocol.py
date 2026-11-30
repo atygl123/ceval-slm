@@ -4,14 +4,16 @@ import json
 import random
 import tempfile
 import unittest
+from dataclasses import replace
 from pathlib import Path
+from unittest.mock import Mock
 
 import torch
 
 from src.config import ROOT, load_config
-from src.infer import sequence_stats
+from src.infer import GenOutput, Generator, sequence_stats
 from src.parser_v2 import extract
-from src.run import majority_vote, set_seed
+from src.run import majority_vote, review_batch, review_fields, set_seed, summarize_review
 from src.run_artifacts import ensure_unused, output_paths
 from src.score import summarize
 
@@ -94,6 +96,57 @@ class ProtocolTests(unittest.TestCase):
         self.assertEqual(
             direct.replace("请直接作答，不要输出解析。", "请先简要分析，再作答。"), reasoning
         )
+
+    def test_review_and_vote_configs(self):
+        base, review, sample1, vote5 = [load_config(ROOT / rel) for rel in (
+            "configs/E11_b0_matched.yaml", "configs/E04_i3_self_check.yaml",
+            "configs/E05_i4_sample1.yaml", "configs/E05_i4_vote5.yaml",
+        )]
+        for cfg in (review, sample1, vote5):
+            self.assertEqual((cfg.model, cfg.data, cfg.prompt), (base.model, base.data, base.prompt))
+        self.assertEqual(review.gen, base.gen)
+        self.assertTrue(review.review.template)
+        self.assertEqual(replace(sample1.gen, num_samples=5), vote5.gen)
+        self.assertEqual(sample1.gen, replace(base.gen, do_sample=True, temperature=0.7))
+        self.assertFalse(sample1.review.template or vote5.review.template)
+
+    def test_review_passes_unparsed_first_output_and_preserves_chat_roles(self):
+        first = GenOutput(
+            [["想不出来"], ["答案：C"]], 4, 2.0, [2, 2], [[2], [2]],
+            [[False], [False]], ["原始聊天 1", "原始聊天 2"], 1,
+        )
+        gen = Mock()
+        review_batch(gen, ["题目 1", "题目 2"], first, "请复核", {"num_samples": 1})
+        gen.generate.assert_called_once_with(
+            ["题目 1", "题目 2"], followups=[("想不出来", "请复核"), ("答案：C", "请复核")],
+            num_samples=1,
+        )
+        model = Generator("unused", system_prompt="系统")
+        model.tokenizer = Mock()
+        model.tokenizer.apply_chat_template.side_effect = lambda conversation, **_: conversation
+        self.assertEqual(model.build_chat(["题目 1"], [("想不出来", "请复核")])[0], [
+            {"role": "system", "content": "系统"}, {"role": "user", "content": "题目 1"},
+            {"role": "assistant", "content": "想不出来"}, {"role": "user", "content": "请复核"},
+        ])
+
+    def test_review_summary_keeps_both_directions_and_costs(self):
+        first = GenOutput(
+            [["答案：A"], ["答案：B"]], 6, 2.0, [3, 3], [[3], [3]],
+            [[False], [False]], ["原始聊天 1", "原始聊天 2"], 1,
+        )
+        review = GenOutput(
+            [["答案：B"], ["答案：A"]], 6, 3.0, [3, 3], [[3], [3]],
+            [[False], [True]], ["复核聊天 1", "复核聊天 2"], 1,
+        )
+        rows = [
+            dict(review_fields(first, review, i, "复核"), pred=pred, gold="B", correct=pred == "B")
+            for i, pred in enumerate(["B", "A"])
+        ]
+        self.assertEqual(summarize_review(rows), {
+            "initial_correct": 1, "initial_acc": 0.5, "initial_format_valid_rate": 1.0,
+            "wrong_to_right": 1, "right_to_wrong": 1, "prediction_changed": 2,
+            "initial_gen_seconds": 2.0, "review_gen_seconds": 3.0, "review_truncated": 1,
+        })
 
 
 if __name__ == "__main__":

@@ -1,0 +1,25 @@
+exp_id: E05_i4_sample1
+owner: 丙
+note: I4 同采样对照；与 E05_i4_vote5 唯一区别是每题生成 1 条直接评分
+
+model:
+  path: cache/models/Qwen2.5-1.5B-Instruct
+  dtype: float16
+  device: cuda
+gen:
+  max_new_tokens: 128
+  do_sample: true
+  temperature: 0.7
+  top_p: 1.0
+  batch_size: 4
+  num_samples: 1
+  seed: 42
+data:
+  raw_dir: data/raw/ceval-exam
+  split: val
+  subset_file: subsets/subset_v1.json
+prompt:
+  template: prompts/matched_direct.txt
+  shots: 0
+  example_split: dev
+  system: 你是一个中文考试助手，回答简洁准确。

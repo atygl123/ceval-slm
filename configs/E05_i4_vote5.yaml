@@ -1,0 +1,25 @@
+exp_id: E05_i4_vote5
+owner: 丙
+note: I4 从同样采样分布生成 5 条，忽略不可解析的候选，票数最多为最终选项
+
+model:
+  path: cache/models/Qwen2.5-1.5B-Instruct
+  dtype: float16
+  device: cuda
+gen:
+  max_new_tokens: 128
+  do_sample: true
+  temperature: 0.7
+  top_p: 1.0
+  batch_size: 4
+  num_samples: 5
+  seed: 42
+data:
+  raw_dir: data/raw/ceval-exam
+  split: val
+  subset_file: subsets/subset_v1.json
+prompt:
+  template: prompts/matched_direct.txt
+  shots: 0
+  example_split: dev
+  system: 你是一个中文考试助手，回答简洁准确。
