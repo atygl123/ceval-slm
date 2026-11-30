@@ -1,4 +1,4 @@
-exp_id: E11_b0_matched
+exp_id: E11b_b0_matched
 owner: 甲
 note: 受控对照基线；与 E12 / E13 统一生成预算、batch 和最终答案格式
 
@@ -7,11 +7,11 @@ model:
   dtype: float16
   device: cuda
 gen:
-  max_new_tokens: 256
+  max_new_tokens: 128
   do_sample: false
   temperature: 0.0
   top_p: 1.0
-  batch_size: 2
+  batch_size: 4
   num_samples: 1
   seed: 42
 data:

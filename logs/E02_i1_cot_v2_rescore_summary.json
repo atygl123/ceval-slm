@@ -1,0 +1,118 @@
+{
+  "exp_id": "E02_i1_cot_v2_rescore",
+  "n": 300,
+  "acc": 0.5967,
+  "format_valid_rate": 0.99,
+  "truncation_rate": 0.01,
+  "error_count": 0,
+  "n_correct": 179,
+  "total_gen_seconds": 345.58,
+  "mean_gen_ms_per_q": 1151.9,
+  "mean_new_tokens": 12.1,
+  "per_subject": {
+    "accountant": {
+      "n": 25,
+      "acc": 0.6,
+      "format_valid": 1.0
+    },
+    "art_studies": {
+      "n": 25,
+      "acc": 0.64,
+      "format_valid": 1.0
+    },
+    "business_administration": {
+      "n": 25,
+      "acc": 0.56,
+      "format_valid": 1.0
+    },
+    "civil_servant": {
+      "n": 25,
+      "acc": 0.6,
+      "format_valid": 0.92
+    },
+    "college_economics": {
+      "n": 25,
+      "acc": 0.56,
+      "format_valid": 1.0
+    },
+    "college_programming": {
+      "n": 25,
+      "acc": 0.64,
+      "format_valid": 1.0
+    },
+    "electrical_engineer": {
+      "n": 25,
+      "acc": 0.48,
+      "format_valid": 1.0
+    },
+    "physician": {
+      "n": 25,
+      "acc": 0.64,
+      "format_valid": 1.0
+    },
+    "professional_tour_guide": {
+      "n": 25,
+      "acc": 0.72,
+      "format_valid": 1.0
+    },
+    "tax_accountant": {
+      "n": 25,
+      "acc": 0.44,
+      "format_valid": 0.96
+    },
+    "teacher_qualification": {
+      "n": 25,
+      "acc": 0.8,
+      "format_valid": 1.0
+    },
+    "urban_and_rural_planner": {
+      "n": 25,
+      "acc": 0.48,
+      "format_valid": 1.0
+    }
+  },
+  "parse_rule_dist": {
+    "final_answer": 297,
+    "unparsed": 3
+  },
+  "config_file": "configs/E02_i1_cot.yaml",
+  "commit": "nogit",
+  "model": "cache/models/Qwen2.5-1.5B-Instruct",
+  "dtype": "float16",
+  "subset_meta": {
+    "name": "C-Eval 本组自选子集",
+    "split": "val",
+    "seed": 42,
+    "per_subject": 25,
+    "subjects": [
+      "electrical_engineer",
+      "college_programming",
+      "college_economics",
+      "teacher_qualification",
+      "business_administration",
+      "art_studies",
+      "professional_tour_guide",
+      "tax_accountant",
+      "physician",
+      "accountant",
+      "civil_servant",
+      "urban_and_rural_planner"
+    ],
+    "n_total": 300,
+    "rule": "每学科内按 sample_id 升序后，用 Random(f'{seed}:{subject}') 无放回抽样",
+    "created_at": "2026-11-29T10:57:07",
+    "note": "冻结后不得更换。若确需修改，所有配置必须全量重评并记录原因。"
+  },
+  "n_calls": 300,
+  "wall_seconds": 346.17,
+  "peak_vram_gb": 2.95,
+  "num_samples": 1,
+  "batch_size": 2,
+  "source_exp_id": "E02_i1_cot",
+  "source_jsonl": "logs/E02_i1_cot.jsonl",
+  "source_commit": "nogit",
+  "scoring_commit": "44b6106c8663c77ec09d3dab56824933dd57fdcb",
+  "parser_version": "v2",
+  "rescore_only": true,
+  "pred_changed_count": 1
+}

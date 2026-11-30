@@ -91,7 +91,9 @@ class ProtocolTests(unittest.TestCase):
         self.assertEqual(base.prompt.template, few.prompt.template)
         direct = (ROOT / base.prompt.template).read_text(encoding="utf-8")
         reasoning = (ROOT / cot.prompt.template).read_text(encoding="utf-8")
-        self.assertEqual(direct.replace("请直接作答。", "请先简要分析，再作答。"), reasoning)
+        self.assertEqual(
+            direct.replace("请直接作答，不要输出解析。", "请先简要分析，再作答。"), reasoning
+        )
 
 
 if __name__ == "__main__":

@@ -20,7 +20,7 @@
 | 系统 | Windows 11 | Linux / macOS 亦可（命令中路径分隔符需自行调整） |
 | Python | 3.13.14 | 3.10–3.13 |
 
-依赖版本见 `requirements.txt`，核心为 `torch 2.6.0+cu124`、`transformers 4.51.3`。
+依赖版本见 `requirements.txt`，当前实验机实测为 `torch 2.6.0+cu124`、`transformers 5.24.1`。
 
 ---
 
@@ -176,35 +176,38 @@ git tag frozen-v1
 ## 7. 跑实验
 
 ```bash
-# 基线 B0
-python -m src.run --config configs/E01_b0_zeroshot.yaml
-
-# 改进
-python -m src.run --config configs/E02_i1_cot.yaml        # I1 零样本 CoT
-python -m src.run --config configs/E03_i2_fewshot5.yaml   # I2 5-shot
+python -m src.run --config configs/E11_b0_matched.yaml          # E11b 直答基线
+python -m src.run --config configs/E12_i1_cot_matched.yaml     # 只改变是否要求先分析
+python -m src.run --config configs/E13_i2_fewshot5_matched.yaml # 只加入 5 条同科 dev 示例
 ```
 
-调试时先跑少量题：
+上述配置统一 batch、生成上限、采样和最终答案格式。正式运行只接受已提交的 `configs/`
+下的配置，以及非日志文件干净的工作区。历史 E01–E03 保留，首次 E11 尝试中途停止、
+无汇总，不用于正式对比。已有同名结果时用 `--run-id <新编号>`；所有输出拒绝覆盖。
+调试用 `--limit`，结果只写入不入库的 `logs/debug/`：
 
 ```bash
-python -m src.run --config configs/E01_b0_zeroshot.yaml --limit 20
+python -m src.run --config configs/E11_b0_matched.yaml --limit 20 --run-id debug_b0_try1
+python -m src.run --config configs/E11_b0_matched.yaml --run-id E11b_b0_reproduction
 ```
 
 每次运行产出：
 
-- `logs/<exp_id>.jsonl` —— 逐题记录，**边跑边写**，中断不丢已完成部分
-- `logs/<exp_id>_summary.json` —— 聚合指标
+- `logs/<run_id>.jsonl` —— 逐题记录，**边跑边写**，中断不丢已完成部分
+- `logs/<run_id>_summary.json` —— 聚合指标，完整结束才生成
 
 逐题记录字段（对齐说明书 §7.2）：
 
 ```
-exp_id, subject, sample_id, prompt, raw_output, pred, gold, correct,
-parse_rule, gen_seconds, n_new_tokens, status,
-model, dtype, max_new_tokens, temperature, batch_size, num_samples, seed, commit, ts
+exp_id, subject, sample_id, prompt, model_input, raw_output, pred, gold, correct,
+parser_version, parse_rule, gen_seconds, n_new_tokens, status,
+sample_token_counts, sample_truncated, model, dtype, max_new_tokens, temperature,
+do_sample, top_p, batch_size, num_samples, seed, commit, ts
 ```
 
-`status` 取值：`ok` / `truncated`（生成达到上限）/ `parse_fail`（无法唯一确定选项）。
-三类样本**一律计入分母**，不剔除、不单独重跑。
+`ok` / `truncated` / `parse_fail` 一律计入分母；被截断的回答仍按统一规则评分。
+若推理抛出异常，记录 `error` 或 `timeout` 并停止，不发布汇总；修复后用新编号全量重跑。
+`n_calls` 是生成的候选回答数；`generate_calls` 是 `model.generate()` 实际批次数，均不含预热。
 
 ---
 
@@ -226,12 +229,13 @@ print(score.format_table(score.summarize(rows, "E01_b0_zeroshot")))
 | 总体准确率 | 答对题数 / **全部**评测题数（解析失败计错，不从分母剔除） |
 | 各学科准确率 | 同上，按 subject 分组 |
 | 答案格式有效率 | 能按固定规则确定唯一选项的题数 / 全部题数 |
-| 截断率 | 生成 token 数达到 `max_new_tokens` 的题数 / 全部题数 |
-| 总耗时 / 平均单题耗时 | `generate()` 墙钟时间之和 / 除以题数，不含模型加载 |
+| 截断率 | 任一候选达到生成上限且未遇到 EOS 的题数 / 全部题数；另报候选级截断率 |
+| 总耗时 / 平均单题耗时 | CUDA 同步后的 `model.generate()` 墙钟时间之和 / 除以题数；不含加载、预热、分词和解码 |
 
-**答案提取规则**见 `src/parser_v1.py`，优先级：最终答案标记 → 选项表述 → `\boxed{}` →
-极短输出单字母 → 唯一字母兜底 → 无法确定则计错。
-回归测试：`python tests/test_parser.py`。
+**新实验统一使用 `src/parser_v2.py`**。多行回答须在最后一行明确给出结论；
+兼容单行字母、短选项标签和 `\boxed{}`。不再从分析文本中任取首个或唯一出现的字母。
+`python scripts/rescore.py` 为 E01–E03 生成独立的 `*_v2_rescore` 结果，拒绝覆盖已有文件。
+回归测试：`python -m unittest discover -s tests -v`。
 
 > 该规则一经冻结不得为提高某项方法的分数而修改。
 > 若确属修复真实解析错误，须写明原因并对**所有**配置统一重评。
@@ -248,7 +252,8 @@ print(score.format_table(score.summarize(rows, "E01_b0_zeroshot")))
 ├── src/
 │   ├── config.py         配置加载
 │   ├── data.py           数据读取 / 提示拼装 / 子集抽样
-│   ├── parser_v1.py      答案提取（冻结）
+│   ├── parser_v1.py      旧评分规则（冻结）
+│   ├── parser_v2.py      修复后统一评分规则
 │   ├── infer.py          模型加载 / 批量生成 / 计时 / 显存
 │   ├── score.py          指标聚合
 │   ├── run.py            单实验入口
@@ -256,7 +261,7 @@ print(score.format_table(score.summarize(rows, "E01_b0_zeroshot")))
 ├── scripts/              环境自检、数据与模型下载、子集构造
 ├── tests/                解析器回归测试
 ├── docs/                 方案、错误案例、成员贡献表
-├── logs/                 逐题记录与汇总（不入库）
+├── logs/                 正式逐题记录与汇总（debug/ 不入库）
 ├── cache/                模型权重（不入库）
 └── data/raw/             原始数据（不入库）
 ```
@@ -271,7 +276,8 @@ print(score.format_table(score.summarize(rows, "E01_b0_zeroshot")))
 | E04 | I3 两阶段自检 | 丙 |
 | E05 | I4 自一致性投票 k=5 | 丙 |
 | E06 | I5 效率优化（batch + 短解码） | 甲 |
-| E07+ | 消融 2×2 补格、shot 曲线、vote k 曲线 | 全组 |
+| E07–E10 | 消融、参数分析与最终方案 | 全组 |
+| E11b–E13 | 受控的直答基线、CoT、5-shot 对照 | 甲 / 乙 |
 
 每次正式实验必须在 `docs/实验记录表.md` 登记：实验编号、负责人、commit hash、
 改动说明、调用次数、耗时、准确率、格式有效率。
@@ -286,7 +292,7 @@ print(score.format_table(score.summarize(rows, "E01_b0_zeroshot")))
 **Q：CUDA out of memory**
 按顺序尝试：`batch_size` 降到 1 → 降低 `max_new_tokens` → 设环境变量
 `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`。
-`src/infer.py` 已内置 OOM 自动拆批重试，但仍会在日志里如实记录。
+仅调试允许自动拆批并记录重试数；正式实验若需改变 batch，须用新编号统一重跑可比配置。
 
 **Q：格式有效率很低**
 先看 `logs/<exp_id>.jsonl` 里的 `raw_output`。常见原因是模型没按「只输出字母」作答，
@@ -302,21 +308,20 @@ print(score.format_table(score.summarize(rows, "E01_b0_zeroshot")))
 
 ---
 
-## 12. 验证状态（2026-11-28）
+## 12. 验证状态
 
 诚实记录哪些环节已经跑通、哪些还没：
 
 | 环节 | 状态 | 证据 |
 |---|---|---|
-| 解析器规则 | ✅ 已验证 | `tests/test_parser.py` 16/16 通过 |
+| 解析器规则 | ✅ 已验证 | v1 16/16；v2 含真实截断误判回归，旧 900 条统一重评 |
 | 数据读取与提示拼装 | ✅ 已验证 | 真实 C-Eval val 数据，LaTeX 花括号未被破坏 |
 | 子集抽样与题数统计 | ✅ 已验证 | `build_subset.py --list` 输出 17 学科真实题数 |
 | 批量推理 / 投票 / 少样本 / 计时 / 显存 | ✅ 已验证（迷你模型） | `_tiny_qwen` 上跑通 few-shot + 3 采样投票，逐题 JSONL 正常落盘 |
 | GPU 可用性 | ✅ 已验证 | `check_env.py`：torch 2.6.0+cu124，matmul 通过 |
-| 1.5B 真模型端到端数字 | ⏳ 待补 | 权重下载中（网络约 0.9MB/s） |
+| 1.5B 真模型端到端数字 | ✅ 已验证 | `logs/smoke_report.json`，E01–E03 各 300 条完整日志 |
 
-真模型下完后，跑一遍 `python -m src.smoke_test --n 10` 并把它输出的四个数字
-（单题耗时 / 输出长度 / 峰值显存 / 格式有效率）填进《选型与环境一页纸》，G0 即完成。
+冒烟记录：单题平均 345.3 ms、输出平均 2.9 token、峰值显存 2.90 GB、格式有效率 100%。
 
 > 迷你模型（`cache/models/_tiny_qwen`，48MB）可以长期留着：以后改代码先跑它，
 > 30 秒就能知道管线有没有被改坏，不用等 3GB 加载。
