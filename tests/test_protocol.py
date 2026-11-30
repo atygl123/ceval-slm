@@ -2,11 +2,16 @@ from __future__ import annotations
 
 import json
 import random
+import sys
 import tempfile
 import unittest
 from dataclasses import replace
 from pathlib import Path
 from unittest.mock import Mock
+
+# 直接 `python tests/test_protocol.py` 时要能找到 src 包；
+# 缺这一行会报 ModuleNotFoundError: No module named 'src'，把交叉复现卡在第一步。
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import torch
 
