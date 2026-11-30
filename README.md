@@ -270,9 +270,9 @@ print(score.format_table(score.summarize(rows, "E01_b0_zeroshot")))
 
 | 编号 | 内容 | 负责人 |
 |---|---|---|
-| E01 | B0 基线：0-shot 直答 | 甲 |
-| E02 | I1 0-shot CoT 引导 | 乙 |
-| E03 | I2 5-shot 示例 | 乙 |
+| E01 | 历史基线：0-shot 直答 | 甲 |
+| E02 | 历史 I1：0-shot CoT 引导 | 乙 |
+| E03 | 历史 I2：5-shot 示例 | 乙 |
 | E04 | I3 两阶段自检 | 丙 |
 | E05 | I4 自一致性投票 k=5 | 丙 |
 | E06 | I5 效率优化（batch + 短解码） | 甲 |
@@ -319,7 +319,8 @@ print(score.format_table(score.summarize(rows, "E01_b0_zeroshot")))
 | 子集抽样与题数统计 | ✅ 已验证 | `build_subset.py --list` 输出 17 学科真实题数 |
 | 批量推理 / 投票 / 少样本 / 计时 / 显存 | ✅ 已验证（迷你模型） | `_tiny_qwen` 上跑通 few-shot + 3 采样投票，逐题 JSONL 正常落盘 |
 | GPU 可用性 | ✅ 已验证 | `check_env.py`：torch 2.6.0+cu124，matmul 通过 |
-| 1.5B 真模型端到端数字 | ✅ 已验证 | `logs/smoke_report.json`，E01–E03 各 300 条完整日志 |
+| 1.5B 真模型端到端数字 | ✅ 已验证 | E11b/E12/E13 各 300 题，基线复跑逐题一致，详见 [实验记录表](docs/实验记录表.md) |
+| 投票种子与截断统计 | ✅ 已抽测 | 真模型 4 题 × 5 候选，同种子重复得到相同输出；E05 全量待跑 |
 
 冒烟记录：单题平均 345.3 ms、输出平均 2.9 token、峰值显存 2.90 GB、格式有效率 100%。
 
