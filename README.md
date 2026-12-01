@@ -206,6 +206,13 @@ python scripts/analyze_shots.py
 核验脚本需要本地 dev 数据，检查四组生成设置和所用示例，并输出相对 0-shot 的配对统计。
 复跑可用新 `--run-id`；核验脚本默认读已归档的四组日志。
 
+最终方案 E10 沿用 E11b 零样本贪心直答；[选择依据与定稿结果](docs/最终方案.md)。
+
+```bash
+python -m src.run --config configs/E10_final_direct.yaml --run-id E10_final_direct_repro
+python scripts/compare.py logs/E10_final_direct.jsonl logs/E10_final_direct_repro.jsonl
+```
+
 E11b/E12/E13 统一 batch、生成上限、采样和最终答案格式。正式运行只接受已提交的 `configs/`
 下的配置，以及非日志文件干净的工作区。历史 E01–E03 保留，首次 E11 尝试中途停止、
 无汇总，不用于正式对比。已有同名结果时用 `--run-id <新编号>`；所有输出拒绝覆盖。
@@ -304,7 +311,7 @@ print(score.format_table(score.summarize(rows, "E01_b0_zeroshot")))
 | E06 | I5 效率优化（batch + 短解码） | 甲 |
 | E07、E09 | 可选的其他消融和参数分析 | 全组 |
 | E08 | 示例数量 0/1/3/5 参数分析 | 乙 |
-| E10 | 最终方案 | 全组 |
+| E10 | 最终方案：零样本贪心直答 | 全组 |
 | E11b–E13 | 受控的直答基线、CoT、5-shot 对照 | 甲 / 乙 |
 
 每次正式实验必须在 `docs/实验记录表.md` 登记：实验编号、负责人、commit hash、
@@ -350,6 +357,7 @@ print(score.format_table(score.summarize(rows, "E01_b0_zeroshot")))
 | 1.5B 真模型端到端数字 | ✅ 已验证 | E11b/E12/E13 各 300 题，基线复跑逐题一致，详见 [实验记录表](docs/实验记录表.md) |
 | 自检与投票 | ✅ 已全量验证 | E04 首答与基线逐题一致；E05 完成 k=1 与 k=5 的全量配对对照 |
 | 示例数量分析 | ✅ 已完成 | 0/1/3/5-shot 四组各 300 题，仅改变示例数；结果见实验记录表 |
+| 最终方案 | ✅ 已全量评估 | E10 与 E11b 逐题一致；同一子集上的定稿复跑 |
 
 冒烟记录：单题平均 345.3 ms、输出平均 2.9 token、峰值显存 2.90 GB、格式有效率 100%。
 
