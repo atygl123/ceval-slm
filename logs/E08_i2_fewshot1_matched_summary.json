@@ -1,0 +1,201 @@
+{
+  "exp_id": "E08_i2_fewshot1_matched",
+  "n": 300,
+  "acc": 0.5867,
+  "format_valid_rate": 1.0,
+  "truncation_rate": 0.0,
+  "error_count": 0,
+  "n_correct": 176,
+  "total_gen_seconds": 38.72,
+  "mean_gen_ms_per_q": 129.1,
+  "mean_new_tokens": 4,
+  "per_subject": {
+    "accountant": {
+      "n": 25,
+      "acc": 0.56,
+      "format_valid": 1.0
+    },
+    "art_studies": {
+      "n": 25,
+      "acc": 0.64,
+      "format_valid": 1.0
+    },
+    "business_administration": {
+      "n": 25,
+      "acc": 0.48,
+      "format_valid": 1.0
+    },
+    "civil_servant": {
+      "n": 25,
+      "acc": 0.56,
+      "format_valid": 1.0
+    },
+    "college_economics": {
+      "n": 25,
+      "acc": 0.56,
+      "format_valid": 1.0
+    },
+    "college_programming": {
+      "n": 25,
+      "acc": 0.56,
+      "format_valid": 1.0
+    },
+    "electrical_engineer": {
+      "n": 25,
+      "acc": 0.56,
+      "format_valid": 1.0
+    },
+    "physician": {
+      "n": 25,
+      "acc": 0.56,
+      "format_valid": 1.0
+    },
+    "professional_tour_guide": {
+      "n": 25,
+      "acc": 0.68,
+      "format_valid": 1.0
+    },
+    "tax_accountant": {
+      "n": 25,
+      "acc": 0.48,
+      "format_valid": 1.0
+    },
+    "teacher_qualification": {
+      "n": 25,
+      "acc": 0.84,
+      "format_valid": 1.0
+    },
+    "urban_and_rural_planner": {
+      "n": 25,
+      "acc": 0.56,
+      "format_valid": 1.0
+    }
+  },
+  "parse_rule_dist": {
+    "final_answer": 300
+  },
+  "n_truncated_samples": 0,
+  "sample_truncation_rate": 0.0,
+  "config_file": "configs/E08_i2_fewshot1_matched.yaml",
+  "config": {
+    "exp_id": "E08_i2_fewshot1_matched",
+    "owner": "乙",
+    "note": "与 E11b/E13 同协议，只使用同学科 dev 文件顺序的前 1 条直答示例",
+    "model": {
+      "path": "cache/models/Qwen2.5-1.5B-Instruct",
+      "dtype": "float16",
+      "device": "cuda"
+    },
+    "gen": {
+      "max_new_tokens": 128,
+      "do_sample": false,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "batch_size": 4,
+      "num_samples": 1,
+      "seed": 42
+    },
+    "data": {
+      "raw_dir": "data/raw/ceval-exam",
+      "split": "val",
+      "subset_file": "subsets/subset_v1.json",
+      "subjects": [],
+      "per_subject": 0
+    },
+    "prompt": {
+      "template": "prompts/matched_direct.txt",
+      "shots": 1,
+      "example_split": "dev",
+      "system": "你是一个中文考试助手，回答简洁准确。"
+    },
+    "review": {
+      "template": ""
+    }
+  },
+  "debug": false,
+  "parser_version": "v2",
+  "commit": "8985ad25e5f086e50697feb2c4a309e750a22f02",
+  "model": "cache/models/Qwen2.5-1.5B-Instruct",
+  "dtype": "float16",
+  "subset_meta": {
+    "name": "C-Eval 本组自选子集",
+    "split": "val",
+    "seed": 42,
+    "per_subject": 25,
+    "subjects": [
+      "electrical_engineer",
+      "college_programming",
+      "college_economics",
+      "teacher_qualification",
+      "business_administration",
+      "art_studies",
+      "professional_tour_guide",
+      "tax_accountant",
+      "physician",
+      "accountant",
+      "civil_servant",
+      "urban_and_rural_planner"
+    ],
+    "n_total": 300,
+    "rule": "每学科内按 sample_id 升序后，用 Random(f'{seed}:{subject}') 无放回抽样",
+    "created_at": "2026-11-29T10:57:07",
+    "note": "冻结后不得更换。若确需修改，所有配置必须全量重评并记录原因。"
+  },
+  "subset_sha256": "4162d1ccbad4d2481b4087e2ea76af77c51ba32de961d70542e87bf1b6c1f427",
+  "example_ids_by_subject": {
+    "accountant": [
+      "0"
+    ],
+    "art_studies": [
+      "0"
+    ],
+    "business_administration": [
+      "0"
+    ],
+    "civil_servant": [
+      "0"
+    ],
+    "college_economics": [
+      "0"
+    ],
+    "college_programming": [
+      "0"
+    ],
+    "electrical_engineer": [
+      "0"
+    ],
+    "physician": [
+      "0"
+    ],
+    "professional_tour_guide": [
+      "0"
+    ],
+    "tax_accountant": [
+      "0"
+    ],
+    "teacher_qualification": [
+      "0"
+    ],
+    "urban_and_rural_planner": [
+      "0"
+    ]
+  },
+  "n_calls": 300,
+  "generate_calls": 75,
+  "oom_retries": 0,
+  "warmup_batches": 1,
+  "timing_scope": "synchronized model.generate only; excludes warmup and tokenization",
+  "environment": {
+    "python": "3.13.14",
+    "torch": "2.6.0+cu124",
+    "transformers": "5.24.1",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "torch_threads": 8,
+    "torch_interop_threads": 8
+  },
+  "wall_seconds": 39.15,
+  "peak_vram_gb": 3.07,
+  "num_samples": 1,
+  "batch_size": 4
+}
