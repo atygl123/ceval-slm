@@ -1,0 +1,175 @@
+{
+  "exp_id": "repro_C_E04",
+  "n": 300,
+  "acc": 0.5367,
+  "format_valid_rate": 1.0,
+  "truncation_rate": 0.0,
+  "error_count": 0,
+  "n_correct": 161,
+  "total_gen_seconds": 66.79,
+  "mean_gen_ms_per_q": 222.6,
+  "mean_new_tokens": 8,
+  "per_subject": {
+    "accountant": {
+      "n": 25,
+      "acc": 0.56,
+      "format_valid": 1.0
+    },
+    "art_studies": {
+      "n": 25,
+      "acc": 0.56,
+      "format_valid": 1.0
+    },
+    "business_administration": {
+      "n": 25,
+      "acc": 0.48,
+      "format_valid": 1.0
+    },
+    "civil_servant": {
+      "n": 25,
+      "acc": 0.6,
+      "format_valid": 1.0
+    },
+    "college_economics": {
+      "n": 25,
+      "acc": 0.4,
+      "format_valid": 1.0
+    },
+    "college_programming": {
+      "n": 25,
+      "acc": 0.52,
+      "format_valid": 1.0
+    },
+    "electrical_engineer": {
+      "n": 25,
+      "acc": 0.44,
+      "format_valid": 1.0
+    },
+    "physician": {
+      "n": 25,
+      "acc": 0.52,
+      "format_valid": 1.0
+    },
+    "professional_tour_guide": {
+      "n": 25,
+      "acc": 0.68,
+      "format_valid": 1.0
+    },
+    "tax_accountant": {
+      "n": 25,
+      "acc": 0.4,
+      "format_valid": 1.0
+    },
+    "teacher_qualification": {
+      "n": 25,
+      "acc": 0.84,
+      "format_valid": 1.0
+    },
+    "urban_and_rural_planner": {
+      "n": 25,
+      "acc": 0.44,
+      "format_valid": 1.0
+    }
+  },
+  "parse_rule_dist": {
+    "final_answer": 300
+  },
+  "n_truncated_samples": 0,
+  "sample_truncation_rate": 0.0,
+  "config_file": "configs/E04_i3_self_check.yaml",
+  "config": {
+    "exp_id": "E04_i3_self_check",
+    "owner": "甲",
+    "note": "首答完全沿用 E11b；第二轮仅输入原题和模型首答，不使用参考答案；仅以复核输出评分",
+    "model": {
+      "path": "cache/models/Qwen2.5-1.5B-Instruct",
+      "dtype": "float16",
+      "device": "cuda"
+    },
+    "gen": {
+      "max_new_tokens": 128,
+      "do_sample": false,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "batch_size": 4,
+      "num_samples": 1,
+      "seed": 42
+    },
+    "data": {
+      "raw_dir": "data/raw/ceval-exam",
+      "split": "val",
+      "subset_file": "subsets/subset_v1.json",
+      "subjects": [],
+      "per_subject": 0
+    },
+    "prompt": {
+      "template": "prompts/matched_direct.txt",
+      "shots": 0,
+      "example_split": "dev",
+      "system": "你是一个中文考试助手，回答简洁准确。"
+    },
+    "review": {
+      "template": "prompts/self_check.txt"
+    }
+  },
+  "debug": false,
+  "parser_version": "v2",
+  "commit": "7132e9ba8a58ec22f6b3c4b90c5b26e896afb983",
+  "model": "cache/models/Qwen2.5-1.5B-Instruct",
+  "dtype": "float16",
+  "subset_meta": {
+    "name": "C-Eval 本组自选子集",
+    "split": "val",
+    "seed": 42,
+    "per_subject": 25,
+    "subjects": [
+      "electrical_engineer",
+      "college_programming",
+      "college_economics",
+      "teacher_qualification",
+      "business_administration",
+      "art_studies",
+      "professional_tour_guide",
+      "tax_accountant",
+      "physician",
+      "accountant",
+      "civil_servant",
+      "urban_and_rural_planner"
+    ],
+    "n_total": 300,
+    "rule": "每学科内按 sample_id 升序后，用 Random(f'{seed}:{subject}') 无放回抽样",
+    "created_at": "2026-11-29T10:57:07",
+    "note": "冻结后不得更换。若确需修改，所有配置必须全量重评并记录原因。"
+  },
+  "subset_sha256": "4162d1ccbad4d2481b4087e2ea76af77c51ba32de961d70542e87bf1b6c1f427",
+  "example_ids_by_subject": {},
+  "n_calls": 600,
+  "generate_calls": 150,
+  "oom_retries": 0,
+  "warmup_batches": 2,
+  "timing_scope": "synchronized model.generate only; excludes warmup and tokenization",
+  "environment": {
+    "python": "3.13.14",
+    "torch": "2.6.0+cu124",
+    "transformers": "5.24.1",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "torch_threads": 8,
+    "torch_interop_threads": 8
+  },
+  "wall_seconds": 67.42,
+  "peak_vram_gb": 3.04,
+  "num_samples": 1,
+  "batch_size": 4,
+  "self_check": {
+    "initial_correct": 176,
+    "initial_acc": 0.5867,
+    "initial_format_valid_rate": 1.0,
+    "wrong_to_right": 4,
+    "right_to_wrong": 19,
+    "prediction_changed": 27,
+    "initial_gen_seconds": 32.86,
+    "review_gen_seconds": 33.93,
+    "review_truncated": 0
+  }
+}
