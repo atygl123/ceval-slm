@@ -1,0 +1,25 @@
+exp_id: E08_i2_fewshot3_matched
+owner: 乙
+note: 与 E11b/E13 同协议，只使用同学科 dev 文件顺序的前 3 条直答示例
+
+model:
+  path: cache/models/Qwen2.5-1.5B-Instruct
+  dtype: float16
+  device: cuda
+gen:
+  max_new_tokens: 128
+  do_sample: false
+  temperature: 0.0
+  top_p: 1.0
+  batch_size: 4
+  num_samples: 1
+  seed: 42
+data:
+  raw_dir: data/raw/ceval-exam
+  split: val
+  subset_file: subsets/subset_v1.json
+prompt:
+  template: prompts/matched_direct.txt
+  shots: 3
+  example_split: dev
+  system: 你是一个中文考试助手，回答简洁准确。
