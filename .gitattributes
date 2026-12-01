@@ -1,0 +1,3 @@
+# 已归档实验记录的是工作区子集文件的原始字节哈希（CRLF）。
+# 跨平台 checkout 保留相同字节；不改变已冻结的 Git blob 或题目。
+subsets/subset_v1.json text eol=crlf

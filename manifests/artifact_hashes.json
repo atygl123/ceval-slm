@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "model_files": [
+    {
+      "path": "cache/models/Qwen2.5-1.5B-Instruct/model.safetensors",
+      "bytes": 3087467144,
+      "sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee"
+    },
+    {
+      "path": "cache/models/Qwen2.5-1.5B-Instruct/config.json",
+      "bytes": 660,
+      "sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670"
+    },
+    {
+      "path": "cache/models/Qwen2.5-1.5B-Instruct/generation_config.json",
+      "bytes": 242,
+      "sha256": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6"
+    },
+    {
+      "path": "cache/models/Qwen2.5-1.5B-Instruct/tokenizer_config.json",
+      "bytes": 7305,
+      "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+    },
+    {
+      "path": "cache/models/Qwen2.5-1.5B-Instruct/tokenizer.json",
+      "bytes": 7031645,
+      "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+    },
+    {
+      "path": "cache/models/Qwen2.5-1.5B-Instruct/vocab.json",
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    {
+      "path": "cache/models/Qwen2.5-1.5B-Instruct/merges.txt",
+      "bytes": 1671839,
+      "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+    }
+  ],
+  "ceval_files": [
+    {
+      "path": "data/raw/ceval-exam/subject_mapping.json",
+      "bytes": 5560,
+      "sha256": "671018e9d1ac8e51e8c3ea02574c89be8ff7660ebe67c8ec31b30b9035e064a7"
+    },
+    {
+      "path": "data/raw/ceval-exam/dev/accountant_dev.csv",
+      "bytes": 3348,
+      "sha256": "f12a00b9542308d24299564a2cba7d67cda4922a7689024cc083458fade85ea7"
+    },
+    {
+      "path": "data/raw/ceval-exam/dev/art_studies_dev.csv",
+      "bytes": 1369,
+      "sha256": "ce5cd4bf630fe9f5fc6407318f9aa4ec56041a023cfc5adfa9a1a31581b72b4d"
+    },
+    {
+      "path": "data/raw/ceval-exam/dev/business_administration_dev.csv",
+      "bytes": 3095,
+      "sha256": "f2c586adaf48c1edae9767d90b7ef919024fac72c5c1667c903685ecf6bf2c04"
+    },
+    {
+      "path": "data/raw/ceval-exam/dev/civil_servant_dev.csv",
+      "bytes": 4514,
+      "sha256": "17da92d9803e749c6b1adc75d54bccfe0bab13044a54acb1ba0113cdc392679a"
+    },
+    {
+      "path": "data/raw/ceval-exam/dev/college_economics_dev.csv",
+      "bytes": 3613,
+      "sha256": "21901a18935ca5224a846b339f396a914562c0d18b5567c3aed4f096f169375d"
+    },
+    {
+      "path": "data/raw/ceval-exam/dev/college_programming_dev.csv",
+      "bytes": 2824,
+      "sha256": "fa8eb0b514affe5041b166b0a303b12d45003d01b6ce971e342b4a76424af5f7"
+    },
+    {
+      "path": "data/raw/ceval-exam/dev/electrical_engineer_dev.csv",
+      "bytes": 2110,
+      "sha256": "a99d32f338debe3f14b2d262ac1b10afdd92dd61cf7db80d70fb75ce07b9b7dc"
+    },
+    {
+      "path": "data/raw/ceval-exam/dev/physician_dev.csv",
+      "bytes": 1965,
+      "sha256": "4f353b61c12f6d89e09d7789273dd17038b71e3b6a9a7c54b2c27952e74b3ddc"
+    },
+    {
+      "path": "data/raw/ceval-exam/dev/professional_tour_guide_dev.csv",
+      "bytes": 1694,
+      "sha256": "40c100e2c7850be6def6cc4ed2c505701fb13f063ba9834b14cad661d26a1c66"
+    },
+    {
+      "path": "data/raw/ceval-exam/dev/tax_accountant_dev.csv",
+      "bytes": 4214,
+      "sha256": "3fbbdb2eb7f6ef22106323bafa23f1af2804e28bc67178afc77371d95f4c641d"
+    },
+    {
+      "path": "data/raw/ceval-exam/dev/teacher_qualification_dev.csv",
+      "bytes": 3151,
+      "sha256": "a6c6a1dbfca3feb14379255990b580efc23bbafa9e04ff33b0a2e3df892c2c1c"
+    },
+    {
+      "path": "data/raw/ceval-exam/dev/urban_and_rural_planner_dev.csv",
+      "bytes": 3096,
+      "sha256": "ed05d7b0d98be21bb17e00733d8cc42d576a07a66727e28970d522fcb1734d2b"
+    },
+    {
+      "path": "data/raw/ceval-exam/val/accountant_val.csv",
+      "bytes": 18550,
+      "sha256": "4fe6a4486800736b84757f751c7e09aabfd2aa6ebe78bdc0e0777527eab10020"
+    },
+    {
+      "path": "data/raw/ceval-exam/val/art_studies_val.csv",
+      "bytes": 3918,
+      "sha256": "b940616f08e11f98dddad0959c11b207bedf566c5cf2d9ac45c63aa08ccbeffe"
+    },
+    {
+      "path": "data/raw/ceval-exam/val/business_administration_val.csv",
+      "bytes": 8562,
+      "sha256": "29e9b89bbd39a912655adf8f845b5191b8163507793f3fd5390868559fa52289"
+    },
+    {
+      "path": "data/raw/ceval-exam/val/civil_servant_val.csv",
+      "bytes": 20316,
+      "sha256": "10031ddeee148633d52dd6a4cad05ea85d2b2e72506a042a93452b34936ebd5f"
+    },
+    {
+      "path": "data/raw/ceval-exam/val/college_economics_val.csv",
+      "bytes": 13338,
+      "sha256": "8d65c23c7765ab4d646e937fc6c9a9a979aeb57de6f50ee4578b1b701703c4f7"
+    },
+    {
+      "path": "data/raw/ceval-exam/val/college_programming_val.csv",
+      "bytes": 8870,
+      "sha256": "f331841cef6611b6893de37db91da0caa91e6a7f7820f33fb1380f7f352bca92"
+    },
+    {
+      "path": "data/raw/ceval-exam/val/electrical_engineer_val.csv",
+      "bytes": 7568,
+      "sha256": "941ec713febf1e89efab8f4f2ef63929528541bfde997f1d86ce7c93674e56fa"
+    },
+    {
+      "path": "data/raw/ceval-exam/val/physician_val.csv",
+      "bytes": 7711,
+      "sha256": "8215d62c16ed0661f7998f76f04cbc34f4acb80a944e0fed3e7f641bd62fef9b"
+    },
+    {
+      "path": "data/raw/ceval-exam/val/professional_tour_guide_val.csv",
+      "bytes": 3930,
+      "sha256": "dd5f91d08a81456f9c51fdc1bf37440cb178f39bc47b126b82141817e75f5927"
+    },
+    {
+      "path": "data/raw/ceval-exam/val/tax_accountant_val.csv",
+      "bytes": 17933,
+      "sha256": "dbadea7d6fcbb40c07a6a90571b2678c2144e79e0ef17dc4ddbd877ccbadd9b1"
+    },
+    {
+      "path": "data/raw/ceval-exam/val/teacher_qualification_val.csv",
+      "bytes": 11330,
+      "sha256": "4311596395ecb95c8c5d1a3cf7ca80bb9247199a536135889abebb7ab394568f"
+    },
+    {
+      "path": "data/raw/ceval-exam/val/urban_and_rural_planner_val.csv",
+      "bytes": 11857,
+      "sha256": "ec518b916dd3305abf14172041306c36a025378792933e6f101f5c51415dd3bb"
+    }
+  ],
+  "frozen_subset": {
+    "path": "subsets/subset_v1.json",
+    "bytes": 148859,
+    "sha256": "4162d1ccbad4d2481b4087e2ea76af77c51ba32de961d70542e87bf1b6c1f427"
+  }
+}

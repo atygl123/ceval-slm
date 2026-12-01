@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import csv
 import os
+import re
 import shutil
 import time
 import sys
@@ -37,9 +38,9 @@ def already_done() -> int:
     return 0
 
 
-def fetch_mapping() -> bool:
+def fetch_mapping(url: str = MAPPING) -> bool:
     try:
-        req = urllib.request.Request(MAPPING, headers={"User-Agent": "ceval-course/1.0"})
+        req = urllib.request.Request(url, headers={"User-Agent": "ceval-course/1.0"})
         with urllib.request.urlopen(req, timeout=30) as r:
             (RAW / "subject_mapping.json").write_bytes(r.read())
         return True
@@ -135,12 +136,21 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--mirror", action="store_true", help="使用 hf-mirror.com 镜像")
     ap.add_argument("--keep-tmp", action="store_true", help="保留 parquet 临时目录")
+    ap.add_argument("--revision", help="Hugging Face 数据集固定 commit；指定后不回退到未固定版本的 API")
+    ap.add_argument("--mapping-revision", help="C-Eval 官方 GitHub 学科映射文件的固定 commit")
     args = ap.parse_args()
+    mapping_url = MAPPING
+    if args.mapping_revision:
+        if not re.fullmatch(r"[0-9a-f]{40}", args.mapping_revision):
+            ap.error("--mapping-revision 需要完整的 Git commit hash")
+        mapping_url = f"https://raw.githubusercontent.com/hkust-nlp/ceval/{args.mapping_revision}/subject_mapping.json"
 
     n_exist = already_done()
     if n_exist > 20:
         print(f"数据已存在：{RAW}（{n_exist} 个学科的 val）")
-        print("如需重下请先删除该目录")
+        if args.mapping_revision and not (RAW / "subject_mapping.json").is_file():
+            return 0 if fetch_mapping(mapping_url) else 1
+        print("本次未覆盖既有文件；请用 scripts/verify_submission.py 核验版本")
         return 0
 
     if args.mirror:
@@ -159,12 +169,17 @@ def main() -> int:
 
     if snapshot_download is None or pq is None:
         missing = "huggingface_hub" if snapshot_download is None else "pyarrow"
+        if args.revision:
+            print(f"[x] 固定版本下载需要 {missing}；不会回退到未固定的 datasets-server")
+            return 1
         print(f"[!] 缺少 {missing}，改走 datasets-server 接口（无需这两个依赖）")
         n = download_via_api()
         if n == 0:
             print("[x] 兜底路径也失败了，请检查网络或手动准备数据")
             return 1
-        fetch_mapping()
+        if not fetch_mapping(mapping_url) and args.mapping_revision:
+            print("[x] 未能获取指定版本的学科映射")
+            return 1
         print(f"\n完成，共写入 {n} 个 CSV -> {RAW}")
         print("下一步：python scripts/build_subset.py --list")
         print(f"（想用更快的 parquet 路径：pip install {missing}）")
@@ -175,6 +190,7 @@ def main() -> int:
         snapshot_download(
             repo_id=REPO_ID,
             repo_type="dataset",
+            revision=args.revision,
             local_dir=str(TMP),
             allow_patterns=["*/*.parquet"],
         )
@@ -215,8 +231,11 @@ def main() -> int:
         n = len(list((RAW / split).glob(f"*_{split}.csv")))
         print(f"    {split:<4} {n} 个学科")
 
-    if fetch_mapping():
+    if fetch_mapping(mapping_url):
         print("    subject_mapping.json 已保存")
+    elif args.mapping_revision:
+        print("[x] 未能获取指定版本的学科映射；保留已下载的数据表，可重试补齐")
+        return 1
     else:
         print("    [!] subject_mapping.json 下载失败，将使用内置学科名兜底")
 

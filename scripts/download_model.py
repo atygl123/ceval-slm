@@ -229,12 +229,13 @@ def main() -> int:
     ap.add_argument("--endpoint", default="https://hf-mirror.com",
                     help="默认走 hf-mirror，海外可用 https://huggingface.co")
     ap.add_argument("--conns", type=int, default=8)
+    ap.add_argument("--revision", default="main", help="Hugging Face 分支或固定 commit")
     args = ap.parse_args()
 
     repo_id = MODELS[args.size]
     target = ROOT / "cache/models" / repo_id.split("/")[-1]
     target.mkdir(parents=True, exist_ok=True)
-    base = f"{args.endpoint.rstrip('/')}/{repo_id}/resolve/main"
+    base = f"{args.endpoint.rstrip('/')}/{repo_id}/resolve/{args.revision}"
 
     print(f"下载 {repo_id} -> {target}")
     for name in SMALL_FILES:
