@@ -242,6 +242,39 @@ do_sample, top_p, batch_size, num_samples, seed, commit, ts
 `n_calls` 是生成的回答序列数（自检计两轮，投票计全部候选）；
 `generate_calls` 是 `model.generate()` 实际批次数，均不含预热。
 
+### 三人交叉复现
+
+每位成员亲自根据本段复跑另一位成员的实验。三人使用同一 Git 版本，最好在原实验机上依次运行。
+进入仓库根目录，准备 §2–§4 的依赖、数据和模型，运行 `python scripts/check_env.py` 确认 CUDA 可用。
+再用 `git status --short` 确认非日志文件干净；在同一个工作区依次跑时，先全跑完再填贡献表。
+使用现有冻结子集，**不要重建或更换题目，不要加 `--limit`**。在 PowerShell 若不激活环境，可将下面的
+`python` 替换为 `.\.venv\Scripts\python.exe`。
+
+每人只执行自己对应的那一组命令：
+
+```bash
+# 甲：复现乙的 E13（5-shot）
+python -m src.run --config configs/E13_i2_fewshot5_matched.yaml --run-id repro_A_E13
+python scripts/check_reproduction.py E13_i2_fewshot5_matched repro_A_E13
+
+# 乙：复现丙的 E05-k5（投票）
+python -m src.run --config configs/E05_i4_vote5.yaml --run-id repro_B_E05_k5
+python scripts/check_reproduction.py E05_i4_vote5 repro_B_E05_k5
+
+# 丙：复现甲的 E04（两阶段自检）
+python -m src.run --config configs/E04_i3_self_check.yaml --run-id repro_C_E04
+python scripts/check_reproduction.py E04_i3_self_check repro_C_E04
+```
+
+- 原始准确率是 E13 **59.67%**、E05-k5 **59.33%**、E04 **53.67%**，各 300 题。
+- 跑完保留新编号对应的 `.jsonl` 和 `_summary.json`。已有同名文件就用新编号，如
+  `repro_A_E13_try2`，并把核验命令中的复跑编号改成同一个；中断后按原配置重跑全量。
+- 核验先对配置、题目、完整输入、调用数量及评分版本，再报告原始输出与预测差异。准确率容差为
+  1 个百分点；总分在容差内但逐题不同也要记录，耗时只记录不作通过条件。
+- 每人把实际姓名、日期、机器、复跑编号、commit 和核验结果填入[成员贡献表](docs/成员贡献表.md)，
+  同时记录 README 卡点。日志的 `owner` 是原实验负责人，不是实际操作员；不要为复现改 YAML。
+  助手预检、本机基线复跑和他人代跑都不算成员交叉复现。
+
 ---
 
 ## 8. 评分
