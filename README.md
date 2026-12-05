@@ -273,15 +273,15 @@ do_sample, top_p, batch_size, num_samples, seed, commit, ts
 每人只执行自己对应的那一组命令：
 
 ```bash
-# 甲：复现乙的 E13（5-shot）
+# 余光雷：复现方子涵的 E13（5-shot）
 python -m src.run --config configs/E13_i2_fewshot5_matched.yaml --run-id repro_A_E13
 python scripts/check_reproduction.py E13_i2_fewshot5_matched repro_A_E13
 
-# 乙：复现丙的 E05-k5（投票）
+# 方子涵：复现林焕新的 E05-k5（投票）
 python -m src.run --config configs/E05_i4_vote5.yaml --run-id repro_B_E05_k5
 python scripts/check_reproduction.py E05_i4_vote5 repro_B_E05_k5
 
-# 丙：复现甲的 E04（两阶段自检）
+# 林焕新：复现余光雷的 E04（两阶段自检）
 python -m src.run --config configs/E04_i3_self_check.yaml --run-id repro_C_E04
 python scripts/check_reproduction.py E04_i3_self_check repro_C_E04
 ```
@@ -356,16 +356,16 @@ print(score.format_table(score.summarize(rows, "E01_b0_zeroshot")))
 
 | 编号 | 内容 | 负责人 |
 |---|---|---|
-| E01 | 历史基线：0-shot 直答 | 甲 |
-| E02 | 历史 I1：0-shot CoT 引导 | 乙 |
-| E03 | 历史 I2：5-shot 示例 | 乙 |
-| E04 | I3 两阶段自检 | 甲 |
-| E05 | I4 自一致性投票 k=5 及 k=1 采样对照 | 丙 |
-| E06 | I5 效率优化（batch + 短解码） | 甲 |
+| E01 | 历史基线：0-shot 直答 | 余光雷 |
+| E02 | 历史 I1：0-shot CoT 引导 | 方子涵 |
+| E03 | 历史 I2：5-shot 示例 | 方子涵 |
+| E04 | I3 两阶段自检 | 余光雷 |
+| E05 | I4 自一致性投票 k=5 及 k=1 采样对照 | 林焕新 |
+| E06 | I5 效率优化（batch + 短解码） | 余光雷 |
 | E07、E09 | 可选的其他消融和参数分析 | 全组 |
-| E08 | 示例数量 0/1/3/5 参数分析 | 乙 |
+| E08 | 示例数量 0/1/3/5 参数分析 | 方子涵 |
 | E10 | 最终方案：零样本贪心直答 | 全组 |
-| E11b–E13 | 受控的直答基线、CoT、5-shot 对照 | 甲 / 乙 |
+| E11b–E13 | 受控的直答基线、CoT、5-shot 对照 | 余光雷 / 方子涵 |
 
 每次正式实验必须在 `docs/实验记录表.md` 登记：实验编号、负责人、commit hash、
 改动说明、调用次数、耗时、准确率、格式有效率。
@@ -411,7 +411,7 @@ print(score.format_table(score.summarize(rows, "E01_b0_zeroshot")))
 | 自检与投票 | ✅ 已全量验证 | E04 首答与基线逐题一致；E05 完成 k=1 与 k=5 的全量配对对照 |
 | 示例数量分析 | ✅ 已完成 | 0/1/3/5-shot 四组各 300 题，仅改变示例数；结果见实验记录表 |
 | 最终方案 | ✅ 已全量评估 | E10 与 E11b 逐题一致；同一子集上的定稿复跑 |
-| 成员交叉复现 | ✅ 已完成 | 甲、乙、丙分别复现 E13、E05-k5、E04，三组各 300 题逐题一致；见[成员贡献表](docs/成员贡献表.md#交叉复现记录) |
+| 成员交叉复现 | ✅ 已完成 | 余光雷、方子涵、林焕新分别复现 E13、E05-k5、E04，三组各 300 题逐题一致；见[成员贡献表](docs/成员贡献表.md#交叉复现记录) |
 
 冒烟记录：单题平均 345.3 ms、输出平均 2.9 token、峰值显存 2.90 GB、格式有效率 100%。
 
