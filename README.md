@@ -94,6 +94,20 @@ python scripts/download_model.py --mirror        # 国内镜像
 python scripts/download_model.py --size 0.5B     # 可选，约 1.0GB，用于冒烟或 CPU 兜底
 ```
 
+**模型文件校验值**（说明书 §7.1 要求，用于确认拿到的是同一个文件）：
+
+| 文件 | 大小 | sha256 |
+|---|---:|---|
+| `Qwen2.5-1.5B-Instruct/model.safetensors` | 3,087,467,144 B | `dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee` |
+
+`download_model.py` 合并分块后会**自动校验**该值，不匹配即报错并提示重下——
+体积正确但内容损坏（多轮续传拼错分块）是这类下载最隐蔽的失败模式。
+自检命令：
+
+```bash
+python -c "import hashlib;p='cache/models/Qwen2.5-1.5B-Instruct/model.safetensors';print(hashlib.sha256(open(p,'rb').read()).hexdigest())"
+```
+
 权重下载到 `cache/models/`（项目内），不走 `~/.cache/huggingface`，
 避免"缓存一份 + 项目再拷一份"的双倍磁盘占用。整个 `cache/` 目录可直接拷到别的机器离线运行。
 
